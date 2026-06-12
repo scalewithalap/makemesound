@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# graphify
+graphify-out/manifest.json
+graphify-out/cost.json
+graphify-out/cache/
+
+# GitHub
+.git/
