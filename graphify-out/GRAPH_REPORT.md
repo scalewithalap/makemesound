@@ -1,12 +1,12 @@
-# Graph Report - makemepolite  (2026-06-12)
+# Graph Report - makemesound  (2026-06-12)
 
 ## Corpus Check
-- 17 files · ~6,178 words
+- 17 files · ~7,830 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 42 nodes · 42 edges · 7 communities detected
-- Extraction: 64% EXTRACTED · 36% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.8)
+- 44 nodes · 45 edges · 8 communities detected
+- Extraction: 64% EXTRACTED · 36% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -17,9 +17,10 @@
 - [[_COMMUNITY_Community 5|Community 5]]
 - [[_COMMUNITY_Community 8|Community 8]]
 - [[_COMMUNITY_Community 9|Community 9]]
+- [[_COMMUNITY_Community 10|Community 10]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `createServer()` - 12 edges
+1. `createServer()` - 13 edges
 2. `GET()` - 5 edges
 3. `POST()` - 3 edges
 4. `initiateConversation()` - 3 edges
@@ -32,15 +33,15 @@
 
 ## Surprising Connections (you probably didn't know these)
 - `LandingPage()` --calls--> `createServer()`  [INFERRED]
-  app\page.tsx → lib\supabase.ts
+  app\page.tsx → E:\Business Files\Developments\Projects\makemepolite\lib\supabase.ts
 - `DashboardLayout()` --calls--> `createServer()`  [INFERRED]
-  app\dashboard\layout.tsx → lib\supabase.ts
+  app\dashboard\layout.tsx → E:\Business Files\Developments\Projects\makemepolite\lib\supabase.ts
+- `DashboardRootPage()` --calls--> `createServer()`  [INFERRED]
+  app\dashboard\page.tsx → E:\Business Files\Developments\Projects\makemepolite\lib\supabase.ts
 - `generateMetadata()` --calls--> `createServer()`  [INFERRED]
-  app\dashboard\c\[id]\page.tsx → lib\supabase.ts
+  app\dashboard\c\[id]\page.tsx → E:\Business Files\Developments\Projects\makemepolite\lib\supabase.ts
 - `ConversationPage()` --calls--> `createServer()`  [INFERRED]
-  app\dashboard\c\[id]\page.tsx → lib\supabase.ts
-- `POST()` --calls--> `createServer()`  [INFERRED]
-  app\api\translate\route.ts → lib\supabase.ts
+  app\dashboard\c\[id]\page.tsx → E:\Business Files\Developments\Projects\makemepolite\lib\supabase.ts
 
 ## Communities
 
@@ -72,12 +73,16 @@ Nodes (1): LandingPage()
 Cohesion: 1.0
 Nodes (1): DashboardLayout()
 
+### Community 10 - "Community 10"
+Cohesion: 1.0
+Nodes (1): DashboardRootPage()
+
 ## Knowledge Gaps
-- **Thin community `Community 2`** (5 nodes): `createClient()`, `supabase.ts`, `updateSession()`, `proxy()`, `proxy.ts`
+- **Thin community `Community 2`** (5 nodes): `supabase.ts`, `proxy.ts`, `createClient()`, `updateSession()`, `proxy()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 3`** (3 nodes): `route.ts`, `getOpenRouterClient()`, `POST()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 4`** (3 nodes): `actions.ts`, `getOpenRouterClient()`, `initiateConversation()`
+- **Thin community `Community 4`** (3 nodes): `getOpenRouterClient()`, `initiateConversation()`, `actions.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 5`** (3 nodes): `page.tsx`, `ConversationPage()`, `generateMetadata()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -85,18 +90,20 @@ Nodes (1): DashboardLayout()
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 9`** (2 nodes): `layout.tsx`, `DashboardLayout()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 10`** (2 nodes): `page.tsx`, `DashboardRootPage()`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `createServer()` connect `Community 0` to `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 8`, `Community 9`?**
-  _High betweenness centrality (0.321) - this node is a cross-community bridge._
+- **Why does `createServer()` connect `Community 0` to `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 8`, `Community 9`, `Community 10`?**
+  _High betweenness centrality (0.347) - this node is a cross-community bridge._
 - **Why does `POST()` connect `Community 3` to `Community 0`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **Why does `initiateConversation()` connect `Community 4` to `Community 0`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
-- **Are the 11 inferred relationships involving `createServer()` (e.g. with `LandingPage()` and `GET()`) actually correct?**
-  _`createServer()` has 11 INFERRED edges - model-reasoned connections that need verification._
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+- **Are the 12 inferred relationships involving `createServer()` (e.g. with `LandingPage()` and `GET()`) actually correct?**
+  _`createServer()` has 12 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 4 inferred relationships involving `GET()` (e.g. with `createServer()` and `loginWithEmail()`) actually correct?**
   _`GET()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 2 inferred relationships involving `loginWithEmail()` (e.g. with `GET()` and `createServer()`) actually correct?**

@@ -1,12 +1,22 @@
-import { createBrowserClient, createServerClient } from "@supabase/ssr";
+import { createBrowserClient, createServerClient, type CookieOptions } from "@supabase/ssr";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
+
+// Admin Supabase client using service role key (bypasses RLS)
+// ONLY use in server-side code like webhooks where there is no user session
+export function createAdmin() {
+  return createSupabaseClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SECRET_KEY!,
+  );
+}
 
 // Client component Supabase client
 export function createClient() {
   return createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
   );
 }
 
@@ -22,22 +32,22 @@ export async function createServer() {
         get(name: string) {
           return cookieStore.get(name)?.value;
         },
-        set(name: string, value: string, options: any) {
+        set(name: string, value: string, options: CookieOptions) {
           try {
             cookieStore.set({ name, value, ...options });
-          } catch (error) {
+          } catch {
             // Handled when called inside a server component
           }
         },
-        remove(name: string, options: any) {
+        remove(name: string, options: CookieOptions) {
           try {
             cookieStore.delete({ name, ...options });
-          } catch (error) {
+          } catch {
             // Handled when called inside a server component
           }
         },
       },
-    }
+    },
   );
 }
 
@@ -57,7 +67,7 @@ export async function updateSession(request: NextRequest) {
         get(name: string) {
           return request.cookies.get(name)?.value;
         },
-        set(name: string, value: string, options: any) {
+        set(name: string, value: string, options: CookieOptions) {
           request.cookies.set({ name, value, ...options });
           response = NextResponse.next({
             request: {
@@ -66,21 +76,23 @@ export async function updateSession(request: NextRequest) {
           });
           response.cookies.set({ name, value, ...options });
         },
-        remove(name: string, options: any) {
-          request.cookies.delete({ name, ...options });
+        remove(name: string, options: CookieOptions) {
+          request.cookies.delete(name);
           response = NextResponse.next({
             request: {
               headers: request.headers,
             },
           });
-          response.cookies.delete({ name, ...options });
+          response.cookies.set({ name, value: "", ...options, maxAge: 0 });
         },
       },
-    }
+    },
   );
 
   // Refresh token if expired
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   const isDashboardRoute = request.nextUrl.pathname.startsWith("/dashboard");
   const isLoginRoute = request.nextUrl.pathname.startsWith("/login");

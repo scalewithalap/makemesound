@@ -64,10 +64,28 @@ export default async function ConversationPage({ params }: PageProps) {
     console.error("Error fetching message logs:", msgError);
   }
 
+  const displayEmail = user.email || "User";
+  const displayName = displayEmail.split("@")[0];
+  const capitalizedName = displayName.toLowerCase().startsWith("alap") 
+    ? "Alap" 
+    : (displayName.charAt(0).toUpperCase() + displayName.slice(1));
+
+  let subscriptionTier = "free";
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("subscription_tier")
+    .eq("id", user.id)
+    .single();
+  if (profile?.subscription_tier) {
+    subscriptionTier = profile.subscription_tier;
+  }
+
   return (
     <Workspace
       initialConversationId={id}
       initialMessages={messages ?? undefined}
+      userName={capitalizedName}
+      subscriptionTier={subscriptionTier}
     />
   );
 }

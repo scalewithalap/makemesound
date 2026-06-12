@@ -38,13 +38,21 @@ export default async function LandingPage() {
             makemesound.xyz
           </span>
         </div>
-        <Link
-          href={ctaRoute}
-          className="px-4 py-2 text-sm font-medium border border-zinc-800 hover:border-zinc-700 bg-zinc-900/40 hover:bg-zinc-900/80 rounded-xl transition-all flex items-center gap-1.5"
-        >
-          {user ? "Dashboard" : "Sign In"}
-          <ChevronRight className="w-4 h-4" />
-        </Link>
+        <div className="flex items-center gap-6">
+          <Link
+            href="/pricing"
+            className="text-sm font-medium text-zinc-450 hover:text-zinc-100 transition-colors"
+          >
+            Pricing
+          </Link>
+          <Link
+            href={ctaRoute}
+            className="px-4 py-2 text-sm font-medium border border-zinc-800 hover:border-zinc-700 bg-zinc-900/40 hover:bg-zinc-900/80 rounded-xl transition-all flex items-center gap-1.5"
+          >
+            {user ? "Dashboard" : "Sign In"}
+            <ChevronRight className="w-4 h-4" />
+          </Link>
+        </div>
       </header>
 
       {/* Hero Section */}
@@ -109,7 +117,7 @@ export default async function LandingPage() {
               <span className="px-2.5 py-1 rounded bg-red-950/40 border border-red-800/20 text-red-400 text-xs font-semibold uppercase tracking-wider">
                 Raw Input
               </span>
-              <div className="w-full min-h-[140px] p-4 bg-zinc-950/80 border border-zinc-800 rounded-xl text-zinc-400 text-sm leading-relaxed font-mono select-none">
+              <div className="w-full min-h-[140px] p-4 bg-zinc-950/80 border border-zinc-800 rounded-xl text-zinc-400 text-sm leading-relaxed font-heading select-none">
                 "I've told you three times already. I'm not going to keep
                 repeating myself. Do your job so we can launch this."
               </div>
