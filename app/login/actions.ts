@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 
-export async function loginWithEmail(prevState: any, formData: FormData) {
+export async function loginWithEmail(prevState: unknown, formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
@@ -27,7 +27,7 @@ export async function loginWithEmail(prevState: any, formData: FormData) {
   redirect("/dashboard");
 }
 
-export async function signupWithEmail(prevState: any, formData: FormData) {
+export async function signupWithEmail(prevState: unknown, formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
@@ -50,14 +50,19 @@ export async function signupWithEmail(prevState: any, formData: FormData) {
     return { error: error.message };
   }
 
-  return { success: "Sign up successful! If email confirmation is enabled, check your inbox." };
+  return {
+    success:
+      "Sign up successful! If email confirmation is enabled, check your inbox.",
+  };
 }
 
-export async function loginWithProvider(provider: "google" | "facebook" | "discord") {
+export async function loginWithProvider(
+  provider: "google" | "facebook" | "discord",
+) {
   const supabase = await createServer();
   const hostHeaders = await headers();
   const origin = hostHeaders.get("origin") || "";
-  
+
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider,
     options: {

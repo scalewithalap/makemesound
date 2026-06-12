@@ -11,8 +11,8 @@ function getOpenRouterClient() {
     baseURL: "https://openrouter.ai/api/v1",
     apiKey: process.env.OPENROUTER_API_KEY || "",
     headers: {
-      "HTTP-Referer": "https://makemesound.xyz",
-      "X-Title": "Make Me Sound",
+      "HTTP-Referer": process.env.NEXT_PUBLIC_SITE_URL || "",
+      "X-Title": process.env.NEXT_PUBLIC_APP_NAME || "",
     },
   });
 }

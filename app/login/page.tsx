@@ -78,7 +78,7 @@ export default function LoginPage() {
             <Sparkles className="w-6 h-6 text-white" />
           </div>
           <h1 className="text-2xl font-bold bg-linear-to-r from-zinc-50 via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
-            Make Me Sound
+            {process.env.NEXT_PUBLIC_APP_NAME}
           </h1>
           <p className="text-zinc-400 text-sm mt-1">
             Transform your text drafts into any voice or tone instantly.

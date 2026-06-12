@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Sparkles, CheckCircle2, ChevronRight } from "lucide-react";
 
 export const metadata = {
-  title: "Payment Successful | Make Me Sound",
+  title: `Payment Successful | ${process.env.NEXT_PUBLIC_APP_NAME}`,
   description: "Thank you for upgrading! Your account has been updated.",
 };
 
@@ -20,7 +20,7 @@ export default function CheckoutSuccessPage() {
             <Sparkles className="w-5 h-5 text-white" />
           </div>
           <span className="font-bold text-lg tracking-tight bg-linear-to-r from-zinc-50 to-zinc-300 bg-clip-text text-transparent">
-            makemesound.xyz
+            {process.env.NEXT_PUBLIC_SITE_URL?.replace(/^https?:\/\//, "")}
           </span>
         </div>
       </header>
@@ -36,10 +36,12 @@ export default function CheckoutSuccessPage() {
         <h1 className="text-3xl font-extrabold tracking-tight mb-4 bg-linear-to-b from-zinc-50 via-zinc-100 to-zinc-350 bg-clip-text text-transparent">
           Payment Successful!
         </h1>
-        
+
         {/* Description */}
         <p className="text-zinc-400 text-sm leading-relaxed mb-10">
-          Thank you for your purchase! Your subscription or lifetime tier has been activated. It might take a moment for the sync to complete. Feel free to head back to your workspace to start translating.
+          Thank you for your purchase! Your subscription or lifetime tier has
+          been activated. It might take a moment for the sync to complete. Feel
+          free to head back to your workspace to start translating.
         </p>
 
         {/* CTA Buttons */}
@@ -57,7 +59,8 @@ export default function CheckoutSuccessPage() {
       {/* Footer */}
       <footer className="relative z-10 w-full max-w-7xl mx-auto px-6 py-8 flex items-center justify-between border-t border-zinc-900/60 text-zinc-500 text-xs">
         <p>
-          &copy; {new Date().getFullYear()} Make Me Sound. All rights reserved.
+          &copy; {new Date().getFullYear()} {process.env.NEXT_PUBLIC_APP_NAME}.
+          All rights reserved.
         </p>
       </footer>
     </div>

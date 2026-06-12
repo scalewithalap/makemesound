@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Sans, Bricolage_Grotesque } from "next/font/google";
+import { DM_Sans, Bricolage_Grotesque, Geist } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
-const sans = DM_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-});
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const heading = Bricolage_Grotesque({
   variable: "--font-heading",
@@ -13,7 +12,7 @@ const heading = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Make Me Sound — Transform Your Voice",
+  title: `${process.env.NEXT_PUBLIC_APP_NAME} — Transform Your Voice`,
   description:
     "AI-powered text transformer. Rewrite any message in 6 distinct tones.",
 };
@@ -27,10 +26,23 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${sans.variable} ${heading.variable} h-full antialiased`}
+      className={cn("h-full", "antialiased", heading.variable, "font-sans", geist.variable)}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
         {children}
+        <Script
+          src="https://app.lemonsqueezy.com/js/lemon.js"
+          strategy="afterInteractive"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.lemonSqueezyAffiliateConfig = { store: "${process.env.NEXT_PUBLIC_LEMONSQUEEZY_STORE_SLUG || ""}" };`,
+          }}
+        />
+        <Script
+          src="https://lmsqueezy.com/affiliate.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

@@ -1,42 +1,62 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DodoPayments } from "dodopayments-checkout";
 import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+
+interface LemonSqueezyEvent {
+  event: string;
+  [key: string]: unknown;
+}
+
+interface LemonSqueezyInstance {
+  Setup: (options: { eventHandler: (event: LemonSqueezyEvent) => void }) => void;
+  Url: {
+    Open: (url: string) => void;
+    Build: (url: string) => string;
+  };
+}
+
+declare global {
+  interface Window {
+    LemonSqueezy?: LemonSqueezyInstance;
+  }
+}
 
 interface CheckoutButtonProps {
-  productId: string;
-  mode: "test" | "live";
+  productId: string; // This will hold the Lemon Squeezy variant ID
   disabled?: boolean;
   className?: string;
+  variant?: "default" | "outline" | "secondary" | "ghost" | "destructive" | "link";
   children: React.ReactNode;
 }
 
 export default function CheckoutButton({
   productId,
-  mode,
   disabled = false,
   className = "",
+  variant = "default",
   children,
 }: CheckoutButtonProps) {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
-    // Initialize DodoPayments SDK with the specified mode (test or live)
-    DodoPayments.Initialize({
-      mode: mode,
-      displayType: "overlay",
-      onEvent: (event) => {
-        console.log("Dodo Checkout Event:", event);
-        if (event.event_type === "checkout.closed") {
-          // If the checkout closed, refresh state in case webhook finished
-          router.refresh();
-        }
-      },
-    });
-  }, [router, mode]);
+    if (typeof window !== "undefined") {
+      const LemonSqueezy = window.LemonSqueezy;
+      if (LemonSqueezy) {
+        LemonSqueezy.Setup({
+          eventHandler: (event: LemonSqueezyEvent) => {
+            console.log("Lemon Squeezy Checkout Event:", event);
+            if (event.event === "Checkout.Success") {
+              router.refresh();
+            }
+          },
+        });
+      }
+    }
+  }, [router]);
 
   const handleCheckout = async () => {
     if (loading || disabled) return;
@@ -55,17 +75,24 @@ export default function CheckoutButton({
         throw new Error(errorData.error || "Failed to create checkout session");
       }
 
-      const { checkout_url } = await response.json();
+      let { checkout_url } = await response.json();
 
-      DodoPayments.Checkout.open({
-        checkoutUrl: checkout_url,
-      });
+      const LemonSqueezy = window.LemonSqueezy;
+      if (LemonSqueezy) {
+        if (typeof LemonSqueezy.Url.Build === "function") {
+          checkout_url = LemonSqueezy.Url.Build(checkout_url);
+        }
+        LemonSqueezy.Url.Open(checkout_url);
+      } else {
+        // Fallback to direct redirect if overlay script not loaded
+        window.location.href = checkout_url;
+      }
     } catch (error) {
       console.error("Checkout error:", error);
       alert(
-        error instanceof Error
-          ? error.message
-          : "An unexpected error occurred during checkout.",
+          error instanceof Error
+              ? error.message
+              : "An unexpected error occurred during checkout.",
       );
     } finally {
       setLoading(false);
@@ -73,13 +100,15 @@ export default function CheckoutButton({
   };
 
   return (
-    <button
+    <Button
+      variant={variant}
       onClick={handleCheckout}
       disabled={disabled || loading}
-      className={`relative flex items-center justify-center gap-2 transition-all cursor-pointer font-semibold ${className}`}
+      className={className}
     >
-      {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+      {loading ? <Loader2 className="w-4.5 h-4.5 animate-spin" /> : null}
       {children}
-    </button>
+    </Button>
   );
 }
+

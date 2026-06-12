@@ -1,6 +1,9 @@
 import { createServer } from "@/lib/supabase";
 import { redirect } from "next/navigation";
 import Workspace from "../../workspace";
+import { TIER_LIMITS, type TierName } from "@/lib/tier-limits";
+import { getStreakData } from "@/lib/streaks";
+import { type StreakData } from "../../streak-badge";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -18,13 +21,13 @@ export async function generateMetadata({ params }: PageProps) {
 
     return {
       title: data?.title
-        ? `${data.title} - Make Me Sound`
-        : "Conversation - Make Me Sound",
+        ? `${data.title} - ${process.env.NEXT_PUBLIC_APP_NAME}`
+        : `Conversation - ${process.env.NEXT_PUBLIC_APP_NAME}`,
       description: "View and continue your translation history.",
     };
   } catch {
     return {
-      title: "Conversation - Make Me Sound",
+      title: `Conversation - ${process.env.NEXT_PUBLIC_APP_NAME}`,
       description: "View and continue your translation history.",
     };
   }
@@ -56,7 +59,9 @@ export default async function ConversationPage({ params }: PageProps) {
   // Fetch messages inside this conversation
   const { data: messages, error: msgError } = await supabase
     .from("messages")
-    .select("id, raw_text, polite_text, tone_setting, created_at")
+    .select(
+      "id, raw_text, polite_text, tone_setting, created_at, parent_message_id, variation_index",
+    )
     .eq("conversation_id", id)
     .order("created_at", { ascending: true });
 
@@ -66,9 +71,9 @@ export default async function ConversationPage({ params }: PageProps) {
 
   const displayEmail = user.email || "User";
   const displayName = displayEmail.split("@")[0];
-  const capitalizedName = displayName.toLowerCase().startsWith("alap") 
-    ? "Alap" 
-    : (displayName.charAt(0).toUpperCase() + displayName.slice(1));
+  const capitalizedName = displayName.toLowerCase().startsWith("alap")
+    ? "Alap"
+    : displayName.charAt(0).toUpperCase() + displayName.slice(1);
 
   let subscriptionTier = "free";
   const { data: profile } = await supabase
@@ -80,12 +85,66 @@ export default async function ConversationPage({ params }: PageProps) {
     subscriptionTier = profile.subscription_tier;
   }
 
+  // Get today's usage (UTC)
+  let dailyUsed = 0;
+  const startOfToday = new Date(
+    new Date().setUTCHours(0, 0, 0, 0),
+  ).toISOString();
+  const { count } = await supabase
+    .from("messages")
+    .select("id", { count: "exact", head: true })
+    .gte("created_at", startOfToday);
+  dailyUsed = count || 0;
+
+  let tier = subscriptionTier.toLowerCase() as TierName;
+  if (tier !== "free" && tier !== "silver" && tier !== "gold") {
+    tier = "free";
+  }
+  const limits = TIER_LIMITS[tier];
+
+  // Fetch streak info
+  let streakData: StreakData | null = null;
+  const rawStreak = await getStreakData(user.id);
+  if (rawStreak) {
+    const maxFreezes = tier === "gold" ? 3 : tier === "silver" ? 1 : 0;
+
+    // Calculate translations this week (last 7 days rolling)
+    const startOfLast7Days = new Date();
+    startOfLast7Days.setDate(startOfLast7Days.getDate() - 7);
+
+    const { count: thisWeekCount } = await supabase
+      .from("messages")
+      .select("id, conversations!inner(user_id)", {
+        count: "exact",
+        head: true,
+      })
+      .eq("conversations.user_id", user.id)
+      .gte("created_at", startOfLast7Days.toISOString());
+
+    const translationsThisWeek = thisWeekCount || 0;
+    const avgTranslationsPerDay = Number((translationsThisWeek / 7).toFixed(1));
+
+    streakData = {
+      currentStreak: rawStreak.newStreakCount,
+      longestStreak: rawStreak.longestStreak,
+      freezeCount: rawStreak.freezeCount,
+      totalActiveDays: rawStreak.totalActiveDays,
+      maxFreezes,
+      translationsThisWeek,
+      avgTranslationsPerDay,
+    };
+  }
+
   return (
     <Workspace
       initialConversationId={id}
       initialMessages={messages ?? undefined}
       userName={capitalizedName}
       subscriptionTier={subscriptionTier}
+      dailyUsed={dailyUsed}
+      dailyLimit={limits.dailyTranslations}
+      maxChars={limits.maxCharsPerMessage}
+      streakData={streakData}
     />
   );
 }

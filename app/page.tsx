@@ -35,7 +35,7 @@ export default async function LandingPage() {
             <Sparkles className="w-5 h-5 text-white" />
           </div>
           <span className="font-bold text-lg tracking-tight bg-linear-to-r from-zinc-50 to-zinc-300 bg-clip-text text-transparent">
-            makemesound.xyz
+            {process.env.NEXT_PUBLIC_SITE_URL?.replace(/^https?:\/\//, "")}
           </span>
         </div>
         <div className="flex items-center gap-6">
@@ -186,12 +186,23 @@ export default async function LandingPage() {
 
       {/* Footer */}
       <footer className="relative z-10 w-full max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between border-t border-zinc-900/60 text-zinc-500 text-xs">
-        <p>
-          &copy; {new Date().getFullYear()} Make Me Sound. All rights reserved.
-        </p>
-        <p className="mt-2 sm:mt-0">
-          Built securely with Next.js, Tailwind CSS v4, and Supabase.
-        </p>
+        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6">
+          <p>
+            &copy; {new Date().getFullYear()} {process.env.NEXT_PUBLIC_APP_NAME}
+            . All rights reserved.
+          </p>
+          {process.env.NEXT_PUBLIC_LEMONSQUEEZY_AFFILIATE_SIGNUP_URL && (
+            <a
+              href={process.env.NEXT_PUBLIC_LEMONSQUEEZY_AFFILIATE_SIGNUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-zinc-350 transition-colors font-medium"
+            >
+              Affiliate Program
+            </a>
+          )}
+        </div>
+        <p className="mt-2 sm:mt-0">Built with 💖 by Scale with Alap.</p>
       </footer>
     </div>
   );

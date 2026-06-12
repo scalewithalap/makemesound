@@ -2,8 +2,9 @@ import { createServer } from "@/lib/supabase";
 import PricingClient from "./pricing-client";
 
 export const metadata = {
-  title: "Pricing | Make Me Sound",
-  description: "Upgrade your plan to translate more drafts with premium AI models.",
+  title: `Pricing | ${process.env.NEXT_PUBLIC_APP_NAME}`,
+  description:
+    "Upgrade your plan to translate more drafts with premium AI models.",
 };
 
 export default async function PricingPage() {
@@ -15,7 +16,7 @@ export default async function PricingPage() {
     const supabase = await createServer();
     const { data } = await supabase.auth.getUser();
     user = data.user;
-    
+
     if (user) {
       isLoggedIn = true;
       const { data: profile } = await supabase
@@ -23,7 +24,7 @@ export default async function PricingPage() {
         .select("subscription_tier")
         .eq("id", user.id)
         .single();
-      
+
       if (profile?.subscription_tier) {
         tier = profile.subscription_tier;
       }
@@ -32,24 +33,21 @@ export default async function PricingPage() {
     console.error("Error retrieving user profile for pricing page:", error);
   }
 
-  // Read product IDs from environment variables
-  const productIds = {
-    silverMonthly: process.env.DODO_SILVER_MONTHLY_PRODUCT_ID || "",
-    silverAnnual: process.env.DODO_SILVER_ANNUAL_PRODUCT_ID || "",
-    silverLifetime: process.env.DODO_SILVER_LIFETIME_PRODUCT_ID || "",
-    goldMonthly: process.env.DODO_GOLD_MONTHLY_PRODUCT_ID || "",
-    goldAnnual: process.env.DODO_GOLD_ANNUAL_PRODUCT_ID || "",
-    goldLifetime: process.env.DODO_GOLD_LIFETIME_PRODUCT_ID || "",
+  // Read Lemon Squeezy variant IDs from environment variables
+  const variantIds = {
+    silverMonthly: process.env.LEMONSQUEEZY_SILVER_MONTHLY_VARIANT_ID!,
+    silverAnnual: process.env.LEMONSQUEEZY_SILVER_ANNUAL_VARIANT_ID!,
+    silverLifetime: process.env.LEMONSQUEEZY_SILVER_LIFETIME_VARIANT_ID!,
+    goldMonthly: process.env.LEMONSQUEEZY_GOLD_MONTHLY_VARIANT_ID!,
+    goldAnnual: process.env.LEMONSQUEEZY_GOLD_ANNUAL_VARIANT_ID!,
+    goldLifetime: process.env.LEMONSQUEEZY_GOLD_LIFETIME_VARIANT_ID!,
   };
-
-  const dodoMode = (process.env.DODO_PAYMENTS_ENVIRONMENT === "live_mode" ? "live" : "test") as "test" | "live";
 
   return (
     <PricingClient
       initialTier={tier}
       isLoggedIn={isLoggedIn}
-      productIds={productIds}
-      dodoMode={dodoMode}
+      variantIds={variantIds}
     />
   );
 }

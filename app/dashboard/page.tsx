@@ -1,22 +1,30 @@
 import { createServer } from "@/lib/supabase";
 import Workspace from "./workspace";
+import { TIER_LIMITS, type TierName } from "@/lib/tier-limits";
+import { getStreakData } from "@/lib/streaks";
+import { type StreakData } from "./streak-badge";
 
 export const metadata = {
-  title: "Dashboard | Make Me Sound",
+  title: `Dashboard | ${process.env.NEXT_PUBLIC_APP_NAME}`,
   description: "Transform your text drafts into any voice or tone instantly.",
 };
 
 export default async function DashboardRootPage() {
   const supabase = await createServer();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   const displayEmail = user?.email || "User";
   const displayName = displayEmail.split("@")[0];
-  const capitalizedName = displayName.toLowerCase().startsWith("alap") 
-    ? "Alap" 
-    : (displayName.charAt(0).toUpperCase() + displayName.slice(1));
+  const capitalizedName = displayName.toLowerCase().startsWith("alap")
+    ? "Alap"
+    : displayName.charAt(0).toUpperCase() + displayName.slice(1);
 
   let subscriptionTier = "free";
+  let dailyUsed = 0;
+
   if (user) {
+    // Get tier
     const { data: profile } = await supabase
       .from("profiles")
       .select("subscription_tier")
@@ -25,7 +33,69 @@ export default async function DashboardRootPage() {
     if (profile?.subscription_tier) {
       subscriptionTier = profile.subscription_tier;
     }
+
+    // Get today's usage (UTC)
+    const startOfToday = new Date(
+      new Date().setUTCHours(0, 0, 0, 0),
+    ).toISOString();
+    const { count } = await supabase
+      .from("messages")
+      .select("id", { count: "exact", head: true })
+      .gte("created_at", startOfToday);
+    dailyUsed = count || 0;
   }
 
-  return <Workspace userName={capitalizedName} subscriptionTier={subscriptionTier} />;
+  let tier = subscriptionTier.toLowerCase() as TierName;
+  if (tier !== "free" && tier !== "silver" && tier !== "gold") {
+    tier = "free";
+  }
+  const limits = TIER_LIMITS[tier];
+
+  // Fetch streak info
+  let streakData: StreakData | null = null;
+  if (user) {
+    const rawStreak = await getStreakData(user.id);
+    if (rawStreak) {
+      const maxFreezes = tier === "gold" ? 3 : tier === "silver" ? 1 : 0;
+
+      // Calculate translations this week (last 7 days rolling)
+      const startOfLast7Days = new Date();
+      startOfLast7Days.setDate(startOfLast7Days.getDate() - 7);
+
+      const { count: thisWeekCount } = await supabase
+        .from("messages")
+        .select("id, conversations!inner(user_id)", {
+          count: "exact",
+          head: true,
+        })
+        .eq("conversations.user_id", user.id)
+        .gte("created_at", startOfLast7Days.toISOString());
+
+      const translationsThisWeek = thisWeekCount || 0;
+      const avgTranslationsPerDay = Number(
+        (translationsThisWeek / 7).toFixed(1),
+      );
+
+      streakData = {
+        currentStreak: rawStreak.newStreakCount,
+        longestStreak: rawStreak.longestStreak,
+        freezeCount: rawStreak.freezeCount,
+        totalActiveDays: rawStreak.totalActiveDays,
+        maxFreezes,
+        translationsThisWeek,
+        avgTranslationsPerDay,
+      };
+    }
+  }
+
+  return (
+    <Workspace
+      userName={capitalizedName}
+      subscriptionTier={subscriptionTier}
+      dailyUsed={dailyUsed}
+      dailyLimit={limits.dailyTranslations}
+      maxChars={limits.maxCharsPerMessage}
+      streakData={streakData}
+    />
+  );
 }
