@@ -1,4 +1,4 @@
-import { createAdmin } from "@/lib/supabase";
+import { createAdmin } from "@/lib/db/supabase";
 import { TrendingUp, Users, DollarSign, Award } from "lucide-react";
 
 interface CancelFeedback {

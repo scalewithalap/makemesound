@@ -3,7 +3,7 @@
 import React, { useState, useTransition, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { initiateConversation } from "./actions";
+import { initiateConversation } from "@/app/dashboard/actions";
 import {
   Copy,
   Check,
@@ -25,9 +25,9 @@ import {
   Share2,
 } from "lucide-react";
 import UsageBar from "./usage-bar";
-import { trackEventClient } from "@/lib/analytics-client";
+import { trackEventClient } from "@/lib/analytics/client";
 import UpgradeModal, { type UpgradeModalContext } from "./upgrade-modal";
-import { type TierName } from "@/lib/tier-limits";
+import { type TierName } from "@/lib/config/tier-limits";
 import { useToast } from "./toast";
 import { type StreakData } from "./streak-badge";
 import { Card } from "@/components/ui/card";
@@ -35,7 +35,13 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 interface Message {
@@ -270,7 +276,9 @@ export default function Workspace({
   // Phase 3 Growth States
   const [isSideBySide, setIsSideBySide] = useState(true);
   const [activeShares, setActiveShares] = useState<Record<string, string>>({}); // msg.id -> share_slug
-  const [chosenVariations, setChosenVariations] = useState<Record<string, string>>(() => {
+  const [chosenVariations, setChosenVariations] = useState<
+    Record<string, string>
+  >(() => {
     if (typeof window !== "undefined") {
       try {
         const saved = localStorage.getItem("mms_chosen_variations");
@@ -281,7 +289,9 @@ export default function Workspace({
     }
     return {};
   });
-  const [isGeneratingMoreForId, setIsGeneratingMoreForId] = useState<string | null>(null);
+  const [isGeneratingMoreForId, setIsGeneratingMoreForId] = useState<
+    string | null
+  >(null);
   const [generatingMoreStream, setGeneratingMoreStream] = useState("");
 
   // Sync state with props when page loads or updates
@@ -614,7 +624,7 @@ export default function Workspace({
       }
 
       const finalPoliteText = completedText.trim();
-      
+
       const newVarMessage: Message = {
         id: generateUniqueId(),
         raw_text: parent.raw_text,
@@ -870,7 +880,10 @@ export default function Workspace({
 
   // Group messages by turn (parent message)
   const groupedMessages = React.useMemo(() => {
-    const parentMap = new Map<string, { parent: Message | null; variations: Message[] }>();
+    const parentMap = new Map<
+      string,
+      { parent: Message | null; variations: Message[] }
+    >();
 
     messages.forEach((msg) => {
       if (msg.parent_message_id) {
@@ -880,7 +893,7 @@ export default function Workspace({
         } else {
           parentMap.set(msg.parent_message_id, {
             parent: null,
-            variations: [msg]
+            variations: [msg],
           });
         }
       } else {
@@ -890,7 +903,7 @@ export default function Workspace({
         } else {
           parentMap.set(msg.id, {
             parent: msg,
-            variations: []
+            variations: [],
           });
         }
       }
@@ -903,8 +916,14 @@ export default function Workspace({
         if (group && group.parent) {
           const vars = [group.parent, ...group.variations];
           vars.sort((a, b) => {
-            const idxA = a.variation_index !== null && a.variation_index !== undefined ? a.variation_index : 0;
-            const idxB = b.variation_index !== null && b.variation_index !== undefined ? b.variation_index : 0;
+            const idxA =
+              a.variation_index !== null && a.variation_index !== undefined
+                ? a.variation_index
+                : 0;
+            const idxB =
+              b.variation_index !== null && b.variation_index !== undefined
+                ? b.variation_index
+                : 0;
             return idxA - idxB;
           });
           list.push({
@@ -934,7 +953,7 @@ export default function Workspace({
             href="/pricing"
             className={cn(
               buttonVariants({ variant: "outline", size: "xs" }),
-              "rounded-full font-bold px-3 py-1 hover:translate-x-0 hover:translate-y-0 text-[10px]"
+              "rounded-full font-bold px-3 py-1 hover:translate-x-0 hover:translate-y-0 text-[10px]",
             )}
           >
             {subscriptionTier === "silver" && "Silver plan"}
@@ -1176,19 +1195,32 @@ export default function Workspace({
           </div>
         ) : (
           /* Conversation Messages Thread */
-          <div className={cn("flex-1 w-full mx-auto px-6 py-8 space-y-8 pb-32", isSideBySide ? "max-w-5xl" : "max-w-3xl")}>
+          <div
+            className={cn(
+              "flex-1 w-full mx-auto px-6 py-8 space-y-8 pb-32",
+              isSideBySide ? "max-w-7xl" : "max-w-4xl",
+            )}
+          >
             {/* View Toggle */}
             <div className="flex justify-end items-center gap-2 mb-2">
-              <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">Layout:</span>
+              <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">
+                Layout:
+              </span>
               <Tabs
                 value={isSideBySide ? "side-by-side" : "stacked"}
                 onValueChange={(val) => setIsSideBySide(val === "side-by-side")}
               >
-                <TabsList className="h-8 p-0.5">
-                  <TabsTrigger value="side-by-side" className="text-[10px] uppercase font-bold tracking-wider px-3 py-0.5">
+                <TabsList className="h-auto p-0.5 bg-transparent border-0 gap-1.5">
+                  <TabsTrigger
+                    value="side-by-side"
+                    className="text-[10px] uppercase font-bold tracking-wider px-3 py-1"
+                  >
                     Side-by-Side
                   </TabsTrigger>
-                  <TabsTrigger value="stacked" className="text-[10px] uppercase font-bold tracking-wider px-3 py-0.5">
+                  <TabsTrigger
+                    value="stacked"
+                    className="text-[10px] uppercase font-bold tracking-wider px-3 py-1"
+                  >
                     Stacked
                   </TabsTrigger>
                 </TabsList>
@@ -1199,12 +1231,17 @@ export default function Workspace({
               {groupedMessages.map((group) => {
                 const { parent, variations } = group;
                 const isParentGenerating = isGeneratingMoreForId === parent.id;
-                const normalizedTier = (subscriptionTier?.toLowerCase() || "free") as TierName;
-                const isPaid = normalizedTier === "silver" || normalizedTier === "gold";
-                
-                const showGenerateMore = isPaid && (normalizedTier === "gold" || variations.length < 3);
+                const normalizedTier = (subscriptionTier?.toLowerCase() ||
+                  "free") as TierName;
+                const isPaid =
+                  normalizedTier === "silver" || normalizedTier === "gold";
 
-                const totalCardsCount = variations.length + (isParentGenerating ? 1 : 0);
+                const showGenerateMore =
+                  isPaid &&
+                  (normalizedTier === "gold" || variations.length < 3);
+
+                const totalCardsCount =
+                  variations.length + (isParentGenerating ? 1 : 0);
                 const gridCols = isSideBySide
                   ? totalCardsCount === 2
                     ? "grid-cols-1 md:grid-cols-2"
@@ -1249,23 +1286,27 @@ export default function Workspace({
                               "p-5 rounded-xl transition-all flex flex-col justify-between bg-card",
                               isChosen
                                 ? "border-3 border-emerald-500 shadow-[5px_5px_0px_0px_#10b981] dark:shadow-[5px_5px_0px_0px_#10b981] translate-x-[-2px] translate-y-[-2px]"
-                                : "border-2 border-border shadow-neo hover:-translate-x-px hover:-translate-y-px hover:shadow-[6px_6px_0px_0px_var(--border)]"
+                                : "border-2 border-border shadow-neo hover:-translate-x-px hover:-translate-y-px hover:shadow-[6px_6px_0px_0px_var(--border)]",
                             )}
                           >
                             <div className="space-y-4">
                               <div className="flex items-center justify-between border-b-2 border-border/10 pb-2.5">
                                 <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/20 text-foreground text-[10px] font-black uppercase tracking-wider">
-                                  Variation {String.fromCharCode(65 + vIndex)} · {getToneLabel(v.tone_setting)}
+                                  Variation {String.fromCharCode(65 + vIndex)} ·{" "}
+                                  {getToneLabel(v.tone_setting)}
                                 </span>
                                 {vIndex === 0 && (
                                   <span
                                     className="text-[10px] text-muted-foreground font-bold"
                                     suppressHydrationWarning
                                   >
-                                    {new Date(v.created_at).toLocaleTimeString([], {
-                                      hour: "2-digit",
-                                      minute: "2-digit",
-                                    })}
+                                    {new Date(v.created_at).toLocaleTimeString(
+                                      [],
+                                      {
+                                        hour: "2-digit",
+                                        minute: "2-digit",
+                                      },
+                                    )}
                                   </span>
                                 )}
                               </div>
@@ -1279,7 +1320,9 @@ export default function Workspace({
                               {/* Pick this variation action */}
                               <Button
                                 type="button"
-                                onClick={() => handlePickVariation(parent.id, v.id)}
+                                onClick={() =>
+                                  handlePickVariation(parent.id, v.id)
+                                }
                                 variant={isChosen ? "secondary" : "outline"}
                                 size="sm"
                                 className="rounded-lg font-bold"
@@ -1304,12 +1347,19 @@ export default function Workspace({
                                   size="icon-sm"
                                   className={cn(
                                     "rounded-lg shrink-0",
-                                    isShared && "bg-primary text-primary-foreground border-2 border-border shadow-neo"
+                                    isShared &&
+                                      "bg-primary text-primary-foreground border-2 border-border shadow-neo",
                                   )}
-                                  title={isShared ? "Copy Share Link (Shared)" : "Share transformation"}
+                                  title={
+                                    isShared
+                                      ? "Copy Share Link (Shared)"
+                                      : "Share transformation"
+                                  }
                                 >
                                   {isShared ? (
-                                    <span className="text-[10px] font-extrabold px-0.5">Shared ✓</span>
+                                    <span className="text-[10px] font-extrabold px-0.5">
+                                      Shared ✓
+                                    </span>
                                   ) : (
                                     <Share2 className="w-3.5 h-3.5" />
                                   )}
@@ -1325,7 +1375,11 @@ export default function Workspace({
                                       favoritedMessageIds.has(v.id),
                                     )
                                   }
-                                  variant={favoritedMessageIds.has(v.id) ? "destructive" : "outline"}
+                                  variant={
+                                    favoritedMessageIds.has(v.id)
+                                      ? "destructive"
+                                      : "outline"
+                                  }
                                   size="icon-sm"
                                   className="rounded-lg shrink-0"
                                   title={
@@ -1340,7 +1394,12 @@ export default function Workspace({
                                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                                   ) : (
                                     <Heart
-                                      className={cn("w-3.5 h-3.5", favoritedMessageIds.has(v.id) ? "fill-current" : "")}
+                                      className={cn(
+                                        "w-3.5 h-3.5",
+                                        favoritedMessageIds.has(v.id)
+                                          ? "fill-current"
+                                          : "",
+                                      )}
                                     />
                                   )}
                                 </Button>
@@ -1348,7 +1407,9 @@ export default function Workspace({
                                 {/* Copy Button */}
                                 <Button
                                   type="button"
-                                  onClick={() => handleCopy(v.polite_text, v.id)}
+                                  onClick={() =>
+                                    handleCopy(v.polite_text, v.id)
+                                  }
                                   variant="outline"
                                   size="icon-sm"
                                   className="rounded-lg shrink-0"
@@ -1372,7 +1433,9 @@ export default function Workspace({
                           <div className="space-y-4">
                             <div className="flex items-center justify-between border-b-2 border-border/10 pb-2.5">
                               <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/10 text-muted-foreground text-[10px] font-black uppercase tracking-wider">
-                                Variation {String.fromCharCode(65 + variations.length)} · {getToneLabel(parent.tone_setting)}
+                                Variation{" "}
+                                {String.fromCharCode(65 + variations.length)} ·{" "}
+                                {getToneLabel(parent.tone_setting)}
                               </span>
                               <span className="text-xs text-muted-foreground flex items-center gap-1.5 font-bold">
                                 <Loader2 className="w-3 h-3 animate-spin text-foreground" />
@@ -1399,7 +1462,9 @@ export default function Workspace({
                       <div className="flex justify-start pt-1.5">
                         <Button
                           type="button"
-                          disabled={isGeneratingMoreForId !== null || isStreaming}
+                          disabled={
+                            isGeneratingMoreForId !== null || isStreaming
+                          }
                           onClick={() => handleGenerateMore(parent, variations)}
                           variant="outline"
                           size="sm"
@@ -1436,13 +1501,26 @@ export default function Workspace({
                   </p>
                 </div>
 
-                <div className={cn("grid gap-4", isSideBySide ? (streamingVariations.length <= 2 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3") : "grid-cols-1")}>
+                <div
+                  className={cn(
+                    "grid gap-4",
+                    isSideBySide
+                      ? streamingVariations.length <= 2
+                        ? "grid-cols-1 md:grid-cols-2"
+                        : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+                      : "grid-cols-1",
+                  )}
+                >
                   {streamingVariations.map((text, idx) => (
-                    <Card key={idx} className="bg-card border-2 border-border shadow-neo p-5 rounded-xl space-y-4 relative flex flex-col justify-between">
+                    <Card
+                      key={idx}
+                      className="bg-card border-2 border-border shadow-neo p-5 rounded-xl space-y-4 relative flex flex-col justify-between"
+                    >
                       <div className="space-y-4">
                         <div className="flex items-center justify-between border-b-2 border-border/10 pb-2.5">
                           <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/10 text-foreground text-[10px] font-black uppercase tracking-wider">
-                            Variation {String.fromCharCode(65 + idx)} · {getToneLabel(toneSetting)}
+                            Variation {String.fromCharCode(65 + idx)} ·{" "}
+                            {getToneLabel(toneSetting)}
                           </span>
                           <span className="text-xs text-muted-foreground flex items-center gap-1.5 font-bold">
                             <Loader2 className="w-3 h-3 animate-spin text-foreground" />
@@ -1463,7 +1541,7 @@ export default function Workspace({
                       </div>
                     </Card>
                   ))}
-                  
+
                   {streamingVariations.length === 0 && (
                     <Card className="bg-card border-2 border-border shadow-neo p-5 rounded-xl space-y-4 relative flex flex-col justify-between min-h-[160px]">
                       <div className="space-y-4">
@@ -1523,12 +1601,32 @@ export default function Workspace({
                 {/* Left: Active Voice Badge & Character Count */}
                 <div className="flex items-center gap-3 select-none">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">
-                      Active Voice:
-                    </span>
-                    <span className="px-2.5 py-0.5 bg-muted border border-border text-foreground text-xs font-black rounded-lg uppercase tracking-wider shadow-none">
-                      {getToneLabel(toneSetting)}
-                    </span>
+                    {/* Tone Selector Dropdown */}
+                    <div className="relative">
+                      <select
+                        disabled={isStreaming || isPending}
+                        value={toneSetting}
+                        onChange={(e) => setToneSetting(e.target.value)}
+                        className="appearance-none bg-card hover:bg-muted text-foreground border-2 border-border font-bold text-[11px] py-1.5 pl-3 pr-8 rounded-lg transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring"
+                      >
+                        {TONE_PRESETS.find(
+                          (g) => g.group === parentTone,
+                        )?.options.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-foreground">
+                        <svg
+                          className="fill-current h-3.5 w-3.5"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 20 20"
+                        >
+                          <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                        </svg>
+                      </div>
+                    </div>
                   </div>
                   {rawText.length > 0 && (
                     <span
@@ -1547,33 +1645,6 @@ export default function Workspace({
 
                 {/* Right: Controls & Send */}
                 <div className="flex items-center gap-3">
-                  {/* Tone Selector Dropdown */}
-                  <div className="relative">
-                    <select
-                      disabled={isStreaming || isPending}
-                      value={toneSetting}
-                      onChange={(e) => setToneSetting(e.target.value)}
-                      className="appearance-none bg-card hover:bg-muted text-foreground border-2 border-border font-bold text-[11px] py-1.5 pl-3 pr-8 rounded-lg transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring"
-                    >
-                      {TONE_PRESETS.find(
-                        (g) => g.group === parentTone,
-                      )?.options.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-foreground">
-                      <svg
-                        className="fill-current h-3.5 w-3.5"
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 20 20"
-                      >
-                        <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                      </svg>
-                    </div>
-                  </div>
-
                   {/* Save Template Button */}
                   {rawText.trim().length > 0 && (
                     <Button
@@ -1581,7 +1652,7 @@ export default function Workspace({
                       onClick={() => setShowTemplateModal(true)}
                       variant="ghost"
                       size="icon-sm"
-                      className="text-muted-foreground hover:text-primary rounded-lg"
+                      className="text-muted-foreground hover:text-foreground rounded-lg"
                       title="Save as Template"
                     >
                       <Save className="w-4 h-4" />
@@ -1611,7 +1682,7 @@ export default function Workspace({
                   {/* Submit Send Button */}
                   <Button
                     type="submit"
-                    disabled={isStreaming || isPending || !rawText.trim()}
+                    disabled={isStreaming || isPending || !rawText.trim() || rawText.length > maxChars}
                     variant="default"
                     size="icon-sm"
                     className="rounded-full shrink-0"
@@ -1642,7 +1713,9 @@ export default function Workspace({
             <div className="mb-2 p-3 bg-primary/10 border-2 border-border rounded-xl text-primary shadow-neo w-fit">
               <Save className="w-6 h-6" />
             </div>
-            <DialogTitle className="text-xl font-black">Save as Template</DialogTitle>
+            <DialogTitle className="text-xl font-black">
+              Save as Template
+            </DialogTitle>
             <DialogDescription className="text-xs">
               Create a reusable preset from your current draft and active voice.
             </DialogDescription>

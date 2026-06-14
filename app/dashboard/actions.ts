@@ -1,6 +1,6 @@
 "use server";
 
-import { createServer } from "@/lib/supabase";
+import { createServer } from "@/lib/db/supabase";
 import { generateText } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
 import { revalidatePath } from "next/cache";

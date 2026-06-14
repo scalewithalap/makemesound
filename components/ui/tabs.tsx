@@ -25,12 +25,13 @@ function Tabs({
 }
 
 const tabsListVariants = cva(
-  "group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-1 text-muted-foreground border-2 border-border bg-muted group-data-horizontal/tabs:h-11 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none data-[variant=line]:border-none data-[variant=line]:bg-transparent",
+  "group/tabs-list cursor-pointer items-center justify-center gap-1.5 p-0.5 text-muted-foreground bg-transparent group-data-horizontal/tabs:h-auto group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none data-[variant=line]:border-none data-[variant=line]:bg-transparent",
   {
     variants: {
       variant: {
-        default: "",
-        line: "gap-1 bg-transparent",
+        default: "inline-flex w-fit",
+        line: "inline-flex w-fit gap-1 bg-transparent",
+        full: "flex w-full",
       },
     },
     defaultVariants: {
@@ -59,7 +60,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex items-center justify-center gap-1.5 rounded-md border-2 border-transparent px-3 py-1 text-sm font-semibold whitespace-nowrap text-foreground/70 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-active:border-border data-active:bg-background data-active:text-foreground data-active:shadow-neo data-active:-translate-x-px data-active:-translate-y-px dark:data-active:bg-card hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-lg border-2 border-border bg-card px-3.5 py-1.5 text-xs font-bold whitespace-nowrap text-foreground/80 shadow-[1.5px_1.5px_0px_0px_var(--border)] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-active:bg-primary data-active:text-primary-foreground data-active:shadow-[3.5px_3.5px_0px_0px_var(--border)] data-active:translate-x-[-1.5px] data-active:translate-y-[-1.5px] hover:bg-muted hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

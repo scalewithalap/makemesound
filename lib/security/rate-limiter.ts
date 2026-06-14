@@ -1,6 +1,6 @@
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
-import { TIER_LIMITS, type TierName } from "./tier-limits";
+import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 
 const isConfigured = 
   process.env.UPSTASH_REDIS_REST_URL && 

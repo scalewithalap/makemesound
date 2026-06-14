@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { createServer, createAdmin } from "@/lib/supabase";
+import { createServer, createAdmin } from "@/lib/db/supabase";
 import { Sparkles, ArrowRight } from "lucide-react";
-import ImportButton from "@/app/s/[slug]/import-button";
+import ImportButton from "@/components/share/import-button";
 import { trackEvent } from "@/lib/analytics";
 
 interface SharedPageProps {

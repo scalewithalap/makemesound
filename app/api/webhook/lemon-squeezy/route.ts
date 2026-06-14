@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import crypto from "node:crypto";
-import { createAdmin } from "@/lib/supabase";
+import { createAdmin } from "@/lib/db/supabase";
 import { trackEvent } from "@/lib/analytics";
 
 interface LemonSqueezyWebhookPayload {

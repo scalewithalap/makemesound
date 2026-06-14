@@ -2,8 +2,8 @@
 
 import React, { useState, useTransition } from "react";
 import { Search, ShieldAlert, Settings, Calendar, MessageSquare, Flame } from "lucide-react";
-import { updateUserTier } from "./actions";
-import { useToast } from "@/app/dashboard/toast";
+import { updateUserTier } from "@/app/admin/users/actions";
+import { useToast } from "@/components/dashboard/toast";
 
 export interface AdminUserRecord {
   id: string;

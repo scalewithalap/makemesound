@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { Sparkles, ShieldAlert } from "lucide-react";
-import { TIER_LIMITS, type TierName } from "@/lib/tier-limits";
+import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

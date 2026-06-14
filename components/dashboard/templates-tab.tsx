@@ -3,6 +3,9 @@
 import React, { useState, useEffect } from "react";
 import { Copy, Plus, Trash2, Play, Loader2, X } from "lucide-react";
 import { useToast } from "./toast";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 interface Template {
   id: string;
@@ -173,42 +176,44 @@ export default function TemplatesTab() {
 
   if (loading) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-8 text-zinc-400">
-        <Loader2 className="w-6 h-6 animate-spin text-zinc-450 mb-2" />
-        <span className="text-xs">Loading templates...</span>
+      <div className="flex-1 flex flex-col items-center justify-center p-8 text-muted-foreground bg-background">
+        <Loader2 className="w-6 h-6 animate-spin text-foreground mb-2" />
+        <span className="text-xs font-bold uppercase tracking-wider">Loading templates...</span>
       </div>
     );
   }
 
   return (
-    <div className="flex-1 flex flex-col justify-between min-h-0 bg-[#f9f9f8]">
+    <div className="flex-1 flex flex-col justify-between min-h-0 bg-background">
       {/* Scrollable Templates List / Form */}
       <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
         {isCreating ? (
           /* Inline Creation Form */
-          <form onSubmit={handleCreate} className="bg-white border border-zinc-200/90 shadow-sm rounded-xl p-4 space-y-3 animate-scale-up">
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-2 mb-1">
-              <span className="text-xs font-bold text-zinc-800 flex items-center gap-1.5">
+          <form onSubmit={handleCreate} className="bg-card border-2 border-border shadow-neo rounded-xl p-4 space-y-3.5 animate-scale-up">
+            <div className="flex items-center justify-between border-b-2 border-border/10 pb-2 mb-1">
+              <span className="text-xs font-black text-foreground flex items-center gap-1.5 uppercase tracking-wider">
                 <Plus className="w-3.5 h-3.5" />
                 Create Template
               </span>
-              <button
+              <Button
                 type="button"
                 onClick={() => setIsCreating(false)}
-                className="p-1 hover:bg-zinc-100 rounded text-zinc-450 hover:text-zinc-650 cursor-pointer"
+                variant="ghost"
+                size="icon-xs"
+                className="text-muted-foreground hover:text-foreground shrink-0 rounded-md"
               >
                 <X className="w-3.5 h-3.5" />
-              </button>
+              </Button>
             </div>
 
             {/* Icon & Name */}
             <div className="flex gap-2.5">
-              <div className="relative w-10 shrink-0">
-                <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Icon</label>
+              <div className="relative w-14 shrink-0">
+                <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">Icon</label>
                 <select
                   value={icon}
                   onChange={(e) => setIcon(e.target.value)}
-                  className="w-full h-8 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-center text-sm cursor-pointer focus:outline-none"
+                  className="w-full h-10 bg-card hover:bg-muted text-foreground border-2 border-border font-bold text-center text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-lg"
                 >
                   <option value="📝">📝</option>
                   <option value="💡">💡</option>
@@ -219,25 +224,24 @@ export default function TemplatesTab() {
                 </select>
               </div>
               <div className="flex-1">
-                <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Name</label>
-                <input
+                <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">Name</label>
+                <Input
                   type="text"
                   required
                   placeholder="e.g. Follow-Up Draft"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full h-8 px-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs text-zinc-850 focus:outline-none focus:ring-1 focus:ring-indigo-500/30"
                 />
               </div>
             </div>
 
             {/* Tone Selector */}
             <div>
-              <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Tone Setting</label>
+              <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">Tone Setting</label>
               <select
                 value={toneSetting}
                 onChange={(e) => handleToneChange(e.target.value)}
-                className="w-full h-8 px-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs text-zinc-700 cursor-pointer focus:outline-none"
+                className="w-full h-10 px-2.5 bg-card border-2 border-border rounded-lg text-xs font-bold text-foreground cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring"
               >
                 {TONE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -249,42 +253,44 @@ export default function TemplatesTab() {
 
             {/* Input text draft */}
             <div>
-              <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Draft Text</label>
-              <textarea
+              <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">Draft Text</label>
+              <Textarea
                 required
                 placeholder="Paste the raw text you want as template prompt..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
-                className="w-full min-h-[70px] p-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs text-zinc-800 placeholder-zinc-450 focus:outline-none focus:ring-1 focus:ring-indigo-500/30 resize-none leading-relaxed"
+                className="w-full min-h-[70px] resize-none"
               />
             </div>
 
             {/* Submit */}
-            <button
+            <Button
               type="submit"
               disabled={submitting}
-              className="w-full h-8 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs flex items-center justify-center gap-1 shadow-xs cursor-pointer disabled:opacity-50 transition-colors"
+              className="w-full font-bold text-xs"
             >
               {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Save Template"}
-            </button>
+            </Button>
           </form>
         ) : templates.length === 0 ? (
           /* Empty List View */
-          <div className="h-full flex flex-col items-center justify-center py-12 text-center select-none">
-            <div className="p-3 bg-zinc-50 border border-zinc-150/40 rounded-2xl mb-4 text-zinc-350">
+          <div className="h-full flex flex-col items-center justify-center py-12 text-center select-none bg-background">
+            <div className="p-3 bg-card border-2 border-border rounded-xl mb-4 text-muted-foreground shadow-neo w-fit">
               <Copy className="w-6 h-6" />
             </div>
-            <h3 className="text-sm font-bold text-zinc-800 mb-1">No templates saved</h3>
-            <p className="text-[11px] text-zinc-450 max-w-[200px] leading-relaxed mb-4">
+            <h3 className="text-sm font-black text-foreground mb-1">No templates saved</h3>
+            <p className="text-[10px] text-muted-foreground max-w-[200px] leading-relaxed mb-4 font-semibold">
               Save reusable drafts and presets as templates for one-click loading.
             </p>
-            <button
+            <Button
               onClick={() => setIsCreating(true)}
-              className="px-4 py-1.5 bg-white border border-zinc-200 hover:border-zinc-300 text-zinc-750 text-xs font-semibold rounded-xl shadow-2xs flex items-center gap-1 cursor-pointer transition-all"
+              variant="outline"
+              size="sm"
+              className="font-bold flex items-center gap-1 shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               Create Template
-            </button>
+            </Button>
           </div>
         ) : (
           /* List of Templates */
@@ -293,22 +299,22 @@ export default function TemplatesTab() {
               <div
                 key={temp.id}
                 onClick={() => handleUse(temp)}
-                className="group/temp bg-white border border-zinc-200/60 hover:border-indigo-400/50 hover:bg-indigo-50/10 rounded-xl p-3 shadow-3xs cursor-pointer transition-all duration-300 flex items-start justify-between gap-3"
+                className="group/temp bg-card border-2 border-border hover:border-primary/50 rounded-xl p-3 shadow-neo cursor-pointer transition-all duration-300 flex items-start justify-between gap-3 hover:-translate-x-px hover:-translate-y-px hover:shadow-[6px_6px_0px_0px_var(--border)]"
               >
                 <div className="flex gap-2.5 min-w-0">
                   {/* Icon */}
-                  <span className="text-lg bg-zinc-50 border border-zinc-150/40 rounded-lg w-8.5 h-8.5 flex items-center justify-center shrink-0">
+                  <span className="text-lg bg-muted border-2 border-border rounded-lg w-9.5 h-9.5 flex items-center justify-center shrink-0 shadow-sm font-bold">
                     {temp.icon}
                   </span>
                   {/* Details */}
                   <div className="min-w-0 flex flex-col gap-0.5">
-                    <span className="text-xs font-bold text-zinc-800 truncate">
+                    <span className="text-xs font-bold text-foreground truncate">
                       {temp.name}
                     </span>
-                    <span className="text-[9px] font-bold text-indigo-750 uppercase tracking-wide">
+                    <span className="text-[9px] font-black text-primary uppercase tracking-wide">
                       {formatToneLabel(temp.tone_setting)}
                     </span>
-                    <span className="text-[9px] text-zinc-400 font-mono">
+                    <span className="text-[9px] text-muted-foreground font-bold font-mono">
                       Used {temp.use_count} times
                     </span>
                   </div>
@@ -316,23 +322,27 @@ export default function TemplatesTab() {
 
                 {/* Actions */}
                 <div className="flex items-center gap-1.5 opacity-0 group-hover/temp:opacity-100 transition-opacity">
-                  <button
+                  <Button
                     onClick={(e) => {
                       e.stopPropagation();
                       handleUse(temp);
                     }}
-                    className="p-1 hover:bg-indigo-50 hover:text-indigo-600 rounded text-zinc-400 transition-colors"
+                    variant="ghost"
+                    size="icon-xs"
+                    className="p-1 text-primary hover:text-primary rounded"
                     title="Load Template"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={(e) => handleDelete(temp.id, e)}
-                    className="p-1 hover:bg-red-50 hover:text-red-500 rounded text-zinc-400 transition-colors"
+                    variant="ghost"
+                    size="icon-xs"
+                    className="p-1 text-muted-foreground hover:text-destructive rounded"
                     title="Delete Template"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             ))}
@@ -342,14 +352,15 @@ export default function TemplatesTab() {
 
       {/* Floating Create CTA Button at Bottom */}
       {!isCreating && templates.length > 0 && (
-        <div className="p-4 border-t border-zinc-200/60 bg-white/40">
-          <button
+        <div className="p-4 border-t-2 border-border bg-card">
+          <Button
             onClick={() => setIsCreating(true)}
-            className="w-full py-2 bg-white border border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50 text-zinc-700 rounded-xl text-xs font-semibold shadow-2xs flex items-center justify-center gap-1 cursor-pointer transition-all"
+            variant="outline"
+            className="w-full font-bold text-xs"
           >
-            <Plus className="w-4 h-4 text-zinc-500" />
+            <Plus className="w-4 h-4" />
             Create Template
-          </button>
+          </Button>
         </div>
       )}
     </div>

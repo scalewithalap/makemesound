@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { createServer } from "@/lib/supabase";
-import { consumeStreakFreeze } from "@/lib/streaks";
+import { createServer } from "@/lib/db/supabase";
+import { consumeStreakFreeze } from "@/lib/services/streaks";
 
 export async function POST() {
   try {

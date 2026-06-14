@@ -1,4 +1,4 @@
-import { createAdmin } from "@/lib/supabase";
+import { createAdmin } from "@/lib/db/supabase";
 import { CheckCircle, AlertTriangle, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 

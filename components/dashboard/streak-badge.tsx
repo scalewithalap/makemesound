@@ -35,7 +35,10 @@ export default function StreakBadge({ initialStreakData }: StreakBadgeProps) {
   // Click outside to close popover
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (popoverRef.current && !popoverRef.current.contains(event.target as Node)) {
+      if (
+        popoverRef.current &&
+        !popoverRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     }
@@ -48,8 +51,11 @@ export default function StreakBadge({ initialStreakData }: StreakBadgeProps) {
   if (!streak) {
     // Render inactive state
     return (
-      <div className="flex items-center gap-1 bg-zinc-50 border border-zinc-200/50 rounded-lg px-2 py-0.5 text-zinc-400 cursor-help" title="No active streak yet">
-        <Flame className="w-3.5 h-3.5 text-zinc-300" />
+      <div
+        className="flex items-center gap-1 bg-muted border-2 border-border rounded-lg px-2.5 py-1 text-muted-foreground select-none"
+        title="No active streak yet"
+      >
+        <Flame className="w-3.5 h-3.5 text-muted-foreground/60" />
         <span className="font-bold text-[11px] font-mono">0d</span>
       </div>
     );
@@ -102,17 +108,17 @@ export default function StreakBadge({ initialStreakData }: StreakBadgeProps) {
       {/* Badge Pill */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-1.5 rounded-lg px-2.5 py-0.5 text-xs font-bold font-mono transition-all duration-300 border cursor-pointer select-none ${
+        className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold font-mono transition-all duration-150 border-2 border-border cursor-pointer select-none active:translate-x-0 active:translate-y-0 active:shadow-none ${
           streak.currentStreak > 0
-            ? "bg-amber-50/70 border-amber-200/60 text-amber-700 hover:bg-amber-100/70 hover:border-amber-300"
-            : "bg-zinc-50 border-zinc-200/60 text-zinc-400 hover:bg-zinc-100"
+            ? "bg-amber-400 text-foreground shadow-[2px_2px_0px_0px_var(--border)] hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0px_0px_var(--border)]"
+            : "bg-muted text-muted-foreground shadow-[2px_2px_0px_0px_var(--border)] hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0px_0px_var(--border)]"
         }`}
       >
         <Flame
           className={`w-3.5 h-3.5 transition-transform duration-300 ${
             streak.currentStreak > 0
-              ? "text-amber-500 fill-amber-500 animate-pulse hover:scale-110"
-              : "text-zinc-350"
+              ? "text-amber-650 fill-current hover:scale-115"
+              : "text-muted-foreground/60"
           }`}
         />
         <span>{streak.currentStreak}d</span>
@@ -120,48 +126,62 @@ export default function StreakBadge({ initialStreakData }: StreakBadgeProps) {
 
       {/* Popover Detail Card */}
       {isOpen && (
-        <div className="absolute right-0 mt-2.5 w-64 bg-white/95 backdrop-blur-xl border border-zinc-200/80 shadow-xl rounded-2xl p-4 z-40 select-none animate-scale-up">
+        <div className="absolute right-0 mt-2.5 w-64 bg-card border-2 border-border shadow-neo rounded-xl p-4 z-40 select-none animate-scale-up text-foreground">
           {/* Header */}
-          <div className="flex items-center gap-2 border-b border-zinc-100 pb-2 mb-3">
+          <div className="flex items-center gap-2 border-b-2 border-border/10 pb-2 mb-3">
             <Flame className="w-5 h-5 text-amber-500 fill-amber-500" />
             <div>
-              <h4 className="text-xs font-bold text-zinc-850">Streak Status</h4>
-              <p className="text-[10px] text-zinc-400 font-medium">{milestone.label} Level</p>
+              <h4 className="text-xs font-black text-foreground uppercase tracking-wide">
+                Streak Status
+              </h4>
+              <p className="text-[10px] text-muted-foreground font-bold">
+                {milestone.label} Level
+              </p>
             </div>
           </div>
 
           {/* Stats Rows */}
-          <div className="space-y-2 text-[11px] text-zinc-500 mb-4">
+          <div className="space-y-2 text-[11px] text-muted-foreground mb-4">
             <div className="flex justify-between">
               <span>Current Streak</span>
-              <span className="font-bold text-zinc-700 font-mono">{streak.currentStreak} days</span>
+              <span className="font-extrabold text-foreground font-mono">
+                {streak.currentStreak} days
+              </span>
             </div>
             <div className="flex justify-between">
               <span>Longest Streak</span>
-              <span className="font-bold text-zinc-700 font-mono">{streak.longestStreak} days</span>
+              <span className="font-extrabold text-foreground font-mono">
+                {streak.longestStreak} days
+              </span>
             </div>
             <div className="flex justify-between">
               <span>Total Active Days</span>
-              <span className="font-bold text-zinc-700 font-mono">{streak.totalActiveDays} days</span>
-            </div>
-            <div className="flex justify-between items-center border-t border-zinc-100 pt-2 mt-1">
-              <span className="flex items-center gap-1">
-                Streak Freezes
-                <ShieldAlert className="w-3.5 h-3.5 text-zinc-400" />
+              <span className="font-extrabold text-foreground font-mono">
+                {streak.totalActiveDays} days
               </span>
-              <span className="font-bold text-zinc-700 font-mono">
+            </div>
+            <div className="flex justify-between items-center border-t-2 border-border/10 pt-2 mt-1">
+              <span className="flex items-center gap-1 font-bold">
+                Streak Freezes
+                <ShieldAlert className="w-3.5 h-3.5 text-muted-foreground" />
+              </span>
+              <span className="font-black text-foreground font-mono">
                 {streak.freezeCount}/{streak.maxFreezes}
               </span>
             </div>
             {streak.translationsThisWeek !== undefined && (
-              <div className="border-t border-zinc-100 pt-2 mt-1 space-y-2">
+              <div className="border-t-2 border-border/10 pt-2 mt-1 space-y-2">
                 <div className="flex justify-between">
                   <span>This Week</span>
-                  <span className="font-bold text-zinc-700 font-mono">{streak.translationsThisWeek} translations</span>
+                  <span className="font-extrabold text-foreground font-mono">
+                    {streak.translationsThisWeek} translations
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Daily Average</span>
-                  <span className="font-bold text-zinc-700 font-mono">{streak.avgTranslationsPerDay}/day</span>
+                  <span className="font-extrabold text-foreground font-mono">
+                    {streak.avgTranslationsPerDay}/day
+                  </span>
                 </div>
               </div>
             )}
@@ -169,28 +189,40 @@ export default function StreakBadge({ initialStreakData }: StreakBadgeProps) {
 
           {/* Milestone Badges */}
           {streak.currentStreak >= 7 && (
-            <div className="mt-3 pt-2.5 border-t border-zinc-100 mb-3">
-              <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider block mb-1.5">
+            <div className="mt-3 pt-2.5 border-t-2 border-border/10 mb-3">
+              <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider block mb-1.5">
                 Earned Badges
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {streak.currentStreak >= 7 && (
-                  <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[9px] font-bold shadow-3xs" title="7-day streak milestone badge">
+                  <span
+                    className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg bg-amber-100 border-2 border-border text-foreground text-[9px] font-black shadow-3xs"
+                    title="7-day streak milestone badge"
+                  >
                     🔥 7d Streaker
                   </span>
                 )}
                 {streak.currentStreak >= 30 && (
-                  <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-750 text-[9px] font-bold shadow-3xs" title="30-day streak milestone badge">
+                  <span
+                    className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg bg-indigo-100 border-2 border-border text-foreground text-[9px] font-black shadow-3xs"
+                    title="30-day streak milestone badge"
+                  >
                     👑 30d Elite
                   </span>
                 )}
                 {streak.currentStreak >= 100 && (
-                  <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-violet-50 border border-violet-200 text-violet-750 text-[9px] font-bold shadow-3xs" title="100-day streak milestone badge">
+                  <span
+                    className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg bg-violet-100 border-2 border-border text-foreground text-[9px] font-black shadow-3xs"
+                    title="100-day streak milestone badge"
+                  >
                     🎖️ 100d Centurion
                   </span>
                 )}
                 {streak.currentStreak >= 365 && (
-                  <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-250 text-emerald-700 text-[9px] font-bold shadow-3xs" title="365-day streak milestone badge">
+                  <span
+                    className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg bg-emerald-100 border-2 border-border text-foreground text-[9px] font-black shadow-3xs"
+                    title="365-day streak milestone badge"
+                  >
                     🌌 365d Legend
                   </span>
                 )}
@@ -200,11 +232,18 @@ export default function StreakBadge({ initialStreakData }: StreakBadgeProps) {
 
           {/* Milestone Target */}
           {milestone.next && (
-            <div className="bg-zinc-50 border border-zinc-150/40 rounded-xl p-2.5 mb-3.5 flex items-start gap-2">
-              <Award className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-              <div className="text-[10px] leading-relaxed text-zinc-500">
-                <span className="font-bold text-indigo-600 block">Next Milestone</span>
-                Reach <span className="font-bold font-mono text-zinc-700">{milestone.next} days</span> for a special badge. Only {milestone.next - streak.currentStreak} days left!
+            <div className="bg-muted border-2 border-border rounded-xl p-2.5 mb-3.5 flex items-start gap-2">
+              <Award className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+              <div className="text-[10px] leading-relaxed text-foreground/90 font-semibold">
+                <span className="font-extrabold text-primary uppercase block">
+                  Next Milestone
+                </span>
+                Reach{" "}
+                <span className="font-black font-mono">
+                  {milestone.next} days
+                </span>{" "}
+                for a special badge. Only{" "}
+                {milestone.next - streak.currentStreak} days left!
               </div>
             </div>
           )}
@@ -214,7 +253,7 @@ export default function StreakBadge({ initialStreakData }: StreakBadgeProps) {
             <button
               onClick={handleUseFreeze}
               disabled={isFreezing}
-              className="w-full py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-100/50 text-indigo-700 font-bold text-[10px] tracking-wide uppercase transition-all duration-200 cursor-pointer disabled:opacity-50"
+              className="w-full py-1.5 rounded-lg bg-indigo-400 hover:bg-indigo-500 border-2 border-border text-foreground font-black text-[10px] tracking-wide uppercase transition-all duration-150 cursor-pointer shadow-[2px_2px_0px_0px_var(--border)] hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0px_0px_var(--border)] active:translate-x-0 active:translate-y-0 active:shadow-none disabled:opacity-50"
             >
               {isFreezing ? "Applying..." : "Use Streak Freeze"}
             </button>

@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { createAdmin } from "@/lib/supabase";
+import { createAdmin } from "@/lib/db/supabase";
 
 export const runtime = "edge";
 export const alt = process.env.NEXT_PUBLIC_APP_NAME

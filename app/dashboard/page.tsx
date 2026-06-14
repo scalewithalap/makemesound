@@ -1,8 +1,8 @@
-import { createServer } from "@/lib/supabase";
-import Workspace from "./workspace";
-import { TIER_LIMITS, type TierName } from "@/lib/tier-limits";
-import { getStreakData } from "@/lib/streaks";
-import { type StreakData } from "./streak-badge";
+import { createServer } from "@/lib/db/supabase";
+import Workspace from "@/components/dashboard/workspace";
+import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
+import { getStreakData } from "@/lib/services/streaks";
+import { type StreakData } from "@/components/dashboard/streak-badge";
 
 export const metadata = {
   title: `Dashboard | ${process.env.NEXT_PUBLIC_APP_NAME}`,

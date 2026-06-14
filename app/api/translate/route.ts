@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { createServer } from "@/lib/supabase";
+import { createServer } from "@/lib/db/supabase";
 import { streamText } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
-import { TIER_LIMITS, type TierName } from "@/lib/tier-limits";
-import { checkRateLimit } from "@/lib/rate-limiter";
-import { recordActivity } from "@/lib/streaks";
+import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
+import { checkRateLimit } from "@/lib/security/rate-limiter";
+import { recordActivity } from "@/lib/services/streaks";
 import { randomUUID } from "crypto";
 import { trackEvent } from "@/lib/analytics";
 

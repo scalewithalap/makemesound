@@ -1,6 +1,6 @@
-import { createAdmin } from "@/lib/supabase";
-import UsersClient, { type AdminUserRecord } from "./users-client";
-import { ToastProvider } from "@/app/dashboard/toast";
+import { createAdmin } from "@/lib/db/supabase";
+import UsersClient, { type AdminUserRecord } from "@/components/admin/users/users-client";
+import { ToastProvider } from "@/components/dashboard/toast";
 
 export const dynamic = "force-dynamic";
 

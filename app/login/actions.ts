@@ -1,6 +1,6 @@
 "use server";
 
-import { createServer } from "@/lib/supabase";
+import { createServer } from "@/lib/db/supabase";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";

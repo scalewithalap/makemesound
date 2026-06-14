@@ -10,6 +10,9 @@ import {
   MessageSquare,
   Facebook,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function LoginPage() {
   const [activeTab, setActiveTab] = useState<"login" | "signup">("login");
@@ -65,112 +68,100 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center bg-zinc-950 font-sans overflow-hidden px-4">
+    <div className="relative min-h-screen w-full flex items-center justify-center bg-background font-sans overflow-hidden px-4 py-12 transition-colors duration-200">
       {/* Decorative background glows */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-violet-600/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Main Container */}
-      <div className="relative w-full max-w-md bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/80 rounded-2xl p-8 shadow-2xl transition-all duration-300">
+      <div className="relative w-full max-w-md bg-card border-2 border-border rounded-xl p-8 shadow-neo-lg transition-all duration-300">
         {/* Logo and Brand */}
         <div className="flex flex-col items-center mb-8 text-center">
-          <div className="w-12 h-12 rounded-xl bg-linear-to-tr from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-500/20 mb-3">
-            <Sparkles className="w-6 h-6 text-white" />
+          <div className="w-12 h-12 rounded-xl bg-primary border-2 border-border flex items-center justify-center shadow-neo mb-3">
+            <Sparkles className="w-6 h-6 text-primary-foreground" />
           </div>
-          <h1 className="text-2xl font-bold bg-linear-to-r from-zinc-50 via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
+          <h1 className="text-2xl font-black text-foreground">
             {process.env.NEXT_PUBLIC_APP_NAME}
           </h1>
-          <p className="text-zinc-400 text-sm mt-1">
+          <p className="text-muted-foreground text-xs font-semibold mt-1">
             Transform your text drafts into any voice or tone instantly.
           </p>
         </div>
 
         {/* Tab Selection */}
-        <div className="grid grid-cols-2 p-1 bg-zinc-950/80 border border-zinc-800/60 rounded-xl mb-6">
-          <button
-            onClick={() => {
-              setActiveTab("login");
-              setError(null);
-              setSuccess(null);
-            }}
-            className={`py-2 text-sm font-medium rounded-lg transition-all ${
-              activeTab === "login"
-                ? "bg-zinc-800 text-zinc-100 shadow"
-                : "text-zinc-400 hover:text-zinc-200"
-            }`}
-          >
-            Sign In
-          </button>
-          <button
-            onClick={() => {
-              setActiveTab("signup");
-              setError(null);
-              setSuccess(null);
-            }}
-            className={`py-2 text-sm font-medium rounded-lg transition-all ${
-              activeTab === "signup"
-                ? "bg-zinc-800 text-zinc-100 shadow"
-                : "text-zinc-400 hover:text-zinc-200"
-            }`}
-          >
-            Sign Up
-          </button>
-        </div>
+        <Tabs
+          value={activeTab}
+          onValueChange={(val) => {
+            setActiveTab(val as "login" | "signup");
+            setError(null);
+            setSuccess(null);
+          }}
+          className="mb-6 w-full"
+        >
+          <TabsList variant="full" className="h-auto p-0.5 bg-transparent border-0 gap-1.5">
+            <TabsTrigger value="login" className="flex-1 font-bold text-xs uppercase tracking-wider py-2">
+              Sign In
+            </TabsTrigger>
+            <TabsTrigger value="signup" className="flex-1 font-bold text-xs uppercase tracking-wider py-2">
+              Sign Up
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
 
         {/* Status Alerts */}
         {error && (
-          <div className="mb-4 p-3 bg-red-950/50 border border-red-800/40 rounded-xl text-red-400 text-sm">
+          <div className="mb-4 p-3 bg-destructive/10 border-2 border-destructive text-destructive text-xs font-bold rounded-lg shadow-sm">
             {error}
           </div>
         )}
         {success && (
-          <div className="mb-4 p-3 bg-emerald-950/50 border border-emerald-800/40 rounded-xl text-emerald-400 text-sm">
+          <div className="mb-4 p-3 bg-emerald-50 border-2 border-emerald-500 text-emerald-700 text-xs font-bold rounded-lg shadow-sm">
             {success}
           </div>
         )}
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4 mb-6">
-          <div className="space-y-1">
-            <label className="text-xs font-semibold text-zinc-400 uppercase tracking-wider block">
+          <div className="space-y-1.5 text-left">
+            <label className="text-[10px] font-black text-muted-foreground uppercase tracking-wider block">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
-              <input
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Input
                 type="email"
                 required
                 disabled={isPending}
                 placeholder="you@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-zinc-950/80 border border-zinc-800 focus:border-violet-500 rounded-xl py-2.5 pl-10 pr-4 text-zinc-200 placeholder-zinc-600 focus:outline-none focus:ring-1 focus:ring-violet-500 transition-all text-sm disabled:opacity-50"
+                className="pl-10"
               />
             </div>
           </div>
 
-          <div className="space-y-1">
-            <label className="text-xs font-semibold text-zinc-400 uppercase tracking-wider block">
+          <div className="space-y-1.5 text-left">
+            <label className="text-[10px] font-black text-muted-foreground uppercase tracking-wider block">
               Password
             </label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
-              <input
+              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Input
                 type="password"
                 required
                 disabled={isPending}
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-zinc-950/80 border border-zinc-800 focus:border-violet-500 rounded-xl py-2.5 pl-10 pr-4 text-zinc-200 placeholder-zinc-600 focus:outline-none focus:ring-1 focus:ring-violet-500 transition-all text-sm disabled:opacity-50"
+                className="pl-10"
               />
             </div>
           </div>
 
-          <button
+          <Button
             type="submit"
             disabled={isPending}
-            className="w-full h-11 bg-linear-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-medium rounded-xl shadow-lg shadow-violet-600/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:pointer-events-none"
+            className="w-full h-11 font-black text-base mt-2"
           >
             {isPending ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -179,29 +170,30 @@ export default function LoginPage() {
             ) : (
               "Create Account"
             )}
-          </button>
+          </Button>
         </form>
 
         {/* Divider */}
         <div className="relative flex items-center justify-center my-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-zinc-800/80" />
+            <div className="w-full border-t-2 border-border/10" />
           </div>
-          <span className="relative bg-zinc-900 px-3 text-xs font-medium text-zinc-500 uppercase tracking-wider">
+          <span className="relative bg-card px-3 text-[10px] font-black text-muted-foreground uppercase tracking-wider">
             Or continue with
           </span>
         </div>
 
         {/* Social Logins */}
         <div className="grid grid-cols-3 gap-3">
-          <button
+          <Button
             type="button"
             disabled={isPending}
             onClick={() => handleOAuth("google")}
-            className="flex items-center justify-center h-10 bg-zinc-950/80 border border-zinc-800 hover:bg-zinc-850 hover:border-zinc-700 text-zinc-300 hover:text-white rounded-xl transition-all disabled:opacity-50"
+            variant="outline"
+            className="flex items-center justify-center h-10"
             title="Sign in with Google"
           >
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                 fill="#4285F4"
@@ -219,27 +211,29 @@ export default function LoginPage() {
                 fill="#EA4335"
               />
             </svg>
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
             disabled={isPending}
             onClick={() => handleOAuth("facebook")}
-            className="flex items-center justify-center h-10 bg-zinc-950/80 border border-zinc-800 hover:bg-zinc-850 hover:border-zinc-700 text-blue-500 hover:text-blue-400 rounded-xl transition-all disabled:opacity-50"
+            variant="outline"
+            className="flex items-center justify-center h-10 text-blue-600 hover:text-blue-700"
             title="Sign in with Facebook"
           >
-            <Facebook className="w-5 h-5 fill-current" />
-          </button>
+            <Facebook className="w-5 h-5 fill-current shrink-0" />
+          </Button>
 
-          <button
+          <Button
             type="button"
             disabled={isPending}
             onClick={() => handleOAuth("discord")}
-            className="flex items-center justify-center h-10 bg-zinc-950/80 border border-zinc-800 hover:bg-zinc-850 hover:border-zinc-700 text-indigo-500 hover:text-indigo-400 rounded-xl transition-all disabled:opacity-50"
+            variant="outline"
+            className="flex items-center justify-center h-10 text-indigo-600 hover:text-indigo-700"
             title="Sign in with Discord"
           >
-            <MessageSquare className="w-5 h-5 fill-current" />
-          </button>
+            <MessageSquare className="w-5 h-5 fill-current shrink-0" />
+          </Button>
         </div>
       </div>
     </div>

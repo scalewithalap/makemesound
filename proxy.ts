@@ -1,5 +1,5 @@
 import { type NextRequest } from "next/server";
-import { updateSession } from "@/lib/supabase";
+import { updateSession } from "@/lib/db/supabase";
 
 export async function proxy(request: NextRequest) {
   return await updateSession(request);

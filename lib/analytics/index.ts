@@ -1,4 +1,4 @@
-import { createAdmin } from "./supabase";
+import { createAdmin } from "@/lib/db/supabase";
 
 export async function trackEvent(
   eventType: string,

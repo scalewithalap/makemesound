@@ -1,5 +1,5 @@
-import { createAdmin } from "@/lib/supabase";
-import AnalyticsClient, { type LoggedEvent } from "./analytics-client";
+import { createAdmin } from "@/lib/db/supabase";
+import AnalyticsClient, { type LoggedEvent } from "@/components/admin/analytics/analytics-client";
 
 export const dynamic = "force-dynamic";
 

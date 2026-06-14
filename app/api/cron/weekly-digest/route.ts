@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { createAdmin } from "@/lib/supabase";
-import { sendWeeklyDigest, type WeeklyDigestData } from "@/lib/email";
+import { createAdmin } from "@/lib/db/supabase";
+import { sendWeeklyDigest, type WeeklyDigestData } from "@/lib/services/email";
 
 export async function GET(request: Request) {
   return handleCron(request);

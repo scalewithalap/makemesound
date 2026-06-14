@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle, Loader2, ArrowRight } from "lucide-react";
 import { useToast } from "./toast";
-import { trackEventClient } from "@/lib/analytics-client";
+import { trackEventClient } from "@/lib/analytics/client";
 import {
   Dialog,
   DialogContent,

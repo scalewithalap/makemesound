@@ -1,5 +1,5 @@
-import { createAdmin } from "./supabase";
-import { trackEvent } from "./analytics";
+import { createAdmin } from "@/lib/db/supabase";
+import { trackEvent } from "@/lib/analytics";
 
 export interface StreakResult {
   streakUpdated: boolean;

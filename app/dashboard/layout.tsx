@@ -1,19 +1,7 @@
-import { createServer } from "@/lib/supabase";
+import { createServer } from "@/lib/db/supabase";
 import { redirect } from "next/navigation";
-import Link from "next/link";
-import {
-  Sparkles,
-  Plus,
-  LogOut,
-  Search,
-  PanelLeft,
-  Download,
-} from "lucide-react";
-import { signOut } from "@/app/login/actions";
-import SidebarPanel from "./sidebar-panel";
-import { ToastProvider } from "./toast";
-import BillingLink from "./billing-link";
-import SidebarSettings from "./sidebar-settings";
+import { ToastProvider } from "@/components/dashboard/toast";
+import DashboardLayoutClient from "@/components/dashboard/layout-client";
 
 export default async function DashboardLayout({
   children,
@@ -53,99 +41,16 @@ export default async function DashboardLayout({
 
   return (
     <ToastProvider>
-      <div className="flex flex-col md:flex-row min-h-screen bg-[#fcfcfb] text-zinc-800 font-sans antialiased">
-        {/* Left Sidebar */}
-        <aside className="w-full md:w-80 shrink-0 border-b md:border-b-0 md:border-r border-zinc-200/80 bg-[#f9f9f8] md:h-screen sticky top-0 flex flex-col justify-between">
-          <div className="flex flex-col flex-1 min-h-0">
-            {/* Sidebar Brand Header */}
-            <div className="p-5 flex items-center justify-between border-b border-zinc-100/60">
-              <Link href="/" className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-violet-600 to-indigo-600 flex items-center justify-center shadow-md shadow-violet-500/10">
-                  <Sparkles className="w-4 h-4 text-white" />
-                </div>
-                <span className="font-bold text-sm tracking-tight text-zinc-800">
-                  {process.env.NEXT_PUBLIC_APP_NAME}
-                </span>
-              </Link>
-              <div className="flex items-center gap-2 text-zinc-400">
-                <button
-                  className="p-1 hover:bg-zinc-200/50 hover:text-zinc-650 rounded-lg transition-all"
-                  title="Search"
-                >
-                  <Search className="w-4 h-4" />
-                </button>
-                <button
-                  className="p-1 hover:bg-zinc-200/50 hover:text-zinc-650 rounded-lg transition-all"
-                  title="Toggle Sidebar"
-                >
-                  <PanelLeft className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* New Chat Button */}
-            <div className="p-4">
-              <Link
-                href="/dashboard"
-                className="flex items-center justify-center gap-2 w-full py-2 bg-white border border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50 text-zinc-700 rounded-xl text-sm font-medium shadow-xs transition-all"
-              >
-                <Plus className="w-4 h-4 text-zinc-500" />
-                New Translation
-              </Link>
-            </div>
-
-            {/* Sidebar tabs switcher panel (Recents, Favorites, Templates) */}
-            <SidebarPanel conversations={conversations || []} />
-          </div>
-
-          {/* User profile section at bottom */}
-          <div className="p-4 border-t border-zinc-200/60 bg-[#f9f9f8] flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold text-white shadow-inner shrink-0">
-                {initials}
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="text-xs font-semibold text-zinc-800 truncate leading-none mb-1">
-                  {capitalizedName}
-                </span>
-                <span className="text-[10px] text-zinc-400 truncate leading-none">
-                  {displayTier}
-                </span>
-                {profile?.payment_gateway_customer_id && tier !== "free" && (
-                  <BillingLink
-                    customerId={profile.payment_gateway_customer_id}
-                    tier={tier}
-                  />
-                )}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1 shrink-0">
-              <SidebarSettings />
-              <button
-                className="p-2 hover:bg-zinc-200/50 text-zinc-400 hover:text-zinc-750 rounded-xl transition-all"
-                title="Download Desktop App"
-              >
-                <Download className="w-4 h-4" />
-              </button>
-              <form action={signOut}>
-                <button
-                  type="submit"
-                  className="p-2 hover:bg-zinc-200/50 text-zinc-400 hover:text-red-500 rounded-xl transition-all"
-                  title="Sign Out"
-                >
-                  <LogOut className="w-4 h-4" />
-                </button>
-              </form>
-            </div>
-          </div>
-        </aside>
-
-        {/* Main Area */}
-        <main className="flex-1 flex flex-col md:h-screen md:overflow-y-auto bg-[#fcfcfb]">
-          {children}
-        </main>
-      </div>
+      <DashboardLayoutClient
+        initials={initials}
+        capitalizedName={capitalizedName}
+        displayTier={displayTier}
+        paymentGatewayCustomerId={profile?.payment_gateway_customer_id}
+        tier={tier}
+        conversations={conversations || []}
+      >
+        {children}
+      </DashboardLayoutClient>
     </ToastProvider>
   );
 }

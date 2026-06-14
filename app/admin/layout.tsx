@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { createServer } from "@/lib/supabase";
+import { createServer } from "@/lib/db/supabase";
 import { Sparkles, Users, Activity, BarChart2, ArrowLeft } from "lucide-react";
 
 export default async function AdminLayout({

@@ -1,6 +1,6 @@
 "use server";
 
-import { createAdmin } from "@/lib/supabase";
+import { createAdmin } from "@/lib/db/supabase";
 import { revalidatePath } from "next/cache";
 
 export async function updateUserTier(userId: string, tier: string, type: string) {

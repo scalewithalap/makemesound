@@ -1,9 +1,9 @@
-import { createServer } from "@/lib/supabase";
+import { createServer } from "@/lib/db/supabase";
 import { redirect } from "next/navigation";
-import Workspace from "../../workspace";
-import { TIER_LIMITS, type TierName } from "@/lib/tier-limits";
-import { getStreakData } from "@/lib/streaks";
-import { type StreakData } from "../../streak-badge";
+import Workspace from "@/components/dashboard/workspace";
+import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
+import { getStreakData } from "@/lib/services/streaks";
+import { type StreakData } from "@/components/dashboard/streak-badge";
 
 interface PageProps {
   params: Promise<{ id: string }>;
