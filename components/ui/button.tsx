@@ -10,16 +10,16 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border-2 border-border bg-primary text-primary-foreground shadow-neo hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[7px_7px_0px_0px_var(--border)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "bg-primary text-primary-foreground shadow-neo hover:scale-[1.02] hover:shadow-neo-lg active:scale-[0.98]",
         outline:
-          "border-2 border-border bg-background text-foreground shadow-neo hover:bg-muted hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[7px_7px_0px_0px_var(--border)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none dark:bg-card dark:hover:bg-muted",
+          "border border-border bg-background text-foreground shadow-neo hover:bg-muted hover:scale-[1.02] active:scale-[0.98] dark:bg-card dark:hover:bg-muted",
         secondary:
-          "border-2 border-border bg-secondary text-secondary-foreground shadow-neo hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[7px_7px_0px_0px_var(--border)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "bg-secondary text-secondary-foreground shadow-neo hover:scale-[1.02] active:scale-[0.98]",
         ghost:
-          "border-2 border-transparent bg-transparent hover:bg-muted hover:text-foreground hover:border-border hover:shadow-neo hover:-translate-x-[2px] hover:-translate-y-[2px] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "bg-transparent hover:bg-muted hover:text-foreground hover:scale-[1.02] active:scale-[0.98]",
         destructive:
-          "border-2 border-border bg-destructive text-destructive-foreground shadow-neo hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[7px_7px_0px_0px_var(--border)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
-        link: "text-primary border-transparent shadow-none hover:underline hover:translate-x-0 hover:translate-y-0 active:translate-x-0 active:translate-y-0",
+          "bg-destructive text-destructive-foreground shadow-neo hover:scale-[1.02] active:scale-[0.98]",
+        link: "text-primary shadow-none hover:underline hover:scale-100 active:scale-100",
       },
       size: {
         default: "h-10 gap-1.5 px-4 rounded-lg",

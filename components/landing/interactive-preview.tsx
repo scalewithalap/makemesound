@@ -1,0 +1,148 @@
+"use client";
+
+import React, { useState } from "react";
+import { cn } from "@/lib/utils";
+import { Check, Copy } from "lucide-react";
+
+const PREVIEW_TONES = [
+  {
+    id: "cool",
+    label: "Cool",
+    color: "bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-900/50",
+    text: "Let's sync up on those open items so we can get this launch across the finish line. Let me know what you need on your end."
+  },
+  {
+    id: "polite",
+    label: "Polite",
+    color: "bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/50",
+    text: "Could you please double-check the latest updates? We want to make sure everything is in place so we can launch successfully."
+  },
+  {
+    id: "flirty",
+    label: "Flirty",
+    color: "bg-pink-100 dark:bg-pink-950/40 text-pink-700 dark:text-pink-300 border-pink-200 dark:border-pink-900/50",
+    text: "Are we still on for launching this? Can't wait to see what you've cooked up... 😉"
+  },
+  {
+    id: "romantic",
+    label: "Romantic",
+    color: "bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900/50",
+    text: "I appreciate the dedication you put into this, and I'm really looking forward to celebrating our launch together."
+  },
+  {
+    id: "professional",
+    label: "Diplomatic",
+    color: "bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-900/50",
+    text: "To ensure a successful launch, let's align on these outstanding tasks as soon as possible. Thank you for your support."
+  }
+];
+
+export default function InteractivePreview() {
+  const [activeTone, setActiveTone] = useState("cool");
+  const [copied, setCopied] = useState(false);
+
+  const activeData = PREVIEW_TONES.find((t) => t.id === activeTone) || PREVIEW_TONES[0];
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(activeData.text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  return (
+    <div className="w-full max-w-4xl mx-auto py-6">
+      {/* Tone Switcher Pills */}
+      <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+        {PREVIEW_TONES.map((tone) => (
+          <button
+            key={tone.id}
+            onClick={() => setActiveTone(tone.id)}
+            className={cn(
+              "px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-200 cursor-pointer border",
+              activeTone === tone.id
+                ? "bg-primary text-primary-foreground border-transparent shadow-neo scale-105"
+                : "bg-card text-muted-foreground border-border hover:text-foreground hover:scale-[1.02]"
+            )}
+          >
+            {tone.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Floating Cards Workspace Stack */}
+      <div className="relative min-h-[460px] md:min-h-[360px] flex flex-col items-center">
+        {/* Card 1: Input Card (Floats on Top) */}
+        <div className="w-full max-w-2xl bg-card border border-border rounded-2xl p-6 shadow-neo z-10 transition-all duration-300 hover:scale-[1.01]">
+          <div className="flex items-center justify-between border-b border-border/10 pb-3 mb-4">
+            <span className="px-2.5 py-0.5 rounded-full bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-black uppercase tracking-wider">
+              Raw Draft Input
+            </span>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+            </div>
+          </div>
+          <p className="text-foreground text-sm sm:text-base leading-relaxed font-semibold italic">
+            "I've told you three times already. I'm not going to keep repeating myself. Do your job so we can launch this."
+          </p>
+        </div>
+
+        {/* Overlapping Deck: Output Cards */}
+        <div className="relative w-full max-w-2xl mt-6">
+          {PREVIEW_TONES.map((tone, idx) => {
+            const isActive = activeTone === tone.id;
+            // Visual offset for non-active cards to create stacked 3D look
+            const offsetIdx = (PREVIEW_TONES.findIndex((t) => t.id === activeTone) - idx + PREVIEW_TONES.length) % PREVIEW_TONES.length;
+            
+            return (
+              <div
+                key={tone.id}
+                style={{
+                  transform: isActive
+                    ? "translateY(0px) scale(1) rotate(0deg)"
+                    : `translateY(${12 + offsetIdx * 6}px) scale(${1 - offsetIdx * 0.02}) rotate(${offsetIdx * 0.5 - 0.25}deg)`,
+                  zIndex: isActive ? 5 : 4 - offsetIdx,
+                  opacity: isActive ? 1 : 0.4 - offsetIdx * 0.15
+                }}
+                className={cn(
+                  "absolute top-0 left-0 w-full bg-card border border-border rounded-2xl p-6 shadow-neo-lg transition-all duration-500 ease-out pointer-events-auto",
+                  !isActive && "pointer-events-none select-none"
+                )}
+              >
+                <div className="flex items-center justify-between border-b border-border/10 pb-3 mb-4">
+                  <span className={cn("px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-wider", tone.color)}>
+                    Transformed Output · {tone.label}
+                  </span>
+                  
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={handleCopy}
+                      className="text-muted-foreground hover:text-foreground p-1 rounded-md transition-colors"
+                      title="Copy translation"
+                    >
+                      {copied && isActive ? (
+                        <Check className="w-4 h-4 text-emerald-500" />
+                      ) : (
+                        <Copy className="w-4 h-4" />
+                      )}
+                    </button>
+                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                  </div>
+                </div>
+
+                <p className="text-foreground text-sm sm:text-base leading-relaxed font-semibold">
+                  {tone.text}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

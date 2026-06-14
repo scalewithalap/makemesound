@@ -4,11 +4,10 @@ import React, { useState } from "react";
 import CancelFlow from "./cancel-flow";
 
 interface BillingLinkProps {
-  customerId: string;
   tier: string;
 }
 
-export default function BillingLink({ customerId, tier }: BillingLinkProps) {
+export default function BillingLink({ tier }: BillingLinkProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -21,7 +20,7 @@ export default function BillingLink({ customerId, tier }: BillingLinkProps) {
         Manage Subscription
       </button>
       <a
-        href={`/api/customer-portal?customer_id=${customerId}`}
+        href="/api/customer-portal"
         target="_blank"
         rel="noopener noreferrer"
         className="text-[9px] text-zinc-400 hover:text-zinc-550 font-medium underline text-left leading-none"

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Sparkles, Check, ChevronRight, HelpCircle } from "lucide-react";
+import { Check, HelpCircle } from "lucide-react";
 import CheckoutButton from "./checkout-button";
 import { Card } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -48,35 +48,13 @@ export default function PricingClient({
   };
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground font-sans overflow-hidden flex flex-col justify-between transition-colors duration-200">
+    <div className="relative overflow-hidden transition-colors duration-200 py-16">
       {/* Decorative gradients (subtle) */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-radial-gradient from-primary/10 via-transparent to-transparent blur-[120px] pointer-events-none" />
       <div className="absolute -bottom-48 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[140px] pointer-events-none" />
 
-      {/* Header */}
-      <header className="relative z-10 w-full max-w-7xl mx-auto px-6 h-20 flex items-center justify-between border-b-2 border-border">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-lg bg-primary border-2 border-border flex items-center justify-center shadow-neo">
-            <Sparkles className="w-5 h-5 text-primary-foreground" />
-          </div>
-          <span className="font-extrabold text-lg tracking-tight text-foreground">
-            {process.env.NEXT_PUBLIC_SITE_URL?.replace(/^https?:\/\//, "")}
-          </span>
-        </Link>
-        <Link
-          href={isLoggedIn ? "/dashboard" : "/"}
-          className={cn(
-            buttonVariants({ variant: "outline", size: "sm" }),
-            "flex items-center gap-1.5",
-          )}
-        >
-          {isLoggedIn ? "Back to Dashboard" : "Back to Home"}
-          <ChevronRight className="w-4 h-4" />
-        </Link>
-      </header>
-
       {/* Main Container */}
-      <main className="relative z-10 flex-1 flex flex-col items-center max-w-6xl mx-auto px-6 py-16 text-center w-full">
+      <main className="relative z-10 flex flex-col items-center max-w-6xl mx-auto px-6 text-center w-full">
         {/* Title */}
         <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-4 text-foreground">
           Simple, transparent pricing
@@ -87,13 +65,13 @@ export default function PricingClient({
         </p>
 
         {/* Toggle Billing Interval */}
-        <div className="inline-flex items-center p-1 bg-muted border-2 border-border rounded-lg shadow-neo mb-16 relative">
+        <div className="inline-flex items-center p-1 bg-muted border border-border rounded-xl shadow-neo mb-16 relative">
           <button
             onClick={() => setBillingInterval("monthly")}
             className={cn(
-              "px-5 py-2 text-xs font-bold rounded-md transition-all duration-150 cursor-pointer border-2",
+              "px-5 py-2 text-xs font-bold rounded-lg transition-all duration-200 cursor-pointer border",
               billingInterval === "monthly"
-                ? "bg-primary text-primary-foreground border-border shadow-neo -translate-x-px -translate-y-px"
+                ? "bg-primary text-primary-foreground border-transparent shadow-neo scale-105"
                 : "bg-transparent text-muted-foreground border-transparent hover:text-foreground",
             )}
           >
@@ -102,28 +80,28 @@ export default function PricingClient({
           <button
             onClick={() => setBillingInterval("annual")}
             className={cn(
-              "px-5 py-2 text-xs font-bold rounded-md transition-all duration-150 relative cursor-pointer border-2",
+              "px-5 py-2 text-xs font-bold rounded-lg transition-all duration-200 relative cursor-pointer border",
               billingInterval === "annual"
-                ? "bg-primary text-primary-foreground border-border shadow-neo -translate-x-px -translate-y-px"
+                ? "bg-primary text-primary-foreground border-transparent shadow-neo scale-105"
                 : "bg-transparent text-muted-foreground border-transparent hover:text-foreground",
             )}
           >
             Annual
-            <span className="absolute -top-3.5 -right-3.5 px-1.5 py-0.5 bg-emerald-500 text-[7px] font-black text-white uppercase tracking-wider rounded-md border border-border shadow-sm">
+            <span className="absolute -top-3.5 -right-3.5 px-1.5 py-0.5 bg-emerald-500 text-[7px] font-black text-white uppercase tracking-wider rounded-md border border-border/20 shadow-sm">
               Save $20+
             </span>
           </button>
           <button
             onClick={() => setBillingInterval("lifetime")}
             className={cn(
-              "px-5 py-2 text-xs font-bold rounded-md transition-all duration-150 relative cursor-pointer border-2",
+              "px-5 py-2 text-xs font-bold rounded-lg transition-all duration-200 relative cursor-pointer border",
               billingInterval === "lifetime"
-                ? "bg-primary text-primary-foreground border-border shadow-neo -translate-x-px -translate-y-px"
+                ? "bg-primary text-primary-foreground border-transparent shadow-neo scale-105"
                 : "bg-transparent text-muted-foreground border-transparent hover:text-foreground",
             )}
           >
             Lifetime
-            <span className="absolute -top-3.5 -right-4 px-1.5 py-0.5 bg-accent text-[7px] font-black text-accent-foreground uppercase tracking-wider rounded-md border border-border shadow-sm">
+            <span className="absolute -top-3.5 -right-4 px-1.5 py-0.5 bg-accent text-[7px] font-black text-accent-foreground uppercase tracking-wider rounded-md border border-border/20 shadow-sm">
               Best Value
             </span>
           </button>
@@ -148,7 +126,7 @@ export default function PricingClient({
                 limit.
               </p>
 
-              <div className="border-t-2 border-border/10 my-6" />
+              <div className="border-t border-border/10 my-6" />
 
               <ul className="space-y-3.5 text-sm text-foreground/90 font-medium">
                 <li className="flex items-start gap-2.5">
@@ -223,7 +201,7 @@ export default function PricingClient({
                 Excellent for active writers, communication pros, and creators.
               </p>
 
-              <div className="border-t-2 border-border/10 my-6" />
+              <div className="border-t border-border/10 my-6" />
 
               <ul className="space-y-3.5 text-sm text-foreground/90 font-medium">
                 <li className="flex items-start gap-2.5">
@@ -287,8 +265,8 @@ export default function PricingClient({
           </Card>
 
           {/* Plan 3: Gold (Most Popular) */}
-          <Card className="flex flex-col justify-between p-8 text-left bg-card border-3 border-primary shadow-neo-lg relative">
-            <span className="absolute -top-3.5 left-8 px-3 py-1 bg-primary border-2 border-border text-[10px] font-black text-primary-foreground uppercase tracking-wider rounded-md shadow-neo">
+          <Card className="flex flex-col justify-between p-8 text-left bg-card border border-primary shadow-neo-lg relative scale-[1.02]">
+            <span className="absolute -top-3.5 left-8 px-3 py-1 bg-primary border border-border text-[10px] font-black text-primary-foreground uppercase tracking-wider rounded-md shadow-neo">
               Most Popular
             </span>
 
@@ -313,7 +291,7 @@ export default function PricingClient({
                 studios.
               </p>
 
-              <div className="border-t-2 border-border/10 my-6" />
+              <div className="border-t border-border/10 my-6" />
 
               <ul className="space-y-3.5 text-sm text-foreground/90 font-medium">
                 <li className="flex items-start gap-2.5">
@@ -382,13 +360,13 @@ export default function PricingClient({
         </div>
 
         {/* FAQs */}
-        <section className="mt-28 w-full max-w-4xl text-left border-t-2 border-border pt-16">
+        <section className="mt-28 w-full max-w-4xl text-left border-t border-border pt-16">
           <h2 className="text-2xl font-black text-foreground mb-8 text-center flex items-center justify-center gap-2">
             <HelpCircle className="w-6 h-6 text-primary" />
             Frequently Asked Questions
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-2 border-2 border-border p-5 rounded-lg bg-card shadow-neo">
+            <div className="space-y-2 border border-border p-5 rounded-2xl bg-card shadow-neo">
               <h4 className="font-bold text-foreground">
                 How do Lemon Squeezy checkouts work?
               </h4>
@@ -399,7 +377,7 @@ export default function PricingClient({
                 methods.
               </p>
             </div>
-            <div className="space-y-2 border-2 border-border p-5 rounded-lg bg-card shadow-neo">
+            <div className="space-y-2 border border-border p-5 rounded-2xl bg-card shadow-neo">
               <h4 className="font-bold text-foreground">
                 Can I change or cancel my plan later?
               </h4>
@@ -410,7 +388,7 @@ export default function PricingClient({
                 info.
               </p>
             </div>
-            <div className="space-y-2 border-2 border-border p-5 rounded-lg bg-card shadow-neo">
+            <div className="space-y-2 border border-border p-5 rounded-2xl bg-card shadow-neo">
               <h4 className="font-bold text-foreground">
                 What is the "Lifetime" option?
               </h4>
@@ -420,7 +398,7 @@ export default function PricingClient({
                 forever with no recurring monthly or annual subscription fees.
               </p>
             </div>
-            <div className="space-y-2 border-2 border-border p-5 rounded-lg bg-card shadow-neo">
+            <div className="space-y-2 border border-border p-5 rounded-2xl bg-card shadow-neo">
               <h4 className="font-bold text-foreground">
                 Is my payment secure?
               </h4>
@@ -433,17 +411,6 @@ export default function PricingClient({
           </div>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 w-full max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between border-t-2 border-border text-muted-foreground text-xs font-semibold">
-        <p>
-          &copy; {new Date().getFullYear()} {process.env.NEXT_PUBLIC_APP_NAME}.
-          All rights reserved.
-        </p>
-        <p className="mt-2 sm:mt-0">
-          Billing processed securely via Lemon Squeezy.
-        </p>
-      </footer>
     </div>
   );
 }

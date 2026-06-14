@@ -85,3 +85,28 @@ export async function signOut() {
   revalidatePath("/", "layout");
   redirect("/login");
 }
+
+export async function resetPassword(prevState: unknown, formData: FormData) {
+  const email = formData.get("email") as string;
+
+  if (!email) {
+    return { error: "Email address is required." };
+  }
+
+  const supabase = await createServer();
+  const hostHeaders = await headers();
+  const origin = hostHeaders.get("origin") || "";
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${origin}/reset-password`,
+  });
+
+  if (error) {
+    return { error: error.message };
+  }
+
+  return {
+    success: "If an account exists with that email, you'll receive a password reset link.",
+  };
+}
+

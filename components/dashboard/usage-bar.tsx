@@ -43,22 +43,22 @@ export default function UsageBar({
   const charLabel = maxChars >= 1000 ? `${maxChars / 1000}k` : maxChars;
 
   return (
-    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 bg-card border-2 border-border rounded-xl px-4 py-2.5 text-xs text-foreground shadow-neo transition-all">
+    <div className="flex flex-row items-center gap-2.5 sm:gap-6 bg-card border border-border rounded-xl px-2.5 py-1.5 sm:px-4 sm:py-2.5 text-[10px] sm:text-xs text-foreground shadow-neo-sm sm:shadow-neo transition-all duration-200">
       {/* Daily Usage Progress */}
-      <div className="flex items-center gap-3 w-full sm:w-auto" title={`${tier.charAt(0).toUpperCase() + tier.slice(1)} plan daily translations usage`}>
-        <span className="font-extrabold text-foreground tracking-wider uppercase text-[10px]">
+      <div className="flex items-center gap-2" title={`${tier.charAt(0).toUpperCase() + tier.slice(1)} plan daily translations usage`}>
+        <span className="font-extrabold text-foreground tracking-wider uppercase text-[9px] sm:text-[10px]">
           Today:
         </span>
-        <div className="flex items-center gap-2 flex-1 sm:flex-initial">
+        <div className="flex items-center gap-1.5">
           {!isInfinite && (
-            <div className="relative w-24 sm:w-28 h-3.5 bg-muted rounded-md overflow-hidden border-2 border-border">
+            <div className="hidden sm:block relative w-24 sm:w-28 h-3.5 bg-muted rounded-full overflow-hidden border border-border">
               <div
                 className={`h-full rounded-r-xs transition-all duration-500 ease-out ${barColor}`}
                 style={{ width: `${percentage}%` }}
               />
             </div>
           )}
-          <span className={`text-[11px] font-mono leading-none ${textColor}`}>
+          <span className={`font-mono leading-none text-[10px] sm:text-[11px] ${textColor}`}>
             {limitLabel}
           </span>
         </div>
@@ -68,10 +68,10 @@ export default function UsageBar({
       <div className="hidden sm:block w-0.5 h-5 bg-border/20" />
 
       {/* Character Limit Info */}
-      <div className="flex items-center gap-1.5 text-foreground/80 font-bold">
-        <Info className="w-3.5 h-3.5 text-foreground/75" />
+      <div className="flex items-center gap-1 text-foreground/80 font-bold shrink-0">
+        <Info className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-foreground/75" />
         <span>
-          {charLabel} char limit
+          {charLabel}<span className="hidden sm:inline"> char limit</span>
         </span>
       </div>
 
@@ -79,7 +79,9 @@ export default function UsageBar({
       <div className="hidden sm:block w-0.5 h-5 bg-border/20" />
 
       {/* Real StreakBadge component */}
-      <StreakBadge initialStreakData={streakData} />
+      <div className="shrink-0">
+        <StreakBadge initialStreakData={streakData} />
+      </div>
     </div>
   );
 }

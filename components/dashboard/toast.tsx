@@ -10,10 +10,19 @@ export interface ToastMessage {
   message: string;
   type: ToastType;
   duration?: number;
+  action?: {
+    label: string;
+    onClick: () => void;
+  };
 }
 
 interface ToastContextType {
-  showToast: (message: string, type?: ToastType, duration?: number) => void;
+  showToast: (
+    message: string,
+    type?: ToastType,
+    duration?: number,
+    action?: { label: string; onClick: () => void }
+  ) => void;
 }
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
@@ -34,9 +43,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const showToast = useCallback(
-    (message: string, type: ToastType = "info", duration = 4000) => {
+    (
+      message: string,
+      type: ToastType = "info",
+      duration = 4000,
+      action?: { label: string; onClick: () => void }
+    ) => {
       const id = Math.random().toString(36).substring(2, 9);
-      const newToast: ToastMessage = { id, message, type, duration };
+      const newToast: ToastMessage = { id, message, type, duration, action };
 
       setToasts((prev) => {
         // Keep max 3 toasts visible at once
@@ -93,14 +107,25 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-start gap-3 p-4 border rounded-2xl shadow-lg backdrop-blur-md transition-all duration-300 transform translate-y-0 opacity-100 animate-slide-in-right ${getBorderColor(
+            className={`pointer-events-auto flex items-center gap-3 p-4 border rounded-2xl shadow-lg backdrop-blur-md transition-all duration-300 transform translate-y-0 opacity-100 animate-slide-in-right ${getBorderColor(
               toast.type
             )}`}
           >
             {getIcon(toast.type)}
-            <div className="flex-1 text-xs font-medium text-zinc-700 leading-relaxed wrap-break-word">
+            <div className="flex-1 text-xs font-semibold text-zinc-750 leading-relaxed wrap-break-word">
               {toast.message}
             </div>
+            {toast.action && (
+              <button
+                onClick={() => {
+                  toast.action!.onClick();
+                  dismissToast(toast.id);
+                }}
+                className="px-2.5 py-1 rounded bg-violet-650 hover:bg-violet-750 text-[10px] font-black text-white uppercase border border-border/10 cursor-pointer transition-colors shrink-0"
+              >
+                {toast.action.label}
+              </button>
+            )}
             <button
               onClick={() => dismissToast(toast.id)}
               className="p-0.5 text-zinc-400 hover:text-zinc-650 hover:bg-zinc-100 rounded-full transition-all shrink-0 cursor-pointer"

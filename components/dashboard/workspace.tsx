@@ -25,16 +25,16 @@ import {
   Share2,
 } from "lucide-react";
 import UsageBar from "./usage-bar";
+import NotificationBell from "./notification-bell";
+import OnboardingWelcome from "./onboarding-welcome";
 import { trackEventClient } from "@/lib/analytics/client";
 import UpgradeModal, { type UpgradeModalContext } from "./upgrade-modal";
 import { type TierName } from "@/lib/config/tier-limits";
 import { useToast } from "./toast";
 import { type StreakData } from "./streak-badge";
-import { Card } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Dialog,
   DialogContent,
@@ -272,9 +272,35 @@ export default function Workspace({
   const [templateIcon, setTemplateIcon] = useState("📝");
   const [savingTemplate, setSavingTemplate] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
+  const [onboardingSeen, setOnboardingSeen] = useState(true);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const seen = localStorage.getItem("mms_onboarding_seen");
+      setOnboardingSeen(seen === "true");
+    }
+
+    const handleOnboardingDismissed = () => {
+      setOnboardingSeen(true);
+    };
+
+    const handlePushToast = (e: Event) => {
+      const customEvent = e as CustomEvent<{ message: string; type: "success" | "info" }>;
+      if (customEvent.detail) {
+        showToast(customEvent.detail.message, customEvent.detail.type);
+      }
+    };
+
+    window.addEventListener("onboarding-dismissed", handleOnboardingDismissed);
+    window.addEventListener("push-toast", handlePushToast);
+
+    return () => {
+      window.removeEventListener("onboarding-dismissed", handleOnboardingDismissed);
+      window.removeEventListener("push-toast", handlePushToast);
+    };
+  }, [showToast]);
 
   // Phase 3 Growth States
-  const [isSideBySide, setIsSideBySide] = useState(true);
   const [activeShares, setActiveShares] = useState<Record<string, string>>({}); // msg.id -> share_slug
   const [chosenVariations, setChosenVariations] = useState<
     Record<string, string>
@@ -289,6 +315,9 @@ export default function Workspace({
     }
     return {};
   });
+  const [viewedVariations, setViewedVariations] = useState<
+    Record<string, string>
+  >({});
   const [isGeneratingMoreForId, setIsGeneratingMoreForId] = useState<
     string | null
   >(null);
@@ -300,6 +329,55 @@ export default function Workspace({
     setCurrentDailyLimit(dailyLimit);
     setCurrentMaxChars(maxChars);
   }, [dailyUsed, dailyLimit, maxChars]);
+
+  // Draft auto-save: restore on mount (only for new translation pages)
+  const draftRestoredRef = useRef(false);
+  useEffect(() => {
+    if (draftRestoredRef.current || initialConversationId) return;
+    draftRestoredRef.current = true;
+
+    try {
+      const saved = localStorage.getItem("mms_draft");
+      if (saved) {
+        const draft = JSON.parse(saved);
+        if (draft.rawText?.trim()) {
+          setRawText(draft.rawText);
+          if (draft.toneSetting) setToneSetting(draft.toneSetting);
+          if (draft.parentTone) setParentTone(draft.parentTone);
+          // Slight delay so the toast system is ready
+          setTimeout(() => {
+            showToast("Draft restored from your last session ✏️", "info", 3000);
+          }, 500);
+        }
+      }
+    } catch {
+      // Ignore parse errors
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Draft auto-save: debounced save to localStorage
+  useEffect(() => {
+    // Only save drafts on the new translation page (no conversation ID yet)
+    if (initialConversationId) return;
+
+    const timer = setTimeout(() => {
+      if (rawText.trim()) {
+        try {
+          localStorage.setItem(
+            "mms_draft",
+            JSON.stringify({ rawText, toneSetting, parentTone }),
+          );
+        } catch {
+          // Storage full or unavailable
+        }
+      } else {
+        localStorage.removeItem("mms_draft");
+      }
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [rawText, toneSetting, parentTone, initialConversationId]);
 
   // Analytics tracking for Upgrade Modal
   useEffect(() => {
@@ -817,6 +895,14 @@ export default function Workspace({
             "success",
             6000,
           );
+          window.dispatchEvent(
+            new CustomEvent("push-notification", {
+              detail: {
+                type: "streak",
+                message: `🔥 Streak Milestone: You reached a ${milestoneReached}-day active streak! Keep up the great work! 🎉`,
+              },
+            })
+          );
           setShowConfetti(true);
           setTimeout(() => setShowConfetti(false), 4500);
         } else {
@@ -860,6 +946,29 @@ export default function Workspace({
       setStreamedOutput("");
       setIsStreaming(false);
       setCurrentDailyUsed((prev) => prev + 1);
+
+      // Check daily limit warning
+      const nextUsed = currentDailyUsed + 1;
+      const remaining = currentDailyLimit - nextUsed;
+      if (currentDailyLimit !== Infinity && remaining >= 0 && remaining <= 2) {
+        window.dispatchEvent(
+          new CustomEvent("push-notification", {
+            detail: {
+              type: "limit",
+              message: remaining === 0
+                ? "⚠️ You have reached your daily translation limit today!"
+                : `⚠️ Approaching daily limit: ${remaining} translation${remaining === 1 ? "" : "s"} remaining today.`,
+            },
+          })
+        );
+      }
+
+      // Clear saved draft after successful translation
+      try {
+        localStorage.removeItem("mms_draft");
+      } catch {
+        // Ignore
+      }
 
       // Step 5: Refresh server components or redirect to load the true DB state
       if (!initialConversationId) {
@@ -947,8 +1056,8 @@ export default function Workspace({
   return (
     <div className="flex-1 flex flex-col justify-between min-h-screen relative bg-background">
       {/* Top Navigation Row */}
-      <div className="w-full bg-background/80 backdrop-blur-md sticky top-0 z-20 border-b-2 border-border py-3.5 px-6 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="w-full bg-background/80 backdrop-blur-md sticky top-0 z-20 border-b-2 border-border py-2 px-4 sm:py-3.5 sm:px-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="flex items-center justify-between sm:justify-start gap-2.5 sm:gap-3 flex-wrap">
           <Link
             href="/pricing"
             className={cn(
@@ -964,7 +1073,7 @@ export default function Workspace({
           </Link>
 
           {/* Top Parent Tone Selection Dropdown */}
-          <div className="flex items-center gap-2 border-l-2 border-border pl-3">
+          <div className="flex items-center gap-2 border-l-2 border-border pl-2.5 sm:pl-3">
             <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">
               Primary Tone:
             </span>
@@ -972,7 +1081,7 @@ export default function Workspace({
               <select
                 value={parentTone}
                 onChange={(e) => handleParentToneChange(e.target.value)}
-                className="appearance-none bg-card hover:bg-muted text-foreground border-2 border-border font-bold text-xs py-1.5 pl-3 pr-8 rounded-lg transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring"
+                className="appearance-none bg-card hover:bg-muted text-foreground border-2 border-border font-bold text-xs py-1 pl-2.5 pr-7 rounded-lg transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring sm:py-1.5 sm:pl-3 sm:pr-8"
               >
                 {TONE_PRESETS.map((group) => (
                   <option key={group.group} value={group.group}>
@@ -980,9 +1089,9 @@ export default function Workspace({
                   </option>
                 ))}
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-foreground">
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-foreground">
                 <svg
-                  className="fill-current h-3.5 w-3.5"
+                  className="fill-current h-3 w-3 sm:h-3.5 sm:w-3.5"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 20 20"
                 >
@@ -993,7 +1102,7 @@ export default function Workspace({
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center justify-between sm:justify-end gap-2.5 sm:gap-4 flex-wrap">
           <UsageBar
             tier={subscriptionTier}
             dailyUsed={currentDailyUsed}
@@ -1001,22 +1110,41 @@ export default function Workspace({
             maxChars={currentMaxChars}
             streakData={streakData}
           />
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            className="text-muted-foreground hover:text-foreground shrink-0 rounded-md"
-            title="Help"
-          >
-            <CircleHelp className="w-5 h-5" />
-          </Button>
+          <div className="flex items-center gap-1">
+            <NotificationBell />
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              onClick={() => window.dispatchEvent(new CustomEvent("toggle-shortcuts"))}
+              className="text-muted-foreground hover:text-foreground shrink-0 rounded-md"
+              title="Keyboard Shortcuts (Press ?)"
+            >
+              <CircleHelp className="w-5 h-5" />
+            </Button>
+          </div>
         </div>
       </div>
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col justify-center">
         {!hasMessages ? (
-          /* Empty Workspace Welcome Screen (Claude Style) */
-          <div className="max-w-2xl w-full mx-auto px-6 py-12 flex flex-col items-center justify-center">
+          !onboardingSeen ? (
+            <OnboardingWelcome
+              onSelectTone={(tone) => {
+                const found = TONE_PRESETS.flatMap((g) => g.options).find(
+                  (o) => o.label.toLowerCase() === tone.toLowerCase() || o.value.toLowerCase() === tone.toLowerCase()
+                );
+                if (found) {
+                  setToneSetting(found.value);
+                } else {
+                  setToneSetting(tone);
+                }
+              }}
+              onTryExample={(text) => setRawText(text)}
+            />
+          ) : (
+            /* Empty Workspace Welcome Screen (Claude Style) */
+            <div className="max-w-2xl w-full mx-auto px-6 py-12 flex flex-col items-center justify-center">
             {/* Greeting */}
             <div className="flex items-center gap-3 mb-6">
               <svg
@@ -1049,7 +1177,7 @@ export default function Workspace({
                   value={rawText}
                   onChange={(e) => setRawText(e.target.value)}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
+                    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
                       e.preventDefault();
                       handleTranslate(e);
                     }
@@ -1192,42 +1320,12 @@ export default function Workspace({
                 <span>{error}</span>
               </div>
             )}
-          </div>
+            </div>
+          )
         ) : (
           /* Conversation Messages Thread */
-          <div
-            className={cn(
-              "flex-1 w-full mx-auto px-6 py-8 space-y-8 pb-32",
-              isSideBySide ? "max-w-7xl" : "max-w-4xl",
-            )}
-          >
-            {/* View Toggle */}
-            <div className="flex justify-end items-center gap-2 mb-2">
-              <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">
-                Layout:
-              </span>
-              <Tabs
-                value={isSideBySide ? "side-by-side" : "stacked"}
-                onValueChange={(val) => setIsSideBySide(val === "side-by-side")}
-              >
-                <TabsList className="h-auto p-0.5 bg-transparent border-0 gap-1.5">
-                  <TabsTrigger
-                    value="side-by-side"
-                    className="text-[10px] uppercase font-bold tracking-wider px-3 py-1"
-                  >
-                    Side-by-Side
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="stacked"
-                    className="text-[10px] uppercase font-bold tracking-wider px-3 py-1"
-                  >
-                    Stacked
-                  </TabsTrigger>
-                </TabsList>
-              </Tabs>
-            </div>
-
-            <div className="space-y-8">
+          <div className="flex-1 w-full mx-auto px-4 sm:px-6 py-6 space-y-10 pb-36 max-w-3xl">
+            <div className="space-y-12">
               {groupedMessages.map((group) => {
                 const { parent, variations } = group;
                 const isParentGenerating = isGeneratingMoreForId === parent.id;
@@ -1240,20 +1338,38 @@ export default function Workspace({
                   isPaid &&
                   (normalizedTier === "gold" || variations.length < 3);
 
-                const totalCardsCount =
-                  variations.length + (isParentGenerating ? 1 : 0);
-                const gridCols = isSideBySide
-                  ? totalCardsCount === 2
-                    ? "grid-cols-1 md:grid-cols-2"
-                    : totalCardsCount === 3
-                      ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-                      : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                  : "grid-cols-1";
+                // Build deck variations list including virtual loading card
+                const deckVariations = [...variations];
+                if (isParentGenerating) {
+                  deckVariations.push({
+                    id: "temp-generating",
+                    raw_text: parent.raw_text,
+                    polite_text: generatingMoreStream || "",
+                    tone_setting: parent.tone_setting,
+                    created_at: new Date().toISOString(),
+                    parent_message_id: parent.id,
+                    variation_index: variations.length,
+                  });
+                }
+
+                // Active variation logic
+                const activeVarId = isParentGenerating
+                  ? "temp-generating"
+                  : viewedVariations[parent.id] ||
+                    chosenVariations[parent.id] ||
+                    (variations.length > 0 ? variations[0].id : null);
+
+                const activeVarIndex = deckVariations.findIndex(
+                  (v) => v.id === activeVarId,
+                );
 
                 return (
-                  <div key={parent.id} className="space-y-3 group/item">
+                  <div
+                    key={parent.id}
+                    className="space-y-4 group/item max-w-2xl mx-auto w-full"
+                  >
                     {/* Raw Input (From User) */}
-                    <div className="flex items-start justify-between gap-4 bg-muted border-2 border-border p-4 rounded-xl max-w-2xl ml-auto shadow-neo">
+                    <div className="flex items-start justify-between gap-4 bg-muted/60 border border-border p-4 rounded-2xl max-w-xl ml-auto shadow-neo transition-all duration-300">
                       <div className="space-y-1">
                         <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider block">
                           Raw Input
@@ -1267,35 +1383,125 @@ export default function Workspace({
                         onClick={() => handleRegenerate(parent)}
                         variant="outline"
                         size="icon-xs"
-                        className="opacity-0 group-hover/item:opacity-100 shrink-0 rounded-md"
+                        className="opacity-0 group-hover/item:opacity-100 shrink-0 rounded-md transition-opacity duration-200"
                         title="Load back to input"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                       </Button>
                     </div>
 
-                    {/* Output Variations Grid */}
-                    <div className={cn("grid gap-4", gridCols)}>
-                      {variations.map((v, vIndex) => {
-                        const isChosen = chosenVariations[parent.id] === v.id;
-                        const isShared = !!activeShares[v.id];
+                    {/* Tab Selector for Deck */}
+                    <div className="flex flex-wrap items-center gap-2 mb-1 select-none">
+                      {deckVariations.map((v, vIndex) => {
+                        const isVGenerating = v.id === "temp-generating";
+                        const isSelected = v.id === activeVarId;
                         return (
-                          <Card
+                          <button
                             key={v.id}
+                            type="button"
+                            onClick={() => {
+                              if (!isVGenerating) {
+                                setViewedVariations((prev) => ({
+                                  ...prev,
+                                  [parent.id]: v.id,
+                                }));
+                              }
+                            }}
                             className={cn(
-                              "p-5 rounded-xl transition-all flex flex-col justify-between bg-card",
-                              isChosen
-                                ? "border-3 border-emerald-500 shadow-[5px_5px_0px_0px_#10b981] dark:shadow-[5px_5px_0px_0px_#10b981] translate-x-[-2px] translate-y-[-2px]"
-                                : "border-2 border-border shadow-neo hover:-translate-x-px hover:-translate-y-px hover:shadow-[6px_6px_0px_0px_var(--border)]",
+                              "px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all duration-200 border cursor-pointer",
+                              isSelected
+                                ? "bg-primary text-primary-foreground border-transparent shadow-neo scale-105"
+                                : "bg-card text-muted-foreground border-border hover:text-foreground hover:scale-[1.02]",
                             )}
                           >
-                            <div className="space-y-4">
-                              <div className="flex items-center justify-between border-b-2 border-border/10 pb-2.5">
+                            {isVGenerating ? (
+                              <span className="flex items-center gap-1">
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                Gen {String.fromCharCode(65 + vIndex)}...
+                              </span>
+                            ) : (
+                              `Var ${String.fromCharCode(65 + vIndex)}`
+                            )}
+                          </button>
+                        );
+                      })}
+
+                      {showGenerateMore && (
+                        <Button
+                          type="button"
+                          disabled={
+                            isGeneratingMoreForId !== null || isStreaming
+                          }
+                          onClick={() => handleGenerateMore(parent, variations)}
+                          variant="outline"
+                          size="xs"
+                          className="rounded-full font-bold px-3 py-1 hover:translate-x-0 hover:translate-y-0"
+                        >
+                          {isParentGenerating ? (
+                            <Loader2 className="w-3 h-3 animate-spin" />
+                          ) : (
+                            <PlusIcon className="w-3 h-3" />
+                          )}
+                          {isParentGenerating ? "Generating..." : "More"}
+                        </Button>
+                      )}
+                    </div>
+
+                    {/* Output Variations Deck */}
+                    <div className="relative h-[250px] sm:h-[210px] w-full">
+                      {deckVariations.map((v, vIndex) => {
+                        const isChosen = chosenVariations[parent.id] === v.id;
+                        const isShared = !!activeShares[v.id];
+                        const isActive = v.id === activeVarId;
+                        const isVGenerating = v.id === "temp-generating";
+
+                        // Relative offset for 3D stack
+                        const offsetIdx = isActive
+                          ? 0
+                          : (vIndex - activeVarIndex + deckVariations.length) %
+                            deckVariations.length;
+
+                        return (
+                          <div
+                            key={v.id}
+                            style={{
+                              transform: isActive
+                                ? "translateY(0px) scale(1) rotate(0deg)"
+                                : `translateY(${12 + offsetIdx * 6}px) scale(${1 - offsetIdx * 0.03}) rotate(${offsetIdx * 0.5 - 0.25}deg)`,
+                              zIndex: isActive ? 10 : 10 - offsetIdx,
+                              opacity: isActive ? 1 : 0.35 - offsetIdx * 0.12,
+                            }}
+                            onClick={() => {
+                              if (!isActive && !isVGenerating) {
+                                setViewedVariations((prev) => ({
+                                  ...prev,
+                                  [parent.id]: v.id,
+                                }));
+                              }
+                            }}
+                            className={cn(
+                              "absolute top-0 left-0 w-full h-full p-5 rounded-2xl transition-all duration-500 ease-out flex flex-col justify-between bg-card border border-border shadow-neo",
+                              isActive
+                                ? "pointer-events-auto"
+                                : "cursor-pointer select-none hover:shadow-neo-lg",
+                              isChosen &&
+                                isActive &&
+                                "border-2 border-emerald-500 shadow-[0_10px_30px_-5px_rgba(16,185,129,0.1)]",
+                            )}
+                          >
+                            {/* Overlay to cycle cards on click when they are in the background */}
+                            {!isActive && (
+                              <div className="absolute inset-0 bg-transparent z-20 cursor-pointer rounded-2xl" />
+                            )}
+
+                            <div className="space-y-3 overflow-y-auto pr-1 flex-1">
+                              <div className="flex items-center justify-between border-b border-border/10 pb-2">
                                 <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/20 text-foreground text-[10px] font-black uppercase tracking-wider">
-                                  Variation {String.fromCharCode(65 + vIndex)} ·{" "}
-                                  {getToneLabel(v.tone_setting)}
+                                  {isVGenerating
+                                    ? "Generating..."
+                                    : `Variation ${String.fromCharCode(65 + vIndex)} · ${getToneLabel(v.tone_setting)}`}
                                 </span>
-                                {vIndex === 0 && (
+                                {!isVGenerating && vIndex === 0 && (
                                   <span
                                     className="text-[10px] text-muted-foreground font-bold"
                                     suppressHydrationWarning
@@ -1311,179 +1517,122 @@ export default function Workspace({
                                 )}
                               </div>
 
-                              <p className="text-foreground text-sm leading-relaxed whitespace-pre-wrap font-medium">
-                                {v.polite_text}
-                              </p>
+                              {isVGenerating && !generatingMoreStream ? (
+                                <div className="space-y-2 py-2">
+                                  <div className="h-4 bg-muted rounded w-5/6 animate-pulse" />
+                                  <div className="h-4 bg-muted rounded w-4/6 animate-pulse" />
+                                </div>
+                              ) : (
+                                <p className="text-foreground text-sm leading-relaxed whitespace-pre-wrap font-medium">
+                                  {v.polite_text}
+                                </p>
+                              )}
                             </div>
 
-                            <div className="flex justify-between items-center gap-2 pt-4 mt-auto border-t-2 border-border/10">
-                              {/* Pick this variation action */}
-                              <Button
-                                type="button"
-                                onClick={() =>
-                                  handlePickVariation(parent.id, v.id)
-                                }
-                                variant={isChosen ? "secondary" : "outline"}
-                                size="sm"
-                                className="rounded-lg font-bold"
-                              >
-                                {isChosen ? (
-                                  <>
-                                    <Check className="w-3.5 h-3.5" />
-                                    Picked
-                                  </>
-                                ) : (
-                                  "Pick this one"
-                                )}
-                              </Button>
-
-                              <div className="flex items-center gap-1.5">
-                                {/* Share button */}
-                                <Button
-                                  type="button"
-                                  disabled={v.id.startsWith("0.")}
-                                  onClick={() => handleToggleShare(v.id)}
-                                  variant={isShared ? "default" : "outline"}
-                                  size="icon-sm"
-                                  className={cn(
-                                    "rounded-lg shrink-0",
-                                    isShared &&
-                                      "bg-primary text-primary-foreground border-2 border-border shadow-neo",
-                                  )}
-                                  title={
-                                    isShared
-                                      ? "Copy Share Link (Shared)"
-                                      : "Share transformation"
-                                  }
-                                >
-                                  {isShared ? (
-                                    <span className="text-[10px] font-extrabold px-0.5">
-                                      Shared ✓
-                                    </span>
-                                  ) : (
-                                    <Share2 className="w-3.5 h-3.5" />
-                                  )}
-                                </Button>
-
-                                {/* Heart Button */}
-                                <Button
-                                  type="button"
-                                  disabled={v.id.startsWith("0.")}
-                                  onClick={() =>
-                                    handleToggleFavorite(
-                                      v.id,
-                                      favoritedMessageIds.has(v.id),
-                                    )
-                                  }
-                                  variant={
-                                    favoritedMessageIds.has(v.id)
-                                      ? "destructive"
-                                      : "outline"
-                                  }
-                                  size="icon-sm"
-                                  className="rounded-lg shrink-0"
-                                  title={
-                                    v.id.startsWith("0.")
-                                      ? "Saving..."
-                                      : favoritedMessageIds.has(v.id)
-                                        ? "Unfavorite"
-                                        : "Favorite"
-                                  }
-                                >
-                                  {v.id.startsWith("0.") ? (
-                                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                                  ) : (
-                                    <Heart
-                                      className={cn(
-                                        "w-3.5 h-3.5",
-                                        favoritedMessageIds.has(v.id)
-                                          ? "fill-current"
-                                          : "",
-                                      )}
-                                    />
-                                  )}
-                                </Button>
-
-                                {/* Copy Button */}
+                            {/* Actions block only visible on active non-loading card */}
+                            {isActive && !isVGenerating && (
+                              <div className="flex justify-between items-center gap-2 pt-3 border-t border-border/10 mt-2 shrink-0">
                                 <Button
                                   type="button"
                                   onClick={() =>
-                                    handleCopy(v.polite_text, v.id)
+                                    handlePickVariation(parent.id, v.id)
                                   }
-                                  variant="outline"
-                                  size="icon-sm"
-                                  className="rounded-lg shrink-0"
-                                  title="Copy Text"
+                                  variant={isChosen ? "secondary" : "outline"}
+                                  size="sm"
+                                  className="rounded-lg font-bold"
                                 >
-                                  {copiedId === v.id ? (
-                                    <Check className="w-3.5 h-3.5 text-emerald-550" />
+                                  {isChosen ? (
+                                    <>
+                                      <Check className="w-3.5 h-3.5" />
+                                      Picked
+                                    </>
                                   ) : (
-                                    <Copy className="w-3.5 h-3.5" />
+                                    "Pick this one"
                                   )}
                                 </Button>
-                              </div>
-                            </div>
-                          </Card>
-                        );
-                      })}
 
-                      {/* Streaming new variation placeholder card */}
-                      {isParentGenerating && (
-                        <Card className="bg-card border-2 border-dashed border-border/50 p-5 rounded-xl space-y-4 relative animate-pulse flex flex-col justify-between min-h-[160px] shadow-none hover:translate-x-0 hover:translate-y-0">
-                          <div className="space-y-4">
-                            <div className="flex items-center justify-between border-b-2 border-border/10 pb-2.5">
-                              <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/10 text-muted-foreground text-[10px] font-black uppercase tracking-wider">
-                                Variation{" "}
-                                {String.fromCharCode(65 + variations.length)} ·{" "}
-                                {getToneLabel(parent.tone_setting)}
-                              </span>
-                              <span className="text-xs text-muted-foreground flex items-center gap-1.5 font-bold">
-                                <Loader2 className="w-3 h-3 animate-spin text-foreground" />
-                                Generating...
-                              </span>
-                            </div>
-                            {generatingMoreStream ? (
-                              <p className="text-foreground text-sm leading-relaxed whitespace-pre-wrap font-medium">
-                                {generatingMoreStream}
-                              </p>
-                            ) : (
-                              <div className="space-y-2 py-2">
-                                <div className="h-4 bg-muted rounded w-5/6" />
-                                <div className="h-4 bg-muted rounded w-4/6" />
+                                <div className="flex items-center gap-1.5">
+                                  <Button
+                                    type="button"
+                                    disabled={v.id.startsWith("0.")}
+                                    onClick={() => handleToggleShare(v.id)}
+                                    variant={isShared ? "default" : "outline"}
+                                    size="icon-sm"
+                                    className={cn(
+                                      "rounded-lg shrink-0",
+                                      isShared &&
+                                        "bg-primary text-primary-foreground border border-border shadow-neo",
+                                    )}
+                                    title={
+                                      isShared
+                                        ? "Copy Share Link (Shared)"
+                                        : "Share"
+                                    }
+                                  >
+                                    {isShared ? (
+                                      <span className="text-[10px] font-extrabold px-1">
+                                        Shared ✓
+                                      </span>
+                                    ) : (
+                                      <Share2 className="w-3.5 h-3.5" />
+                                    )}
+                                  </Button>
+
+                                  <Button
+                                    type="button"
+                                    disabled={v.id.startsWith("0.")}
+                                    onClick={() =>
+                                      handleToggleFavorite(
+                                        v.id,
+                                        favoritedMessageIds.has(v.id),
+                                      )
+                                    }
+                                    variant={
+                                      favoritedMessageIds.has(v.id)
+                                        ? "destructive"
+                                        : "outline"
+                                    }
+                                    size="icon-sm"
+                                    className="rounded-lg shrink-0"
+                                    title="Favorite"
+                                  >
+                                    {v.id.startsWith("0.") ? (
+                                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                    ) : (
+                                      <Heart
+                                        className={cn(
+                                          "w-3.5 h-3.5",
+                                          favoritedMessageIds.has(v.id)
+                                            ? "fill-current"
+                                            : "",
+                                        )}
+                                      />
+                                    )}
+                                  </Button>
+
+                                  <Button
+                                    type="button"
+                                    onClick={() =>
+                                      handleCopy(v.polite_text, v.id)
+                                    }
+                                    variant="outline"
+                                    size="icon-sm"
+                                    className="rounded-lg shrink-0"
+                                    title="Copy Text"
+                                  >
+                                    {copiedId === v.id ? (
+                                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                    ) : (
+                                      <Copy className="w-3.5 h-3.5" />
+                                    )}
+                                  </Button>
+                                </div>
                               </div>
                             )}
                           </div>
-                        </Card>
-                      )}
+                        );
+                      })}
                     </div>
-
-                    {/* Generate More / Control Row */}
-                    {showGenerateMore && (
-                      <div className="flex justify-start pt-1.5">
-                        <Button
-                          type="button"
-                          disabled={
-                            isGeneratingMoreForId !== null || isStreaming
-                          }
-                          onClick={() => handleGenerateMore(parent, variations)}
-                          variant="outline"
-                          size="sm"
-                          className="rounded-lg font-bold"
-                        >
-                          {isParentGenerating ? (
-                            <>
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                              Generating variation...
-                            </>
-                          ) : (
-                            <>
-                              <PlusIcon className="w-3.5 h-3.5" />
-                              Generate More
-                            </>
-                          )}
-                        </Button>
-                      </div>
-                    )}
                   </div>
                 );
               })}
@@ -1491,8 +1640,9 @@ export default function Workspace({
 
             {/* Loading / Skeletal Stream Workspace */}
             {isStreaming && (
-              <div className="space-y-3">
-                <div className="bg-muted border-2 border-border p-4 rounded-xl max-w-2xl ml-auto shadow-neo">
+              <div className="space-y-4 group/item max-w-2xl mx-auto w-full">
+                {/* Raw Input (From User) */}
+                <div className="bg-muted/60 border border-border p-4 rounded-2xl max-w-xl ml-auto shadow-neo">
                   <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
                     Raw Input
                   </span>
@@ -1501,55 +1651,114 @@ export default function Workspace({
                   </p>
                 </div>
 
-                <div
-                  className={cn(
-                    "grid gap-4",
-                    isSideBySide
-                      ? streamingVariations.length <= 2
-                        ? "grid-cols-1 md:grid-cols-2"
-                        : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-                      : "grid-cols-1",
-                  )}
-                >
-                  {streamingVariations.map((text, idx) => (
-                    <Card
-                      key={idx}
-                      className="bg-card border-2 border-border shadow-neo p-5 rounded-xl space-y-4 relative flex flex-col justify-between"
-                    >
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b-2 border-border/10 pb-2.5">
-                          <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/10 text-foreground text-[10px] font-black uppercase tracking-wider">
-                            Variation {String.fromCharCode(65 + idx)} ·{" "}
-                            {getToneLabel(toneSetting)}
-                          </span>
-                          <span className="text-xs text-muted-foreground flex items-center gap-1.5 font-bold">
-                            <Loader2 className="w-3 h-3 animate-spin text-foreground" />
-                            Streaming...
-                          </span>
-                        </div>
-
-                        {text ? (
-                          <p className="text-foreground text-sm leading-relaxed whitespace-pre-wrap font-medium">
-                            {text}
-                          </p>
-                        ) : (
-                          <div className="space-y-2 py-2">
-                            <div className="h-4 bg-muted rounded w-5/6 animate-pulse" />
-                            <div className="h-4 bg-muted rounded w-4/6 animate-pulse" />
-                          </div>
+                {/* Stream Tab Selector */}
+                <div className="flex flex-wrap items-center gap-2 mb-1 select-none">
+                  {streamingVariations.map((_, idx) => {
+                    const activeStreamId = viewedVariations["streaming"] || "0";
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() =>
+                          setViewedVariations((prev) => ({
+                            ...prev,
+                            streaming: String(idx),
+                          }))
+                        }
+                        className={cn(
+                          "px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all duration-200 border cursor-pointer",
+                          String(idx) === activeStreamId
+                            ? "bg-primary text-primary-foreground border-transparent shadow-neo scale-105"
+                            : "bg-card text-muted-foreground border-border hover:text-foreground hover:scale-[1.02]",
                         )}
+                      >
+                        Var {String.fromCharCode(65 + idx)}
+                      </button>
+                    );
+                  })}
+                  {streamingVariations.length === 0 && (
+                    <span className="px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-card text-muted-foreground border border-border flex items-center gap-1.5">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-foreground" />
+                      Thinking...
+                    </span>
+                  )}
+                </div>
+
+                {/* Stream Output Deck */}
+                <div className="relative h-[250px] sm:h-[210px] w-full">
+                  {streamingVariations.map((text, idx) => {
+                    const activeStreamId = viewedVariations["streaming"] || "0";
+                    const activeStreamIndex = parseInt(activeStreamId) || 0;
+                    const isActive = String(idx) === activeStreamId;
+                    const offsetIdx = isActive
+                      ? 0
+                      : (idx - activeStreamIndex + streamingVariations.length) %
+                        streamingVariations.length;
+
+                    return (
+                      <div
+                        key={idx}
+                        style={{
+                          transform: isActive
+                            ? "translateY(0px) scale(1) rotate(0deg)"
+                            : `translateY(${12 + offsetIdx * 6}px) scale(${1 - offsetIdx * 0.03}) rotate(${offsetIdx * 0.5 - 0.25}deg)`,
+                          zIndex: isActive ? 10 : 10 - offsetIdx,
+                          opacity: isActive ? 1 : 0.35 - offsetIdx * 0.12,
+                        }}
+                        onClick={() => {
+                          if (!isActive) {
+                            setViewedVariations((prev) => ({
+                              ...prev,
+                              streaming: String(idx),
+                            }));
+                          }
+                        }}
+                        className={cn(
+                          "absolute top-0 left-0 w-full h-full p-5 rounded-2xl transition-all duration-500 ease-out flex flex-col justify-between bg-card border border-border shadow-neo",
+                          isActive
+                            ? "pointer-events-auto"
+                            : "cursor-pointer select-none hover:shadow-neo-lg",
+                        )}
+                      >
+                        {!isActive && (
+                          <div className="absolute inset-0 bg-transparent z-20 cursor-pointer rounded-2xl" />
+                        )}
+
+                        <div className="space-y-3 overflow-y-auto pr-1">
+                          <div className="flex items-center justify-between border-b border-border/10 pb-2">
+                            <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/10 text-foreground text-[10px] font-black uppercase tracking-wider">
+                              Variation {String.fromCharCode(65 + idx)} ·{" "}
+                              {getToneLabel(toneSetting)}
+                            </span>
+                            <span className="text-xs text-muted-foreground flex items-center gap-1.5 font-bold">
+                              <Loader2 className="w-3 h-3 animate-spin text-foreground" />
+                              Streaming...
+                            </span>
+                          </div>
+
+                          {text ? (
+                            <p className="text-foreground text-sm leading-relaxed whitespace-pre-wrap font-medium">
+                              {text}
+                            </p>
+                          ) : (
+                            <div className="space-y-2 py-2">
+                              <div className="h-4 bg-muted rounded w-5/6 animate-pulse" />
+                              <div className="h-4 bg-muted rounded w-4/6 animate-pulse" />
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </Card>
-                  ))}
+                    );
+                  })}
 
                   {streamingVariations.length === 0 && (
-                    <Card className="bg-card border-2 border-border shadow-neo p-5 rounded-xl space-y-4 relative flex flex-col justify-between min-h-[160px]">
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b-2 border-border/10 pb-2.5">
+                    <div className="absolute top-0 left-0 w-full h-full p-5 rounded-2xl bg-card border border-border shadow-neo flex flex-col justify-between">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between border-b border-border/10 pb-2">
                           <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/10 text-muted-foreground text-[10px] font-black uppercase tracking-wider">
                             Variation A · {getToneLabel(toneSetting)}
                           </span>
-                          <span className="text-xs text-muted-foreground flex items-center gap-1.5 animate-pulse font-bold">
+                          <span className="text-xs text-muted-foreground flex items-center gap-1.5 font-bold">
                             <Loader2 className="w-3 h-3 animate-spin text-foreground" />
                             Thinking...
                           </span>
@@ -1559,14 +1768,14 @@ export default function Workspace({
                           <div className="h-4 bg-muted rounded w-4/6 animate-pulse" />
                         </div>
                       </div>
-                    </Card>
+                    </div>
                   )}
                 </div>
               </div>
             )}
 
             {error && (
-              <div className="mt-4 p-3 bg-red-50 border-2 border-destructive text-destructive text-xs rounded-xl flex items-center gap-2 font-semibold shadow-neo">
+              <div className="mt-4 p-3 bg-red-50 border border-destructive text-destructive text-xs rounded-2xl flex items-center gap-2 font-semibold shadow-neo max-w-2xl mx-auto">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -1580,7 +1789,7 @@ export default function Workspace({
       {/* Floating Interactive Input Box (Only when message logs are present) */}
       {hasMessages && (
         <div className="sticky bottom-0 left-0 w-full bg-linear-to-t from-background via-background to-transparent pt-12 pb-6 px-4">
-          <div className="max-w-2xl w-full mx-auto bg-card border-2 border-border shadow-neo-lg rounded-xl p-4 transition-all hover:-translate-x-px hover:-translate-y-px hover:shadow-[9px_9px_0px_0px_var(--border)]">
+          <div className="max-w-2xl w-full mx-auto bg-card border border-border shadow-neo-lg rounded-2xl p-4 transition-all duration-200 hover:scale-[1.01]">
             <form onSubmit={handleTranslate} className="space-y-3">
               <Textarea
                 required
@@ -1589,7 +1798,7 @@ export default function Workspace({
                 value={rawText}
                 onChange={(e) => setRawText(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
+                  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
                     e.preventDefault();
                     handleTranslate(e);
                   }
@@ -1597,7 +1806,7 @@ export default function Workspace({
                 className="w-full min-h-[70px] max-h-[160px] border-0 bg-transparent shadow-none px-0 py-0 focus-visible:ring-0 focus-visible:border-transparent resize-none leading-relaxed text-foreground text-sm"
               />
 
-              <div className="flex items-center justify-between pt-2 border-t-2 border-border/10">
+              <div className="flex items-center justify-between pt-2 border-t border-border/10">
                 {/* Left: Active Voice Badge & Character Count */}
                 <div className="flex items-center gap-3 select-none">
                   <div className="flex items-center gap-2">
@@ -1607,7 +1816,7 @@ export default function Workspace({
                         disabled={isStreaming || isPending}
                         value={toneSetting}
                         onChange={(e) => setToneSetting(e.target.value)}
-                        className="appearance-none bg-card hover:bg-muted text-foreground border-2 border-border font-bold text-[11px] py-1.5 pl-3 pr-8 rounded-lg transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring"
+                        className="appearance-none bg-card hover:bg-muted text-foreground border border-border font-bold text-[11px] py-1.5 pl-3 pr-8 rounded-lg transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring"
                       >
                         {TONE_PRESETS.find(
                           (g) => g.group === parentTone,
@@ -1682,7 +1891,12 @@ export default function Workspace({
                   {/* Submit Send Button */}
                   <Button
                     type="submit"
-                    disabled={isStreaming || isPending || !rawText.trim() || rawText.length > maxChars}
+                    disabled={
+                      isStreaming ||
+                      isPending ||
+                      !rawText.trim() ||
+                      rawText.length > maxChars
+                    }
                     variant="default"
                     size="icon-sm"
                     className="rounded-full shrink-0"

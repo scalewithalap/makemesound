@@ -1,7 +1,12 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
-import { loginWithEmail, signupWithEmail, loginWithProvider } from "./actions";
+import React, { useState, useTransition, useActionState } from "react";
+import {
+  loginWithEmail,
+  signupWithEmail,
+  loginWithProvider,
+  resetPassword,
+} from "./actions";
 import {
   Mail,
   Lock,
@@ -9,10 +14,14 @@ import {
   Loader2,
   MessageSquare,
   Facebook,
+  ArrowLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import PasswordStrength, {
+  isPasswordValid,
+} from "@/components/ui/password-strength";
 
 export default function LoginPage() {
   const [activeTab, setActiveTab] = useState<"login" | "signup">("login");
@@ -22,6 +31,14 @@ export default function LoginPage() {
   const [success, setSuccess] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
+  // Forgot password state
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [resetState, resetAction, isResetPending] = useActionState(
+    resetPassword,
+    null
+  );
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -29,6 +46,12 @@ export default function LoginPage() {
 
     if (!email || !password) {
       setError("Please fill in all fields.");
+      return;
+    }
+
+    // Block signup if password doesn't meet requirements
+    if (activeTab === "signup" && !isPasswordValid(password)) {
+      setError("Please ensure your password meets all requirements.");
       return;
     }
 
@@ -67,6 +90,91 @@ export default function LoginPage() {
     });
   };
 
+  // Forgot Password View
+  if (showForgotPassword) {
+    return (
+      <div className="relative min-h-screen w-full flex items-center justify-center bg-background font-sans overflow-hidden px-4 py-12 transition-colors duration-200">
+        {/* Decorative background glows */}
+        <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="relative w-full max-w-md bg-card border-2 border-border rounded-xl p-8 shadow-neo-lg transition-all duration-300">
+          {/* Header */}
+          <div className="flex flex-col items-center mb-8 text-center">
+            <div className="w-12 h-12 rounded-xl bg-primary border-2 border-border flex items-center justify-center shadow-neo mb-3">
+              <Lock className="w-6 h-6 text-primary-foreground" />
+            </div>
+            <h1 className="text-2xl font-black text-foreground">
+              Reset Password
+            </h1>
+            <p className="text-muted-foreground text-xs font-semibold mt-1 max-w-xs">
+              Enter your email address and we&apos;ll send you a link to reset
+              your password.
+            </p>
+          </div>
+
+          {/* Status Alerts */}
+          {resetState?.error && (
+            <div className="mb-4 p-3 bg-destructive/10 border-2 border-destructive text-destructive text-xs font-bold rounded-lg shadow-sm">
+              {resetState.error}
+            </div>
+          )}
+          {resetState?.success && (
+            <div className="mb-4 p-3 bg-emerald-50 border-2 border-emerald-500 text-emerald-700 text-xs font-bold rounded-lg shadow-sm">
+              {resetState.success}
+            </div>
+          )}
+
+          {/* Reset Form */}
+          <form action={resetAction} className="space-y-4 mb-6">
+            <div className="space-y-1.5 text-left">
+              <label className="text-[10px] font-black text-muted-foreground uppercase tracking-wider block">
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  type="email"
+                  name="email"
+                  required
+                  disabled={isResetPending}
+                  placeholder="you@company.com"
+                  value={resetEmail}
+                  onChange={(e) => setResetEmail(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              disabled={isResetPending || !resetEmail.trim()}
+              className="w-full h-11 font-black text-base mt-2"
+            >
+              {isResetPending ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                "Send Reset Link"
+              )}
+            </Button>
+          </form>
+
+          {/* Back to Login */}
+          <button
+            onClick={() => {
+              setShowForgotPassword(false);
+              setResetEmail("");
+            }}
+            className="flex items-center gap-1.5 mx-auto text-xs text-muted-foreground hover:text-foreground font-bold transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Back to Sign In
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative min-h-screen w-full flex items-center justify-center bg-background font-sans overflow-hidden px-4 py-12 transition-colors duration-200">
       {/* Decorative background glows */}
@@ -95,14 +203,24 @@ export default function LoginPage() {
             setActiveTab(val as "login" | "signup");
             setError(null);
             setSuccess(null);
+            setPassword("");
           }}
           className="mb-6 w-full"
         >
-          <TabsList variant="full" className="h-auto p-0.5 bg-transparent border-0 gap-1.5">
-            <TabsTrigger value="login" className="flex-1 font-bold text-xs uppercase tracking-wider py-2">
+          <TabsList
+            variant="full"
+            className="h-auto p-0.5 bg-transparent border-0 gap-1.5"
+          >
+            <TabsTrigger
+              value="login"
+              className="flex-1 font-bold text-xs uppercase tracking-wider py-2"
+            >
               Sign In
             </TabsTrigger>
-            <TabsTrigger value="signup" className="flex-1 font-bold text-xs uppercase tracking-wider py-2">
+            <TabsTrigger
+              value="signup"
+              className="flex-1 font-bold text-xs uppercase tracking-wider py-2"
+            >
               Sign Up
             </TabsTrigger>
           </TabsList>
@@ -141,9 +259,25 @@ export default function LoginPage() {
           </div>
 
           <div className="space-y-1.5 text-left">
-            <label className="text-[10px] font-black text-muted-foreground uppercase tracking-wider block">
-              Password
-            </label>
+            <div className="flex items-center justify-between">
+              <label className="text-[10px] font-black text-muted-foreground uppercase tracking-wider block">
+                Password
+              </label>
+              {activeTab === "login" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowForgotPassword(true);
+                    setResetEmail(email);
+                    setError(null);
+                    setSuccess(null);
+                  }}
+                  className="text-[10px] font-bold text-primary hover:text-primary/80 transition-colors cursor-pointer"
+                >
+                  Forgot Password?
+                </button>
+              )}
+            </div>
             <div className="relative">
               <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
@@ -156,11 +290,17 @@ export default function LoginPage() {
                 className="pl-10"
               />
             </div>
+
+            {/* Password Strength on Signup */}
+            {activeTab === "signup" && <PasswordStrength password={password} />}
           </div>
 
           <Button
             type="submit"
-            disabled={isPending}
+            disabled={
+              isPending ||
+              (activeTab === "signup" && password.length > 0 && !isPasswordValid(password))
+            }
             className="w-full h-11 font-black text-base mt-2"
           >
             {isPending ? (
@@ -193,7 +333,11 @@ export default function LoginPage() {
             className="flex items-center justify-center h-10"
             title="Sign in with Google"
           >
-            <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <svg
+              className="w-5 h-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
               <path
                 d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                 fill="#4285F4"

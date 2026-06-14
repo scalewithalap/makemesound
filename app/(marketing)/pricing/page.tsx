@@ -1,6 +1,8 @@
 import { createServer } from "@/lib/db/supabase";
 import PricingClient from "@/components/pricing/pricing-client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: `Pricing | ${process.env.NEXT_PUBLIC_APP_NAME}`,
   description:

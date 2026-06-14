@@ -154,19 +154,32 @@ export async function POST(request: Request) {
       return new Response("Unauthorized", { status: 401 });
     }
 
+    const body = await request.json();
     const {
-      rawText,
       toneSetting,
       conversationId,
       parentMessageId,
       variationIndex,
-    } = await request.json();
+    } = body;
+    let { rawText } = body;
 
     if (!rawText || !toneSetting || !conversationId) {
       return new Response(
         "Missing required parameters (rawText, toneSetting, conversationId)",
         { status: 400 },
       );
+    }
+
+    // Input validation: conversationId must be UUID-shaped
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (typeof conversationId !== "string" || !uuidRegex.test(conversationId)) {
+      return new Response("Invalid conversation ID format", { status: 400 });
+    }
+
+    // Input sanitization: strip control characters (keep newlines and tabs)
+    rawText = rawText.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "").trim();
+    if (!rawText) {
+      return new Response("Text is empty after sanitization", { status: 400 });
     }
 
     // Lookup corresponding instruction from the matrix
@@ -262,9 +275,11 @@ export async function POST(request: Request) {
     const dailyLimit = TIER_LIMITS[tier].dailyTranslations;
 
     // Count translations for the current user today (UTC)
+    // Join through conversations to filter by user_id for accurate per-user counting
     const { count: todayCount, error: countError } = await supabase
       .from("messages")
-      .select("id", { count: "exact", head: true })
+      .select("id, conversations!inner(user_id)", { count: "exact", head: true })
+      .eq("conversations.user_id", user.id)
       .gte(
         "created_at",
         new Date(new Date().setUTCHours(0, 0, 0, 0)).toISOString(),

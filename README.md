@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Make Me Sound (makemesound.xyz)
 
-## Getting Started
+**Make Me Sound** is an advanced AI-powered communication copilot built to help you say exactly what you mean, with perfect linguistic nuance. Powered by cutting-edge streaming language models via OpenRouter, it instantly translates your raw drafts into 30 sophisticated tone variations. With a striking Neo-Brutalist design, lightning-fast multi-stream interactions, and robust privacy, Make Me Sound gives you absolute control over your voice.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Core Features & Architecture
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 🧠 The Tone Matrix (30 Nuanced Styles)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Forget basic "formal" or "casual" settings. Make Me Sound features a deeply engineered prompt matrix with 6 core categories, each containing 5 specific sub-variants:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Polite:** Positive, Negative (deference), Off-Record, Diplomatic, and Deference.
+- **Flirty:** Banter, Tease, Bold, Charm, and Innuendo.
+- **Cool:** Casual, Detached, Modern, Understated, and Sleek.
+- **Romantic:** Vulnerable, Warmth, Devotion, Poetic, and Intimacy.
+- **Angry:** Urgent, Boundary-setting, Disappointed, Cold, and Warning.
+- **Rude:** Brutally Honest, Blunt, No Filter, Sarcasm, and Dismissal.
 
-## Learn More
+### ⚡ Multi-Stream AI Engine
 
-To learn more about Next.js, take a look at the following resources:
+- **Parallel Generation:** Depending on your subscription tier (Free, Silver, Gold), the engine streams 2 to 3 distinct variations of your text simultaneously using sequential stream merging.
+- **Sub-400ms Response:** Direct streaming APIs ensure your translations appear in real-time, instantly ready to copy.
+- **Model Fallbacks:** Robust fallback architecture ensures high availability through OpenRouter.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 🎨 Elegant Workspace & Dashboard
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Interactive Stacked Variations:** View translation results in a dynamic, 3D card deck layout that lets you seamlessly cycle through generated options.
+- **Keyboard Shortcuts Engine:** Power-user friendly with global hotkeys:
+  - `Ctrl/Cmd + Enter`: Submit translation
+  - `Ctrl/Cmd + N`: Start a new draft
+  - `Ctrl/Cmd + K`: Focus search
+  - `?`: Toggle shortcuts cheat-sheet
 
-## Deploy on Vercel
+### 🔐 Security & Privacy-First Architecture
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Supabase Authentication:** Multi-Provider SSO (Google, Discord, Facebook) alongside secure Email/Password. Lockout protection prevents you from unlinking your last login method.
+- **Row Level Security (RLS):** Your drafts are secured exclusively to your user ID within the Supabase Postgres database.
+- **Data Autonomy:** One-click full JSON export of your workspace (conversations, templates, streaks) and immediate, cascading account deletion.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 📊 Billing, Streaks & Rate Limiting
+
+- **Tiered Subscriptions (Lemonsqueezy):** Dynamic character and daily message limits depending on Free, Silver, or Gold plans.
+- **Upstash Redis Rate Limiting:** Advanced sliding-window rate limiters actively prevent API abuse.
+- **Streak Tracking Engine:** Gamified analytics that track your longest translation streaks, milestone days, and apply "streak freezes" to keep you motivated.
+
+### 🗂️ Conversation Management
+
+- **Smart History & Auto-Save:** All translations sync to your account. Unfinished drafts are auto-saved locally.
+- **Soft Deletions:** Deleting a thread triggers an optimistic 5-second countdown with an "Undo" toast before permanent removal.
+
+---
+
+## 🚀 The Future: Everywhere You Type
+
+Make Me Sound is expanding beyond the web dashboard to become an omnipresent communication tool. Our upcoming ecosystem includes:
+
+- 📱 **Mobile Apps (iOS & Android):** Carry your customized AI tones with you on the go.
+- 💻 **Desktop Apps (macOS & Windows):** Native, system-wide integrations for deep productivity.
+- 🧩 **Browser Extensions:** Instantly transform and translate text **from any textarea within any app or website**. Whether you're composing an email in Gmail, chatting on Discord, or writing a post on X/Twitter—Make Me Sound will be right at your cursor.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 16 (App Router) / React 19
+- **Styling:** Tailwind CSS v4 & custom Neo-Brutalist themes
+- **AI Integration:** Vercel AI SDK & OpenRouter (OpenAI-compatible)
+- **Database & Auth:** Supabase (SSR Auth, Postgres, Storage, RLS)
+- **Rate Limiting:** Upstash Redis
+- **Payments:** Lemonsqueezy
+- **UI Components:** Lucide Icons, Shadcn-inspired custom elements

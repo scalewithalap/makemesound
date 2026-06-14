@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Sans, Bricolage_Grotesque, Geist } from "next/font/google";
+import { DM_Sans, Bricolage_Grotesque } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
 
 const heading = Bricolage_Grotesque({
   variable: "--font-heading",
@@ -26,7 +26,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("h-full", "antialiased", heading.variable, "font-sans", geist.variable)}
+      className={cn("h-full", "antialiased", heading.variable, sans.variable)}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
         {children}
