@@ -77,7 +77,7 @@ export default function UpgradeModal({ isOpen, onClose, context }: UpgradeModalP
 
         {/* Interactive Features Matrix */}
         <div className="w-full bg-muted border-2 border-border rounded-xl p-4 my-5 text-left shadow-sm">
-          <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-wider mb-3">
+          <h4 className="text-[10px] font-black text-muted-foreground mb-3">
             Plan Limits Comparison
           </h4>
           <div className="space-y-3.5">

@@ -142,7 +142,7 @@ export default function ConnectedAccountsSection({
   return (
     <div className="space-y-6">
       <div className="border-b-2 border-border pb-4">
-        <h3 className="text-lg font-black text-foreground uppercase tracking-wide">
+        <h3 className="text-lg font-black text-foreground">
           Connected Accounts
         </h3>
         <p className="text-xs text-muted-foreground font-semibold">
@@ -182,7 +182,7 @@ export default function ConnectedAccountsSection({
                     {p.icon}
                   </div>
                   <div>
-                    <h4 className="text-xs font-black text-foreground uppercase tracking-wide">
+                    <h4 className="text-xs font-black text-foreground">
                       {p.name}
                     </h4>
                     <p className="text-[10px] text-muted-foreground font-bold">

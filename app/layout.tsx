@@ -3,8 +3,12 @@ import { DM_Sans, Bricolage_Grotesque } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { ThemeProvider } from "@/components/theme-provider";
 
-const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const sans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
 
 const heading = Bricolage_Grotesque({
   variable: "--font-heading",
@@ -12,7 +16,7 @@ const heading = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: `${process.env.NEXT_PUBLIC_APP_NAME} — Transform Your Voice`,
+  title: `${process.env.NEXT_PUBLIC_APP_NAME} — Transform Your Tone`,
   description:
     "AI-powered text transformer. Rewrite any message in 6 distinct tones.",
 };
@@ -29,7 +33,13 @@ export default function RootLayout({
       className={cn("h-full", "antialiased", heading.variable, sans.variable)}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+        >
+          {children}
+        </ThemeProvider>
         <Script
           src="https://app.lemonsqueezy.com/js/lemon.js"
           strategy="afterInteractive"

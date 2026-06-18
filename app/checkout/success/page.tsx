@@ -129,7 +129,7 @@ export default function CheckoutSuccessPage() {
             <Sparkles className="w-4 h-4 text-primary-foreground" />
           </div>
           <span className="font-extrabold text-sm tracking-tight text-foreground">
-            {process.env.NEXT_PUBLIC_APP_NAME || "Make Me Sound"}
+            {process.env.NEXT_PUBLIC_APP_NAME}
           </span>
         </div>
       </header>
@@ -144,7 +144,7 @@ export default function CheckoutSuccessPage() {
           </div>
 
           <div className="space-y-1">
-            <h1 className="text-xl sm:text-2xl font-black text-foreground uppercase tracking-wide">
+            <h1 className="text-xl sm:text-2xl font-black text-foreground">
               Payment Successful!
             </h1>
             <p className="text-xs text-muted-foreground font-semibold leading-relaxed max-w-sm mx-auto">
@@ -170,7 +170,7 @@ export default function CheckoutSuccessPage() {
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-[11px] font-black uppercase text-foreground leading-none mb-0.5">
+                      <h4 className="text-[11px] font-black text-foreground leading-none mb-0.5">
                         {feat.title}
                       </h4>
                       <p className="text-[10px] text-muted-foreground font-semibold leading-normal">
@@ -207,8 +207,7 @@ export default function CheckoutSuccessPage() {
       {/* Footer */}
       <footer className="relative z-10 w-full max-w-5xl mx-auto px-6 py-6 border-t-2 border-border text-muted-foreground text-[10px] font-bold uppercase tracking-wider flex items-center justify-between">
         <p>
-          &copy; {new Date().getFullYear()}{" "}
-          {process.env.NEXT_PUBLIC_APP_NAME || "Make Me Sound"}.
+          &copy; {new Date().getFullYear()} {process.env.NEXT_PUBLIC_APP_NAME}.
         </p>
       </footer>
     </div>

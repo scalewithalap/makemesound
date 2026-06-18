@@ -81,7 +81,7 @@ function renderSuccess() {
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-xl font-serif font-bold text-white tracking-tight">
+            <h1 className="text-xl font-serif font-bold text-white">
               Unsubscribed Successfully
             </h1>
             <p className="text-zinc-400 text-xs leading-relaxed">
@@ -134,7 +134,7 @@ function renderError(message: string) {
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-xl font-serif font-bold text-white tracking-tight">
+            <h1 className="text-xl font-serif font-bold text-white">
               Request Failed
             </h1>
             <p className="text-zinc-400 text-xs leading-relaxed">{message}</p>

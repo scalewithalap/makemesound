@@ -26,7 +26,7 @@ export default function UsageBar({
 
   // Determine indicator color using solid Neo-Brutalist colors
   let barColor = "bg-emerald-500";
-  let textColor = "text-emerald-600 dark:text-emerald-450";
+  let textColor = "text-emerald-600 dark:text-emerald-400";
   
   if (!isInfinite) {
     if (percentage > 80) {
@@ -43,44 +43,45 @@ export default function UsageBar({
   const charLabel = maxChars >= 1000 ? `${maxChars / 1000}k` : maxChars;
 
   return (
-    <div className="flex flex-row items-center gap-2.5 sm:gap-6 bg-card border border-border rounded-xl px-2.5 py-1.5 sm:px-4 sm:py-2.5 text-[10px] sm:text-xs text-foreground shadow-neo-sm sm:shadow-neo transition-all duration-200">
-      {/* Daily Usage Progress */}
-      <div className="flex items-center gap-2" title={`${tier.charAt(0).toUpperCase() + tier.slice(1)} plan daily translations usage`}>
-        <span className="font-extrabold text-foreground tracking-wider uppercase text-[9px] sm:text-[10px]">
-          Today:
-        </span>
-        <div className="flex items-center gap-1.5">
-          {!isInfinite && (
-            <div className="hidden sm:block relative w-24 sm:w-28 h-3.5 bg-muted rounded-full overflow-hidden border border-border">
-              <div
-                className={`h-full rounded-r-xs transition-all duration-500 ease-out ${barColor}`}
-                style={{ width: `${percentage}%` }}
-              />
-            </div>
-          )}
-          <span className={`font-mono leading-none text-[10px] sm:text-[11px] ${textColor}`}>
+    <div className="bg-card border border-border rounded-xl p-3 text-xs text-foreground shadow-neo-sm hover:shadow-neo transition-all duration-200 flex flex-col gap-2.5">
+      {/* Top Row: Today Usage Label & Streak Badge */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-1.5" title={`${tier.charAt(0).toUpperCase() + tier.slice(1)} plan daily translations usage`}>
+          <span className="font-extrabold text-foreground/80 tracking-wider uppercase text-[10px]">
+            Today:
+          </span>
+          <span className={`font-mono font-bold leading-none text-[11px] ${textColor}`}>
             {limitLabel}
           </span>
         </div>
+        
+        {/* StreakBadge */}
+        <div className="shrink-0">
+          <StreakBadge initialStreakData={streakData} />
+        </div>
       </div>
 
-      {/* Separator (visible on desktop) */}
-      <div className="hidden sm:block w-0.5 h-5 bg-border/20" />
+      {/* Middle Row: Progress Bar (full-width) */}
+      {!isInfinite && (
+        <div className="w-full h-2 bg-muted rounded-full overflow-hidden border border-border">
+          <div
+            className={`h-full rounded-r-xs transition-all duration-500 ease-out ${barColor}`}
+            style={{ width: `${percentage}%` }}
+          />
+        </div>
+      )}
 
-      {/* Character Limit Info */}
-      <div className="flex items-center gap-1 text-foreground/80 font-bold shrink-0">
-        <Info className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-foreground/75" />
-        <span>
-          {charLabel}<span className="hidden sm:inline"> char limit</span>
+      {/* Bottom Row: Info & Plan Tier */}
+      <div className="flex items-center justify-between text-[10px] text-muted-foreground font-semibold pt-1.5 border-t border-border/10">
+        <div className="flex items-center gap-1">
+          <Info className="w-3.5 h-3.5 text-muted-foreground/80 shrink-0" />
+          <span>
+            {charLabel} char limit
+          </span>
+        </div>
+        <span className="capitalize text-[9px] font-black px-1.5 py-0.5 rounded-md bg-muted border border-border text-foreground tracking-wide">
+          {tier}
         </span>
-      </div>
-
-      {/* Separator (visible on desktop) */}
-      <div className="hidden sm:block w-0.5 h-5 bg-border/20" />
-
-      {/* Real StreakBadge component */}
-      <div className="shrink-0">
-        <StreakBadge initialStreakData={streakData} />
       </div>
     </div>
   );

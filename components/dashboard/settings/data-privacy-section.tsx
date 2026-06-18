@@ -84,7 +84,7 @@ export default function DataPrivacySection() {
   return (
     <div className="space-y-6">
       <div className="border-b-2 border-border pb-4">
-        <h3 className="text-lg font-black text-foreground uppercase tracking-wide">
+        <h3 className="text-lg font-black text-foreground">
           Data & Privacy
         </h3>
         <p className="text-xs text-muted-foreground font-semibold">
@@ -96,7 +96,7 @@ export default function DataPrivacySection() {
         {/* Data Export Box */}
         <div className="border-2 border-border rounded-xl bg-white shadow-neo p-5 space-y-4">
           <div>
-            <h4 className="text-sm font-black text-foreground uppercase tracking-wider">
+            <h4 className="text-sm font-black text-foreground">
               Export Account Data
             </h4>
             <p className="text-[11px] text-muted-foreground font-bold leading-normal mt-1">
@@ -128,7 +128,7 @@ export default function DataPrivacySection() {
             <div className="flex gap-3">
               <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
               <div>
-                <h4 className="text-sm font-black text-rose-750 uppercase tracking-wider">
+                <h4 className="text-sm font-black text-rose-750">
                   Danger Zone
                 </h4>
                 <p className="text-[11px] text-rose-600 font-bold leading-normal mt-1">

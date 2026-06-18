@@ -25,7 +25,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full border-t border-border/60 bg-background/50 backdrop-blur-sm transition-colors duration-200">
+    <footer className="w-full border-t border-border/40 bg-background/30 backdrop-blur-sm transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-12">
           {/* Logo & Pitch */}
@@ -56,7 +56,7 @@ export default function Footer() {
 
           {/* Links */}
           <div>
-            <h3 className="text-xs font-bold text-foreground uppercase tracking-wider mb-4">
+            <h3 className="text-xs font-bold text-foreground mb-4">
               Product
             </h3>
             <ul className="space-y-3">
@@ -74,7 +74,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold text-foreground uppercase tracking-wider mb-4">
+            <h3 className="text-xs font-bold text-foreground mb-4">
               Company
             </h3>
             <ul className="space-y-3">
@@ -92,7 +92,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold text-foreground uppercase tracking-wider mb-4">
+            <h3 className="text-xs font-bold text-foreground mb-4">
               Legal
             </h3>
             <ul className="space-y-3">

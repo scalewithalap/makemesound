@@ -45,8 +45,8 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --shadow-neo: 0 10px 30px -5px rgba(99, 102, 241, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
-  --shadow-neo-lg: 0 20px 40px -10px rgba(99, 102, 241, 0.12), 0 8px 20px -4px rgba(0, 0, 0, 0.05);
+  --shadow-neo: 0 4px 20px -2px rgba(139, 92, 246, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+  --shadow-neo-lg: 0 16px 36px -4px rgba(139, 92, 246, 0.14), 0 6px 16px -2px rgba(0, 0, 0, 0.04);
 }
 
 body {
@@ -54,64 +54,64 @@ body {
 }
 
 :root {
-  --background: oklch(0.99 0.005 260); /* Fresh soft blueish-white paper background */
-  --foreground: oklch(0.2 0.04 260); /* Soft deep slate/indigo */
+  --background: oklch(0.99 0.003 295); /* Extremely soft lavender-tinted background */
+  --foreground: oklch(0.18 0.03 295); /* Deep purple-grey */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.04 260);
+  --card-foreground: oklch(0.18 0.03 295);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.04 260);
-  --primary: oklch(0.55 0.22 260); /* Vibrant Indigo */
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0.03 300); /* Soft Lavender-Pink */
-  --secondary-foreground: oklch(0.3 0.05 300);
-  --muted: oklch(0.97 0.01 260); /* Soft blue-grey */
-  --muted-foreground: oklch(0.5 0.03 260);
-  --accent: oklch(0.93 0.05 140); /* Soft Mint */
+  --popover-foreground: oklch(0.18 0.03 295);
+  --primary: oklch(0.58 0.21 295); /* Vibrant purple */
+  --primary-foreground: oklch(0.99 0.002 295);
+  --secondary: oklch(0.96 0.015 295); /* Light lavender */
+  --secondary-foreground: oklch(0.35 0.06 295);
+  --muted: oklch(0.975 0.006 295); /* Very light grey-lavender */
+  --muted-foreground: oklch(0.52 0.02 295);
+  --accent: oklch(0.93 0.04 140); /* Soft Mint/Emerald accent remains for CTA highlights */
   --accent-foreground: oklch(0.25 0.06 140);
-  --destructive: oklch(0.92 0.05 20); /* Soft Coral/Rose */
-  --destructive-foreground: oklch(0.35 0.07 20);
-  --border: oklch(0.93 0.02 260); /* Very soft gray-blue border */
-  --input: oklch(0.93 0.02 260);
-  --ring: oklch(0.55 0.22 260);
-  --radius: 1.25rem; /* Playfully rounded corners */
-  --sidebar: oklch(0.99 0.005 260);
-  --sidebar-foreground: oklch(0.2 0.04 260);
-  --sidebar-primary: oklch(0.55 0.22 260);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.95 0.03 300);
-  --sidebar-accent-foreground: oklch(0.3 0.05 300);
-  --sidebar-border: oklch(0.93 0.02 260);
-  --sidebar-ring: oklch(0.55 0.22 260);
+  --destructive: oklch(0.6 0.18 25); /* Sleek crimson/red */
+  --destructive-foreground: oklch(0.98 0.01 25);
+  --border: oklch(0.93 0.008 295); /* Soft lavender-grey borders */
+  --input: oklch(0.93 0.008 295);
+  --ring: oklch(0.58 0.21 295);
+  --radius: 1rem; /* Sleeker rounded corners */
+  --sidebar: oklch(0.99 0.003 295);
+  --sidebar-foreground: oklch(0.18 0.03 295);
+  --sidebar-primary: oklch(0.58 0.21 295);
+  --sidebar-primary-foreground: oklch(0.99 0.002 295);
+  --sidebar-accent: oklch(0.96 0.015 295);
+  --sidebar-accent-foreground: oklch(0.35 0.06 295);
+  --sidebar-border: oklch(0.93 0.008 295);
+  --sidebar-ring: oklch(0.58 0.21 295);
 }
 
 .dark {
-  --background: oklch(0.15 0.02 260); /* Deep indigo-black */
-  --foreground: oklch(0.95 0.01 260);
-  --card: oklch(0.18 0.02 260);
-  --card-foreground: oklch(0.95 0.01 260);
-  --popover: oklch(0.18 0.02 260);
-  --popover-foreground: oklch(0.95 0.01 260);
-  --primary: oklch(0.65 0.18 260); /* Vibrant Indigo-Violet */
-  --primary-foreground: oklch(0.1 0.02 260);
-  --secondary: oklch(0.25 0.04 300); /* Darker lavender-pink */
-  --secondary-foreground: oklch(0.95 0.01 300);
-  --muted: oklch(0.2 0.02 260);
-  --muted-foreground: oklch(0.7 0.01 260);
-  --accent: oklch(0.22 0.03 140);
+  --background: oklch(0.12 0.015 295); /* Midnight purple-black background */
+  --foreground: oklch(0.95 0.008 295);
+  --card: oklch(0.15 0.015 295); /* Deep slate-purple cards */
+  --card-foreground: oklch(0.95 0.008 295);
+  --popover: oklch(0.15 0.015 295);
+  --popover-foreground: oklch(0.95 0.008 295);
+  --primary: oklch(0.64 0.18 295); /* Bright tech-purple */
+  --primary-foreground: oklch(0.1 0.02 295);
+  --secondary: oklch(0.22 0.03 295); /* Dark lavender-grey */
+  --secondary-foreground: oklch(0.95 0.008 295);
+  --muted: oklch(0.18 0.015 295);
+  --muted-foreground: oklch(0.68 0.012 295);
+  --accent: oklch(0.25 0.04 140);
   --accent-foreground: oklch(0.9 0.02 140);
-  --destructive: oklch(0.3 0.05 20);
-  --destructive-foreground: oklch(0.95 0.02 20);
-  --border: oklch(0.25 0.02 260); /* Dark border */
-  --input: oklch(0.25 0.02 260);
-  --ring: oklch(0.65 0.18 260);
-  --sidebar: oklch(0.18 0.02 260);
-  --sidebar-foreground: oklch(0.95 0.01 260);
-  --sidebar-primary: oklch(0.65 0.18 260);
-  --sidebar-primary-foreground: oklch(0.1 0.02 260);
-  --sidebar-accent: oklch(0.25 0.04 300);
-  --sidebar-accent-foreground: oklch(0.95 0.01 300);
-  --sidebar-border: oklch(0.25 0.02 260);
-  --sidebar-ring: oklch(0.65 0.18 260);
+  --destructive: oklch(0.38 0.1 25);
+  --destructive-foreground: oklch(0.96 0.01 25);
+  --border: oklch(0.22 0.015 295); /* Midnight borders */
+  --input: oklch(0.22 0.015 295);
+  --ring: oklch(0.64 0.18 295);
+  --sidebar: oklch(0.14 0.015 295);
+  --sidebar-foreground: oklch(0.95 0.008 295);
+  --sidebar-primary: oklch(0.64 0.18 295);
+  --sidebar-primary-foreground: oklch(0.1 0.02 295);
+  --sidebar-accent: oklch(0.22 0.03 295);
+  --sidebar-accent-foreground: oklch(0.95 0.008 295);
+  --sidebar-border: oklch(0.22 0.015 295);
+  --sidebar-ring: oklch(0.64 0.18 295);
 }
 
 @layer base {
@@ -124,4 +124,91 @@ body {
   html {
     @apply font-sans;
   }
+  h1, h2, h3, h4, h5, h6,
+  button,
+  label,
+  .font-heading {
+    @apply font-heading;
+  }
 }
+
+/* Glassmorphism helpers */
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass-card {
+  background: rgba(21, 16, 27, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass-nav {
+  background: rgba(18, 14, 23, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Onboarding Custom Utilities */
+.bg-onboarding-canvas {
+  background: linear-gradient(145deg, #fbfaff 0%, #f5f3ff 40%, #faf5ff 70%, #fbfaff 100%);
+}
+.dark .bg-onboarding-canvas {
+  background: linear-gradient(145deg, #0a0a12 0%, #0f0b1a 40%, #110d1f 70%, #0a0a12 100%);
+}
+
+.bg-onboarding-orb-1 {
+  background: radial-gradient(circle, rgba(139,92,246,0.2) 0%, transparent 70%);
+}
+.dark .bg-onboarding-orb-1 {
+  background: radial-gradient(circle, rgba(139,92,246,0.4) 0%, transparent 70%);
+}
+
+.bg-onboarding-orb-2 {
+  background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+}
+.dark .bg-onboarding-orb-2 {
+  background: radial-gradient(circle, rgba(99,102,241,0.35) 0%, transparent 70%);
+}
+
+.bg-onboarding-orb-3 {
+  background: radial-gradient(circle, rgba(244,114,182,0.1) 0%, transparent 70%);
+}
+.dark .bg-onboarding-orb-3 {
+  background: radial-gradient(circle, rgba(244,114,182,0.3) 0%, transparent 70%);
+}
+
+.bg-onboarding-grid {
+  background-image: linear-gradient(rgba(99,102,241,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.dark .bg-onboarding-grid {
+  background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+}
+
+/* View Transitions - Theme Switch Ripple Effect */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+

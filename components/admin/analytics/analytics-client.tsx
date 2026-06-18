@@ -231,7 +231,7 @@ export default function AnalyticsClient({ initialEvents }: AnalyticsClientProps)
               <span className="px-2.5 py-0.5 rounded-full text-[9px] uppercase font-mono tracking-wider bg-violet-950/30 border border-violet-900/30 text-violet-400">
                 {viewingData.eventType}
               </span>
-              <h3 className="text-base font-bold text-white font-mono tracking-tight mt-1">
+              <h3 className="text-base font-bold text-white font-mono mt-1">
                 Event ID: {viewingData.id}
               </h3>
               <p className="text-[10px] text-zinc-550">

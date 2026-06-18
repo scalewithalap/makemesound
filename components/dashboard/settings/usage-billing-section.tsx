@@ -80,7 +80,7 @@ export default function UsageBillingSection({
   return (
     <div className="space-y-6">
       <div className="border-b-2 border-border pb-4">
-        <h3 className="text-lg font-black text-foreground uppercase tracking-wide">
+        <h3 className="text-lg font-black text-foreground">
           Usage & Billing
         </h3>
         <p className="text-xs text-muted-foreground font-semibold">
@@ -230,7 +230,7 @@ export default function UsageBillingSection({
               <Zap className="w-4 h-4 fill-current" />
             </div>
             <div>
-              <h4 className="text-xs font-black text-foreground uppercase tracking-wide">
+              <h4 className="text-xs font-black text-foreground">
                 Streak Analytics
               </h4>
               <p className="text-[10px] text-muted-foreground font-bold">

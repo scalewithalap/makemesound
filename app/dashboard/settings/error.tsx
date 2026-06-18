@@ -25,7 +25,7 @@ export default function SettingsError({
         </div>
 
         <div className="space-y-2">
-          <h2 className="text-xl font-black text-foreground tracking-tight">
+          <h2 className="text-xl font-black text-foreground">
             Failed to load settings
           </h2>
           <p className="text-sm text-muted-foreground font-semibold leading-relaxed">

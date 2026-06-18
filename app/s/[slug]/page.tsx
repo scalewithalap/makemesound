@@ -189,7 +189,7 @@ export default async function SharedOutputPage({ params }: SharedPageProps) {
           <span className="px-3 py-1 bg-violet-950/50 border border-violet-800/40 rounded-full text-violet-300 text-[10px] font-bold uppercase tracking-wider shadow-inner">
             Public Transformation Share
           </span>
-          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-white leading-tight">
             Polished to Perfection
           </h1>
           <p className="text-zinc-400 text-xs sm:text-sm max-w-lg mx-auto">
@@ -257,7 +257,7 @@ export default async function SharedOutputPage({ params }: SharedPageProps) {
         {/* CTA Banner */}
         <div className="mt-16 bg-linear-to-tr from-zinc-950 to-zinc-900/80 border border-zinc-800/80 rounded-3xl p-8 text-center space-y-5 relative overflow-hidden">
           <div className="space-y-2 relative z-10">
-            <h2 className="text-lg font-serif font-bold text-white tracking-tight">
+            <h2 className="text-lg font-serif font-bold text-white">
               Transform your own raw communications
             </h2>
             <p className="text-zinc-400 text-xs max-w-md mx-auto leading-relaxed">

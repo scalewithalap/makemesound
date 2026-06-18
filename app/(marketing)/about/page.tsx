@@ -43,7 +43,7 @@ export default function AboutPage() {
             <Sparkles className="w-3.5 h-3.5" />
             <span>Our Journey</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground mb-6 leading-tight">
             Helping you strike the <br className="hidden sm:inline" />
             perfect tone, every time
           </h1>

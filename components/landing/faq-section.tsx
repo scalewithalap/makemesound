@@ -49,7 +49,7 @@ export default function FAQSection() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground mb-4 flex items-center justify-center gap-2">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground mb-4 flex items-center justify-center gap-2">
             <HelpCircle className="w-8 h-8 text-primary" />
             Frequently Asked Questions
           </h2>
@@ -66,8 +66,8 @@ export default function FAQSection() {
               <Card
                 key={index}
                 className={cn(
-                  "border border-border/60 transition-all duration-300 overflow-hidden bg-card cursor-pointer",
-                  isOpen ? "shadow-md shadow-primary/5" : "hover:border-border/80"
+                  "border border-border/40 transition-all duration-300 overflow-hidden bg-card/50 dark:bg-card/30 backdrop-blur-sm rounded-xl cursor-pointer",
+                  isOpen ? "shadow-lg shadow-primary/5 border-primary/25 bg-card/85" : "hover:border-border/60 hover:bg-card/70"
                 )}
                 onClick={() => toggleFAQ(index)}
               >

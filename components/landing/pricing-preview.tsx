@@ -59,11 +59,11 @@ export default function PricingPreview() {
   ];
 
   return (
-    <section id="pricing" className="py-20 bg-muted/30 relative">
+    <section id="pricing" className="py-20 bg-muted/20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground mb-4">
             Simple, transparent pricing
           </h2>
           <p className="text-muted-foreground text-lg font-medium">
@@ -77,12 +77,12 @@ export default function PricingPreview() {
             <Card
               key={tier.name}
               className={cn(
-                "p-8 bg-card flex flex-col justify-between relative group hover:scale-[1.01] transition-transform duration-200",
-                tier.borderClass
+                "p-8 glass-card flex flex-col justify-between relative group hover:scale-[1.005] transition-all duration-300",
+                tier.popular ? "border-primary/50 shadow-lg shadow-primary/5 scale-[1.015] md:scale-[1.03] bg-card/80 dark:bg-card/45" : "border-border/40"
               )}
             >
               {tier.popular && (
-                <span className="absolute -top-3 left-6 px-2.5 py-0.5 bg-primary border border-border text-[9px] font-black text-primary-foreground uppercase tracking-widest rounded-md shadow-sm">
+                <span className="absolute -top-3.5 left-6 px-3 py-1 bg-primary border border-border text-[9px] font-black text-primary-foreground uppercase tracking-widest rounded-md shadow-sm">
                   Most Popular
                 </span>
               )}
@@ -99,9 +99,9 @@ export default function PricingPreview() {
                   {tier.description}
                 </p>
 
-                <div className="border-t border-border/40 my-6" />
+                <div className="border-t border-border/30 my-6" />
 
-                <ul className="space-y-3 text-sm text-foreground/80 font-semibold">
+                <ul className="space-y-3 text-sm text-foreground/85 font-semibold">
                   {tier.features.map((feature, i) => (
                     <li key={i} className="flex items-start gap-2.5">
                       <Check className="w-4.5 h-4.5 text-primary shrink-0 mt-0.5" />

@@ -6,8 +6,9 @@ import { getStreakData } from "@/lib/services/streaks";
 import { type StreakData } from "@/components/dashboard/streak-badge";
 
 export const metadata = {
-  title: `Settings | ${process.env.NEXT_PUBLIC_APP_NAME || "Make Me Sound"}`,
-  description: "Manage your profile preferences, billing subscription, and account security.",
+  title: `Settings | ${process.env.NEXT_PUBLIC_APP_NAME}`,
+  description:
+    "Manage your profile preferences, billing subscription, and account security.",
 };
 
 export default async function SettingsPage() {
@@ -52,7 +53,9 @@ export default async function SettingsPage() {
   const limits = TIER_LIMITS[tier];
 
   // 4. Fetch daily usage count (UTC isolated)
-  const startOfToday = new Date(new Date().setUTCHours(0, 0, 0, 0)).toISOString();
+  const startOfToday = new Date(
+    new Date().setUTCHours(0, 0, 0, 0),
+  ).toISOString();
   const { count: todayCount } = await supabase
     .from("messages")
     .select("id, conversations!inner(user_id)", { count: "exact", head: true })
@@ -80,9 +83,7 @@ export default async function SettingsPage() {
       .gte("created_at", startOfLast7Days.toISOString());
 
     const translationsThisWeek = thisWeekCount || 0;
-    const avgTranslationsPerDay = Number(
-      (translationsThisWeek / 7).toFixed(1)
-    );
+    const avgTranslationsPerDay = Number((translationsThisWeek / 7).toFixed(1));
 
     streakData = {
       currentStreak: rawStreak.newStreakCount,
@@ -104,7 +105,8 @@ export default async function SettingsPage() {
     email: displayEmail,
     displayName,
     avatarUrl,
-    subscriptionTier: subscriptionTier.charAt(0).toUpperCase() + subscriptionTier.slice(1),
+    subscriptionTier:
+      subscriptionTier.charAt(0).toUpperCase() + subscriptionTier.slice(1),
   };
 
   return (

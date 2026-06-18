@@ -72,7 +72,7 @@ export default function ShortcutsModal() {
             <Keyboard className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm font-black text-foreground uppercase tracking-wide">
+            <h3 className="text-sm font-black text-foreground">
               Keyboard Shortcuts
             </h3>
             <p className="text-[10px] text-muted-foreground font-bold">

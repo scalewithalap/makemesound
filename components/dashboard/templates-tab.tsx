@@ -189,7 +189,8 @@ export default function TemplatesTab() {
       <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
         {isCreating ? (
           /* Inline Creation Form */
-          <form onSubmit={handleCreate} className="bg-card border-2 border-border shadow-neo rounded-xl p-4 space-y-3.5 animate-scale-up">
+          <div className="max-w-md mx-auto w-full">
+            <form onSubmit={handleCreate} className="bg-card border-2 border-border shadow-neo rounded-xl p-4 space-y-3.5 animate-scale-up">
             <div className="flex items-center justify-between border-b-2 border-border/10 pb-2 mb-1">
               <span className="text-xs font-black text-foreground flex items-center gap-1.5 uppercase tracking-wider">
                 <Plus className="w-3.5 h-3.5" />
@@ -271,7 +272,8 @@ export default function TemplatesTab() {
             >
               {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Save Template"}
             </Button>
-          </form>
+            </form>
+          </div>
         ) : templates.length === 0 ? (
           /* Empty List View */
           <div className="h-full flex flex-col items-center justify-center py-12 text-center select-none bg-background">
@@ -294,7 +296,7 @@ export default function TemplatesTab() {
           </div>
         ) : (
           /* List of Templates */
-          <div className="space-y-2.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {templates.map((temp) => (
               <div
                 key={temp.id}

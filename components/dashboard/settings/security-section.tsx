@@ -78,7 +78,7 @@ export default function SecuritySection({ hasPassword }: SecuritySectionProps) {
   return (
     <div className="space-y-6">
       <div className="border-b-2 border-border pb-4">
-        <h3 className="text-lg font-black text-foreground uppercase tracking-wide">
+        <h3 className="text-lg font-black text-foreground">
           Security Settings
         </h3>
         <p className="text-xs text-muted-foreground font-semibold">
@@ -194,7 +194,7 @@ export default function SecuritySection({ hasPassword }: SecuritySectionProps) {
         </form>
 
         <div className="border-t-2 border-border/10 pt-4 mt-6">
-          <h4 className="text-xs font-black text-foreground uppercase tracking-wide mb-1">
+          <h4 className="text-xs font-black text-foreground mb-1">
             Active Sessions
           </h4>
           <p className="text-[11px] text-muted-foreground font-bold leading-normal">

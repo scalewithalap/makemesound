@@ -54,18 +54,18 @@ export default function InteractivePreview() {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto py-6">
+    <div className="w-full max-w-4xl mx-auto py-8 px-4">
       {/* Tone Switcher Pills */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
         {PREVIEW_TONES.map((tone) => (
           <button
             key={tone.id}
             onClick={() => setActiveTone(tone.id)}
             className={cn(
-              "px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-200 cursor-pointer border",
+              "px-4.5 py-2 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer border",
               activeTone === tone.id
-                ? "bg-primary text-primary-foreground border-transparent shadow-neo scale-105"
-                : "bg-card text-muted-foreground border-border hover:text-foreground hover:scale-[1.02]"
+                ? "bg-primary text-primary-foreground border-transparent shadow-md shadow-primary/20 scale-105"
+                : "bg-card/60 backdrop-blur-sm text-muted-foreground border-border/60 hover:text-foreground hover:bg-card/90 hover:scale-[1.02]"
             )}
           >
             {tone.label}
@@ -74,20 +74,20 @@ export default function InteractivePreview() {
       </div>
 
       {/* Floating Cards Workspace Stack */}
-      <div className="relative min-h-[460px] md:min-h-[360px] flex flex-col items-center">
+      <div className="relative min-h-[440px] md:min-h-[340px] flex flex-col items-center">
         {/* Card 1: Input Card (Floats on Top) */}
-        <div className="w-full max-w-2xl bg-card border border-border rounded-2xl p-6 shadow-neo z-10 transition-all duration-300 hover:scale-[1.01]">
+        <div className="w-full max-w-2xl bg-card/80 dark:bg-card/50 backdrop-blur-md border border-border/50 rounded-2xl p-6 shadow-neo z-10 transition-all duration-300 hover:scale-[1.005]">
           <div className="flex items-center justify-between border-b border-border/10 pb-3 mb-4">
-            <span className="px-2.5 py-0.5 rounded-full bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-black uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-bold uppercase tracking-wider">
               Raw Draft Input
             </span>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+              <span className="w-2 h-2 rounded-full bg-rose-400/80" />
+              <span className="w-2 h-2 rounded-full bg-amber-400/80" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400/80" />
             </div>
           </div>
-          <p className="text-foreground text-sm sm:text-base leading-relaxed font-semibold italic">
+          <p className="text-foreground/90 text-sm sm:text-base leading-relaxed font-medium italic">
             "I've told you three times already. I'm not going to keep repeating myself. Do your job so we can launch this."
           </p>
         </div>
@@ -105,17 +105,17 @@ export default function InteractivePreview() {
                 style={{
                   transform: isActive
                     ? "translateY(0px) scale(1) rotate(0deg)"
-                    : `translateY(${12 + offsetIdx * 6}px) scale(${1 - offsetIdx * 0.02}) rotate(${offsetIdx * 0.5 - 0.25}deg)`,
+                    : `translateY(${12 + offsetIdx * 6}px) scale(${1 - offsetIdx * 0.025}) rotate(${offsetIdx * 0.5 - 0.25}deg)`,
                   zIndex: isActive ? 5 : 4 - offsetIdx,
-                  opacity: isActive ? 1 : 0.4 - offsetIdx * 0.15
+                  opacity: isActive ? 1 : 0.35 - offsetIdx * 0.15
                 }}
                 className={cn(
-                  "absolute top-0 left-0 w-full bg-card border border-border rounded-2xl p-6 shadow-neo-lg transition-all duration-500 ease-out pointer-events-auto",
+                  "absolute top-0 left-0 w-full bg-card/90 dark:bg-card/65 backdrop-blur-md border border-border/50 rounded-2xl p-6 shadow-neo-lg transition-all duration-500 ease-out pointer-events-auto",
                   !isActive && "pointer-events-none select-none"
                 )}
               >
                 <div className="flex items-center justify-between border-b border-border/10 pb-3 mb-4">
-                  <span className={cn("px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-wider", tone.color)}>
+                  <span className={cn("px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider", tone.color)}>
                     Transformed Output · {tone.label}
                   </span>
                   
@@ -131,7 +131,7 @@ export default function InteractivePreview() {
                         <Copy className="w-4 h-4" />
                       )}
                     </button>
-                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                   </div>
                 </div>
 

@@ -27,8 +27,8 @@ export default function Navbar({ user }: NavbarProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="sticky top-0 md:top-4 z-50 w-full md:max-w-7xl md:mx-auto px-0 md:px-4 transition-all duration-300">
+      <div className="w-full h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between border-b md:border border-border/50 md:rounded-2xl bg-background/80 dark:bg-card/75 backdrop-blur-md md:shadow-md">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
           <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
@@ -81,8 +81,8 @@ export default function Navbar({ user }: NavbarProps) {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden border-b border-border bg-background animate-in fade-in slide-in-from-top-5 duration-200">
-          <div className="px-4 pt-2 pb-4 space-y-1.5">
+        <div className="md:hidden mt-2 mx-4 border border-border/50 bg-background/90 dark:bg-card/90 backdrop-blur-md rounded-2xl shadow-lg animate-in fade-in slide-in-from-top-5 duration-200">
+          <div className="px-4 py-3 space-y-1.5">
             {navigation.map((item) => (
               <Link
                 key={item.name}

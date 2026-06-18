@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Sparkles, Home, ArrowRight } from "lucide-react";
 
 export const metadata = {
-  title: `Page Not Found | ${process.env.NEXT_PUBLIC_APP_NAME || "Make Me Sound"}`,
+  title: `Page Not Found | ${process.env.NEXT_PUBLIC_APP_NAME}`,
 };
 
 export default function NotFound() {
@@ -22,7 +22,7 @@ export default function NotFound() {
         {/* Message */}
         <div className="space-y-2">
           <span className="text-4xl font-black text-rose-500 font-mono block">404</span>
-          <h1 className="text-xl font-black text-foreground uppercase tracking-wide">
+          <h1 className="text-xl font-black text-foreground">
             Page Not Found
           </h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed max-w-xs mx-auto">

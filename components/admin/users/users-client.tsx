@@ -283,7 +283,7 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
           <div className="relative w-full max-w-md overflow-hidden bg-white/95 border border-zinc-200 shadow-2xl rounded-3xl p-6 sm:p-8 flex flex-col transform scale-100 transition-all duration-300 ease-out animate-scale-up text-zinc-900">
             {/* Header */}
             <div className="mb-5 space-y-1">
-              <h3 className="text-lg font-serif font-bold tracking-tight">
+              <h3 className="text-lg font-serif font-bold">
                 Manage Subscription Tier
               </h3>
               <p className="text-zinc-500 text-xs truncate">

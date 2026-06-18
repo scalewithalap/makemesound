@@ -4,6 +4,8 @@ import { ToastProvider } from "@/components/dashboard/toast";
 import DashboardLayoutClient from "@/components/dashboard/layout-client";
 import KeyboardShortcuts from "@/components/dashboard/keyboard-shortcuts";
 import ShortcutsModal from "@/components/dashboard/shortcuts-modal";
+import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
+import { getStreakData } from "@/lib/services/streaks";
 
 export default async function DashboardLayout({
   children,
@@ -30,17 +32,71 @@ export default async function DashboardLayout({
   // Fetch profile to display dynamic subscription plan
   const { data: profile } = await supabase
     .from("profiles")
-    .select("subscription_tier, subscription_type")
+    .select("subscription_tier, subscription_type, display_name")
     .eq("id", user.id)
     .single();
 
   const tier = profile?.subscription_tier || "free";
   const displayTier = tier.charAt(0).toUpperCase() + tier.slice(1) + " plan";
-  const displayEmail = user.email || "User";
-  const displayName = displayEmail.split("@")[0];
+  
+  const rawName = profile?.display_name || user.email || "User";
+  const firstName = rawName.trim().split(" ")[0].split("@")[0];
   const capitalizedName =
-    displayName.charAt(0).toUpperCase() + displayName.slice(1);
-  const initials = displayName.slice(0, 2).toUpperCase() || "US";
+    firstName.charAt(0).toUpperCase() + firstName.slice(1);
+    
+  let initials = "US";
+  if (profile?.display_name) {
+    const parts = profile.display_name.trim().split(/\s+/);
+    if (parts.length >= 2 && parts[0] && parts[parts.length - 1]) {
+      initials = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    } else if (parts.length === 1 && parts[0]) {
+      initials = parts[0].slice(0, 2).toUpperCase();
+    }
+  } else {
+    const emailPrefix = (user.email || "User").split("@")[0];
+    initials = emailPrefix.slice(0, 2).toUpperCase();
+  }
+
+  // Get today's usage (UTC)
+  const startOfToday = new Date(
+    new Date().setUTCHours(0, 0, 0, 0),
+  ).toISOString();
+  const { count } = await supabase
+    .from("messages")
+    .select("id", { count: "exact", head: true })
+    .gte("created_at", startOfToday);
+  const dailyUsed = count || 0;
+
+  let normalizedTier = tier.toLowerCase() as TierName;
+  if (normalizedTier !== "free" && normalizedTier !== "silver" && normalizedTier !== "gold") {
+    normalizedTier = "free";
+  }
+  const limits = TIER_LIMITS[normalizedTier];
+
+  // Fetch streak info
+  let streakData = null;
+  const rawStreak = await getStreakData(user.id);
+  if (rawStreak) {
+    const maxFreezes = normalizedTier === "gold" ? 3 : normalizedTier === "silver" ? 1 : 0;
+    const startOfLast7Days = new Date();
+    startOfLast7Days.setDate(startOfLast7Days.getDate() - 7);
+    const { count: thisWeekCount } = await supabase
+      .from("messages")
+      .select("id, conversations!inner(user_id)", { count: "exact", head: true })
+      .eq("conversations.user_id", user.id)
+      .gte("created_at", startOfLast7Days.toISOString());
+    const translationsThisWeek = thisWeekCount || 0;
+    const avgTranslationsPerDay = Number((translationsThisWeek / 7).toFixed(1));
+    streakData = {
+      currentStreak: rawStreak.newStreakCount,
+      longestStreak: rawStreak.longestStreak,
+      freezeCount: rawStreak.freezeCount,
+      totalActiveDays: rawStreak.totalActiveDays,
+      maxFreezes,
+      translationsThisWeek,
+      avgTranslationsPerDay,
+    };
+  }
 
   return (
     <ToastProvider>
@@ -52,6 +108,10 @@ export default async function DashboardLayout({
         displayTier={displayTier}
         tier={tier}
         conversations={conversations || []}
+        dailyUsed={dailyUsed}
+        dailyLimit={limits.dailyTranslations}
+        maxChars={limits.maxCharsPerMessage}
+        streakData={streakData}
       >
         {children}
       </DashboardLayoutClient>

@@ -65,7 +65,7 @@ export default function NotificationsSection({
       <div className="border-b-2 border-border pb-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-black text-foreground uppercase tracking-wide">
+            <h3 className="text-lg font-black text-foreground">
               Notification Settings
             </h3>
             <p className="text-xs text-muted-foreground font-semibold">

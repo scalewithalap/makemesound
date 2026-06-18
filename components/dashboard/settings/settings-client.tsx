@@ -96,7 +96,7 @@ export default function SettingsClient({
       {/* Settings Navigation Header */}
       <div className="max-w-4xl mx-auto mb-6 flex items-center justify-between">
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-black text-foreground uppercase tracking-wide">
+          <h2 className="text-xl sm:text-2xl font-black text-foreground">
             Account Settings
           </h2>
           <p className="text-xs text-muted-foreground font-semibold">

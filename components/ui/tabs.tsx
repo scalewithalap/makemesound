@@ -60,7 +60,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "relative cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-lg border-2 border-border bg-card px-3.5 py-1.5 text-xs font-bold whitespace-nowrap text-foreground/80 shadow-[1.5px_1.5px_0px_0px_var(--border)] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-active:bg-primary data-active:text-primary-foreground data-active:shadow-[3.5px_3.5px_0px_0px_var(--border)] data-active:translate-x-[-1.5px] data-active:translate-y-[-1.5px] hover:bg-muted hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-lg border border-border/40 bg-card/65 dark:bg-card/30 px-3.5 py-1.5 text-xs font-bold font-heading whitespace-nowrap text-foreground/80 shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary/50 disabled:pointer-events-none disabled:opacity-50 data-active:bg-primary data-active:text-primary-foreground data-active:border-transparent data-active:shadow-md data-active:shadow-primary/15 hover:bg-muted/75 hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

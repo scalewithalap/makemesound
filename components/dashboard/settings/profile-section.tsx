@@ -148,7 +148,7 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
   return (
     <div className="space-y-6">
       <div className="border-b-2 border-border pb-4">
-        <h3 className="text-lg font-black text-foreground uppercase tracking-wide">
+        <h3 className="text-lg font-black text-foreground">
           Profile Settings
         </h3>
         <p className="text-xs text-muted-foreground font-semibold">

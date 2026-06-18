@@ -14,25 +14,26 @@ export default async function DashboardRootPage() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const displayEmail = user?.email || "User";
-  const displayName = displayEmail.split("@")[0];
-  const capitalizedName = displayName.toLowerCase().startsWith("alap")
-    ? "Alap"
-    : displayName.charAt(0).toUpperCase() + displayName.slice(1);
 
   let subscriptionTier = "free";
   let dailyUsed = 0;
+  let capitalizedName = "User";
 
   if (user) {
-    // Get tier
+    // Get profile details
     const { data: profile } = await supabase
       .from("profiles")
-      .select("subscription_tier")
+      .select("subscription_tier, display_name")
       .eq("id", user.id)
       .single();
+      
     if (profile?.subscription_tier) {
       subscriptionTier = profile.subscription_tier;
     }
+    
+    const rawName = profile?.display_name || user.email || "User";
+    const firstName = rawName.trim().split(" ")[0].split("@")[0];
+    capitalizedName = firstName.charAt(0).toUpperCase() + firstName.slice(1);
 
     // Get today's usage (UTC)
     const startOfToday = new Date(

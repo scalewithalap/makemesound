@@ -131,7 +131,7 @@ export default async function AdminDashboardPage() {
     <div className="space-y-10">
       {/* Title */}
       <div>
-        <h1 className="text-3xl font-serif font-bold text-white tracking-tight">
+        <h1 className="text-3xl font-serif font-bold text-white">
           Admin Overview
         </h1>
         <p className="text-zinc-400 text-xs mt-1">
@@ -226,7 +226,7 @@ export default async function AdminDashboardPage() {
         {/* Chart 1: Tier Distribution (Conic Gradient Donut) */}
         <div className="bg-zinc-950/40 border border-zinc-900 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6">
           <div className="flex items-center justify-between border-b border-zinc-900 pb-4">
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+            <h2 className="text-sm font-bold text-white">
               Tier Distributions
             </h2>
             <span className="text-[10px] text-zinc-500">All Registered Accounts</span>
@@ -276,7 +276,7 @@ export default async function AdminDashboardPage() {
         {/* Chart 2: Converting Funnels (Grid-based Horizontal Bars) */}
         <div className="bg-zinc-950/40 border border-zinc-900 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6">
           <div className="flex items-center justify-between border-b border-zinc-900 pb-4">
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+            <h2 className="text-sm font-bold text-white">
               Conversion Funnel
             </h2>
             <span className="text-[10px] text-zinc-500">Initiations vs Upgrades</span>
@@ -327,7 +327,7 @@ export default async function AdminDashboardPage() {
         {/* Chart 3: Popular Tones (CSS Bar Grid) */}
         <div className="bg-zinc-950/40 border border-zinc-900 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6">
           <div className="flex items-center justify-between border-b border-zinc-900 pb-4">
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+            <h2 className="text-sm font-bold text-white">
               Popular Tones (Last 30d)
             </h2>
             <span className="text-[10px] text-zinc-500">Most requested emotion targets</span>
@@ -366,7 +366,7 @@ export default async function AdminDashboardPage() {
         {/* Chart 4: Churn Feedback Reasons */}
         <div className="bg-zinc-950/40 border border-zinc-900 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6">
           <div className="flex items-center justify-between border-b border-zinc-900 pb-4">
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+            <h2 className="text-sm font-bold text-white">
               Cancellation Feedbacks
             </h2>
             <span className="text-[10px] text-zinc-500">Primary reasons for subscription churn</span>

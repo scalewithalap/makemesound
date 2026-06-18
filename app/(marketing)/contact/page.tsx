@@ -3,7 +3,8 @@ import { Mail, MessageSquare, Clock, ShieldCheck } from "lucide-react";
 
 export const metadata = {
   title: `Contact Us | ${process.env.NEXT_PUBLIC_APP_NAME || "MakeMeSound"}`,
-  description: "Get in touch with the MakeMeSound support team for billing, feedback, or feature requests.",
+  description:
+    "Get in touch with the MakeMeSound support team for billing, feedback, or feature requests.",
 };
 
 export default function ContactPage() {
@@ -15,11 +16,12 @@ export default function ContactPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground mb-6">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground mb-6">
             Get in touch with us
           </h1>
           <p className="text-muted-foreground text-lg sm:text-xl font-medium leading-relaxed">
-            Have questions about pricing, features, security, or want to suggest custom tones? We are here to help.
+            Have questions about pricing, features, security, or want to suggest
+            custom tones? We are here to help.
           </p>
         </div>
 
@@ -34,12 +36,13 @@ export default function ContactPage() {
                 Email Support
               </h3>
               <p className="text-muted-foreground text-sm font-semibold leading-relaxed mb-6">
-                Reach our customer support team directly. We answer all general inquiries, billing help, and feedback.
+                Reach our customer support team directly. We answer all general
+                inquiries, billing help, and feedback.
               </p>
             </div>
             <div>
               <span className="font-extrabold text-sm text-primary">
-                support@makemesound.com
+                support@makemesound.xyz
               </span>
             </div>
           </Card>
@@ -54,7 +57,9 @@ export default function ContactPage() {
                 Response Times
               </h3>
               <p className="text-muted-foreground text-sm font-semibold leading-relaxed">
-                Our team monitors support requests daily. Free users receive replies within 24-48 hours. Paid subscribers receive priority responses under 12 hours.
+                Our team monitors support requests daily. Free users receive
+                replies within 24-48 hours. Paid subscribers receive priority
+                responses under 12 hours.
               </p>
             </div>
             <div className="pt-6 text-xs font-bold text-amber-600 dark:text-amber-400">
@@ -72,7 +77,9 @@ export default function ContactPage() {
                 Security & Custom Tones
               </h3>
               <p className="text-muted-foreground text-sm font-semibold leading-relaxed">
-                If your business requires a custom API setup, customized client voice models, or bulk user onboarding, reach out for custom pricing.
+                If your business requires a custom API setup, customized client
+                voice models, or bulk user onboarding, reach out for custom
+                pricing.
               </p>
             </div>
             <div className="pt-6 text-xs font-bold text-emerald-600 dark:text-emerald-400">
@@ -85,7 +92,10 @@ export default function ContactPage() {
         <div className="mt-16 text-center max-w-lg mx-auto">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-muted-foreground bg-muted/40 px-4 py-2 rounded-xl border border-border/40">
             <MessageSquare className="w-4 h-4 text-primary shrink-0" />
-            <span>For Lemon Squeezy billing cancellations, check the Customer Portal in your Dashboard.</span>
+            <span>
+              For Lemon Squeezy billing cancellations, check the Customer Portal
+              in your Dashboard.
+            </span>
           </div>
         </div>
       </div>

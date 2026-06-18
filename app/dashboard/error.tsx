@@ -27,7 +27,7 @@ export default function DashboardError({
 
         {/* Error Message */}
         <div className="space-y-2">
-          <h2 className="text-xl font-black text-foreground tracking-tight">
+          <h2 className="text-xl font-black text-foreground">
             Something went wrong
           </h2>
           <p className="text-sm text-muted-foreground font-semibold leading-relaxed">

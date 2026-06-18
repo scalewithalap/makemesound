@@ -56,7 +56,7 @@ export default function PricingClient({
       {/* Main Container */}
       <main className="relative z-10 flex flex-col items-center max-w-6xl mx-auto px-6 text-center w-full">
         {/* Title */}
-        <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-4 text-foreground">
+        <h1 className="text-4xl sm:text-5xl font-black mb-4 text-foreground">
           Simple, transparent pricing
         </h1>
         <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mb-10 leading-relaxed font-medium">
@@ -65,13 +65,13 @@ export default function PricingClient({
         </p>
 
         {/* Toggle Billing Interval */}
-        <div className="inline-flex items-center p-1 bg-muted border border-border rounded-xl shadow-neo mb-16 relative">
+        <div className="inline-flex items-center p-1 bg-card/65 dark:bg-card/25 border border-border/40 rounded-xl shadow-sm mb-16 relative backdrop-blur-md">
           <button
             onClick={() => setBillingInterval("monthly")}
             className={cn(
               "px-5 py-2 text-xs font-bold rounded-lg transition-all duration-200 cursor-pointer border",
               billingInterval === "monthly"
-                ? "bg-primary text-primary-foreground border-transparent shadow-neo scale-105"
+                ? "bg-primary text-primary-foreground border-transparent shadow-md shadow-primary/15 scale-105"
                 : "bg-transparent text-muted-foreground border-transparent hover:text-foreground",
             )}
           >
@@ -82,7 +82,7 @@ export default function PricingClient({
             className={cn(
               "px-5 py-2 text-xs font-bold rounded-lg transition-all duration-200 relative cursor-pointer border",
               billingInterval === "annual"
-                ? "bg-primary text-primary-foreground border-transparent shadow-neo scale-105"
+                ? "bg-primary text-primary-foreground border-transparent shadow-md shadow-primary/15 scale-105"
                 : "bg-transparent text-muted-foreground border-transparent hover:text-foreground",
             )}
           >
@@ -96,7 +96,7 @@ export default function PricingClient({
             className={cn(
               "px-5 py-2 text-xs font-bold rounded-lg transition-all duration-200 relative cursor-pointer border",
               billingInterval === "lifetime"
-                ? "bg-primary text-primary-foreground border-transparent shadow-neo scale-105"
+                ? "bg-primary text-primary-foreground border-transparent shadow-md shadow-primary/15 scale-105"
                 : "bg-transparent text-muted-foreground border-transparent hover:text-foreground",
             )}
           >
@@ -110,7 +110,7 @@ export default function PricingClient({
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-5xl items-stretch">
           {/* Plan 1: Free */}
-          <Card className="flex flex-col justify-between p-8 text-left bg-card">
+          <Card className="flex flex-col justify-between p-8 text-left glass-card border border-border/40 hover:scale-[1.005] transition-all duration-300">
             <div>
               <span className="text-muted-foreground text-xs font-bold uppercase tracking-wider block mb-2">
                 Free Plan
@@ -161,7 +161,7 @@ export default function PricingClient({
                 <Button
                   disabled
                   variant="outline"
-                  className="w-full cursor-not-allowed opacity-60 hover:translate-x-0 hover:translate-y-0 hover:shadow-neo"
+                  className="w-full cursor-not-allowed opacity-60"
                 >
                   Current Plan
                 </Button>
@@ -180,7 +180,7 @@ export default function PricingClient({
           </Card>
 
           {/* Plan 2: Silver */}
-          <Card className="flex flex-col justify-between p-8 text-left bg-card">
+          <Card className="flex flex-col justify-between p-8 text-left glass-card border border-border/40 hover:scale-[1.005] transition-all duration-300">
             <div>
               <span className="text-muted-foreground text-xs font-bold uppercase tracking-wider block mb-2">
                 Silver Plan
@@ -238,7 +238,7 @@ export default function PricingClient({
                 <Button
                   disabled
                   variant="outline"
-                  className="w-full cursor-not-allowed opacity-60 hover:translate-x-0 hover:translate-y-0 hover:shadow-neo"
+                  className="w-full cursor-not-allowed opacity-60"
                 >
                   Current Plan
                 </Button>
@@ -265,8 +265,8 @@ export default function PricingClient({
           </Card>
 
           {/* Plan 3: Gold (Most Popular) */}
-          <Card className="flex flex-col justify-between p-8 text-left bg-card border border-primary shadow-neo-lg relative scale-[1.02]">
-            <span className="absolute -top-3.5 left-8 px-3 py-1 bg-primary border border-border text-[10px] font-black text-primary-foreground uppercase tracking-wider rounded-md shadow-neo">
+          <Card className="flex flex-col justify-between p-8 text-left glass-card border border-primary/50 shadow-lg shadow-primary/5 relative scale-[1.015] md:scale-[1.03] transition-all duration-300 bg-card/80 dark:bg-card/45">
+            <span className="absolute -top-3.5 left-8 px-3 py-1 bg-primary border border-border/30 text-[10px] font-black text-primary-foreground uppercase tracking-wider rounded-md shadow-md">
               Most Popular
             </span>
 
@@ -332,7 +332,7 @@ export default function PricingClient({
                 <Button
                   disabled
                   variant="outline"
-                  className="w-full cursor-not-allowed opacity-60 hover:translate-x-0 hover:translate-y-0 hover:shadow-neo"
+                  className="w-full cursor-not-allowed opacity-60"
                 >
                   Current Plan
                 </Button>
@@ -366,7 +366,7 @@ export default function PricingClient({
             Frequently Asked Questions
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-2 border border-border p-5 rounded-2xl bg-card shadow-neo">
+            <div className="space-y-2 border border-border/40 p-5 rounded-2xl bg-card/50 dark:bg-card/25 backdrop-blur-sm shadow-sm hover:scale-[1.005] hover:bg-card/70 dark:hover:bg-card/35 transition-all duration-300">
               <h4 className="font-bold text-foreground">
                 How do Lemon Squeezy checkouts work?
               </h4>
@@ -377,7 +377,7 @@ export default function PricingClient({
                 methods.
               </p>
             </div>
-            <div className="space-y-2 border border-border p-5 rounded-2xl bg-card shadow-neo">
+            <div className="space-y-2 border border-border/40 p-5 rounded-2xl bg-card/50 dark:bg-card/25 backdrop-blur-sm shadow-sm hover:scale-[1.005] hover:bg-card/70 dark:hover:bg-card/35 transition-all duration-300">
               <h4 className="font-bold text-foreground">
                 Can I change or cancel my plan later?
               </h4>
@@ -388,7 +388,7 @@ export default function PricingClient({
                 info.
               </p>
             </div>
-            <div className="space-y-2 border border-border p-5 rounded-2xl bg-card shadow-neo">
+            <div className="space-y-2 border border-border/40 p-5 rounded-2xl bg-card/50 dark:bg-card/25 backdrop-blur-sm shadow-sm hover:scale-[1.005] hover:bg-card/70 dark:hover:bg-card/35 transition-all duration-300">
               <h4 className="font-bold text-foreground">
                 What is the "Lifetime" option?
               </h4>
@@ -398,7 +398,7 @@ export default function PricingClient({
                 forever with no recurring monthly or annual subscription fees.
               </p>
             </div>
-            <div className="space-y-2 border border-border p-5 rounded-2xl bg-card shadow-neo">
+            <div className="space-y-2 border border-border/40 p-5 rounded-2xl bg-card/50 dark:bg-card/25 backdrop-blur-sm shadow-sm hover:scale-[1.005] hover:bg-card/70 dark:hover:bg-card/35 transition-all duration-300">
               <h4 className="font-bold text-foreground">
                 Is my payment secure?
               </h4>

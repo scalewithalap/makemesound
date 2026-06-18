@@ -3,11 +3,15 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, Plus, LogOut, Search, PanelLeft, Download, Menu } from "lucide-react";
+import { Sparkles, Plus, LogOut, Search, PanelLeft, Download, Menu, CircleHelp } from "lucide-react";
 import { signOut } from "@/app/login/actions";
 import SidebarPanel from "./sidebar-panel";
 import BillingLink from "./billing-link";
 import SidebarSettings from "./sidebar-settings";
+import SearchModal from "./search-modal";
+import UsageBar from "./usage-bar";
+import NotificationBell from "./notification-bell";
+import { type StreakData } from "./streak-badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +27,10 @@ interface LayoutClientProps {
   displayTier: string;
   tier: string;
   conversations: Conversation[];
+  dailyUsed: number;
+  dailyLimit: number;
+  maxChars: number;
+  streakData: StreakData | null;
   children: React.ReactNode;
 }
 
@@ -32,20 +40,31 @@ export default function DashboardLayoutClient({
   displayTier,
   tier,
   conversations,
+  dailyUsed,
+  dailyLimit,
+  maxChars,
+  streakData,
   children,
 }: LayoutClientProps) {
   const pathname = usePathname();
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [currentDailyUsed, setCurrentDailyUsed] = useState(dailyUsed);
 
-  // Filter conversations dynamically
-  const filteredConversations = searchQuery.trim()
-    ? conversations.filter((c) =>
-        c.title.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-    : conversations;
+  // Sync dailyUsed
+  useEffect(() => {
+    setCurrentDailyUsed(dailyUsed);
+  }, [dailyUsed]);
+
+  // Listen for usage increment from Workspace
+  useEffect(() => {
+    const handleIncrement = () => {
+      setCurrentDailyUsed((prev) => prev + 1);
+    };
+    window.addEventListener("increment-usage", handleIncrement);
+    return () => window.removeEventListener("increment-usage", handleIncrement);
+  }, []);
 
   // Close mobile sidebar on route changes
   useEffect(() => {
@@ -92,82 +111,76 @@ export default function DashboardLayoutClient({
       >
         <div className="flex flex-col flex-1 min-h-0">
           {/* Sidebar Brand Header */}
-          <div className="p-5 flex items-center justify-between border-b border-border">
+          <div className={cn("p-4 flex", isCollapsed ? "flex-col items-center pt-5" : "items-center justify-between border-b border-border")}>
             {!isCollapsed ? (
-              <Link href="/" className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-primary border border-border flex items-center justify-center shadow-neo">
-                  <Sparkles className="w-4 h-4 text-primary-foreground" />
+              <>
+                <Link href="/" className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-primary border border-border flex items-center justify-center shadow-neo">
+                    <Sparkles className="w-4 h-4 text-primary-foreground" />
+                  </div>
+                  <span className="font-extrabold text-sm tracking-tight text-foreground">
+                    {process.env.NEXT_PUBLIC_APP_NAME}
+                  </span>
+                </Link>
+                <div className="flex items-center gap-1.5 text-muted-foreground">
+                  <Button variant="ghost" size="icon-xs" onClick={() => setIsSearchOpen(true)} className="rounded-md shrink-0 text-muted-foreground hover:text-foreground" title="Search Chats (Cmd+K)">
+                    <Search className="w-4 h-4" />
+                  </Button>
+                  <Button variant="ghost" size="icon-xs" onClick={() => setIsCollapsed(true)} className="rounded-md shrink-0 text-muted-foreground hover:text-foreground hidden md:inline-flex" title="Toggle Sidebar">
+                    <PanelLeft className="w-4 h-4" />
+                  </Button>
                 </div>
-                <span className="font-extrabold text-sm tracking-tight text-foreground">
-                  {process.env.NEXT_PUBLIC_APP_NAME}
-                </span>
-              </Link>
+              </>
             ) : (
-              <Link href="/" className="w-8 h-8 rounded-lg bg-primary border border-border flex items-center justify-center shadow-neo mx-auto">
-                <Sparkles className="w-4 h-4 text-primary-foreground" />
-              </Link>
-            )}
-
-            <div className={cn("flex items-center gap-1.5 text-muted-foreground", isCollapsed && "flex-col mt-4 w-full items-center")}>
-              {!isCollapsed && isSearchOpen && (
-                <input
-                  id="sidebar-search-input"
-                  type="text"
-                  placeholder="Search chats..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="px-2 py-1 bg-muted border border-border rounded-lg text-[10px] focus:outline-none w-28 animate-scale-up"
-                  autoFocus
-                />
-              )}
-              {!isCollapsed && (
-                <Button
-                  variant="ghost"
-                  size="icon-xs"
-                  onClick={() => setIsSearchOpen(!isSearchOpen)}
-                  className="rounded-md shrink-0 text-muted-foreground hover:text-foreground"
-                  title="Search Chats"
-                >
-                  <Search className="w-4 h-4" />
-                </Button>
-              )}
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                onClick={() => {
-                  setIsCollapsed(!isCollapsed);
-                  if (!isCollapsed) {
-                    setIsSearchOpen(false);
-                    setSearchQuery("");
-                  }
-                }}
-                className="rounded-md shrink-0 text-muted-foreground hover:text-foreground hidden md:inline-flex"
-                title="Toggle Sidebar"
-              >
-                <PanelLeft className="w-4 h-4" />
+              <Button variant="ghost" size="icon" onClick={() => setIsCollapsed(false)} className="rounded-md shrink-0 text-muted-foreground hover:text-foreground w-10 h-10 mb-2">
+                <PanelLeft className="w-5 h-5" />
               </Button>
-            </div>
+            )}
           </div>
 
           {/* New Chat Button */}
-          <div className="p-4">
-            <Link
-              href="/dashboard"
-              className={cn(
-                buttonVariants({ variant: "default", size: isCollapsed ? "icon-xs" : "default" }),
-                "w-full flex items-center justify-center gap-2 font-bold border-2 border-border shadow-neo-sm hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 transition-transform"
-              )}
-              title="New Translation"
-            >
-              <Plus className="w-4 h-4" />
-              {!isCollapsed && "New Translation"}
-            </Link>
+          <div className={cn("p-4", isCollapsed && "pt-0 pb-2 px-2 flex justify-center")}>
+            {isCollapsed ? (
+              <div className="relative group/tooltip">
+                <Link
+                  href="/dashboard"
+                  className="w-10 h-10 rounded-full bg-primary flex items-center justify-center transition-all hover:opacity-90 shadow-sm"
+                >
+                  <Plus className="w-5 h-5 text-white" />
+                </Link>
+                <div className="absolute left-full top-1/2 -translate-y-1/2 ml-4 px-3 py-1.5 bg-zinc-950 text-white text-xs font-bold rounded-md shadow-lg opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all whitespace-nowrap z-100 flex items-center gap-2">
+                  New chat <span className="text-white/50 font-mono text-[10px]">Ctrl+⇧+O</span>
+                </div>
+              </div>
+            ) : (
+              <Link
+                href="/dashboard"
+                className={cn(
+                  buttonVariants({ variant: "default" }),
+                  "w-full flex items-center justify-center gap-2 font-bold border-2 border-border shadow-neo-sm hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 transition-transform"
+                )}
+              >
+                <Plus className="w-4 h-4" />
+                New Translation
+              </Link>
+            )}
           </div>
 
           {/* Sidebar tabs switcher panel (Recents, Favorites, Templates) */}
-          <div className={cn("flex-1 min-h-0", isCollapsed && "md:hidden")}>
-            <SidebarPanel conversations={filteredConversations} />
+          <div className="flex-1 min-h-0 flex flex-col">
+            <SidebarPanel conversations={conversations} isCollapsed={isCollapsed} />
           </div>
+        </div>
+
+        {/* Usage Bar positioned at the bottom of the sidebar area, above profile */}
+        <div className={cn("px-4 pb-4 bg-card", isCollapsed && "hidden")}>
+          <UsageBar
+            tier={tier}
+            dailyUsed={currentDailyUsed}
+            dailyLimit={dailyLimit}
+            maxChars={maxChars}
+            streakData={streakData}
+          />
         </div>
 
         {/* User profile section at bottom */}
@@ -185,9 +198,7 @@ export default function DashboardLayoutClient({
                   {displayTier}
                 </span>
                 {tier !== "free" && (
-                  <BillingLink
-                    tier={tier}
-                  />
+                  <BillingLink tier={tier} />
                 )}
               </div>
             </div>
@@ -197,27 +208,53 @@ export default function DashboardLayoutClient({
             </div>
           )}
 
-          <div className={cn("flex items-center gap-1.5 shrink-0", isCollapsed && "flex-col mt-2")}>
-            {!isCollapsed && <SidebarSettings />}
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              className="text-muted-foreground hover:text-foreground rounded-md shrink-0"
-              title="Download Desktop App"
-            >
-              <Download className="w-4 h-4" />
-            </Button>
-            <form action={signOut}>
-              <Button
-                type="submit"
-                variant="ghost"
-                size="icon-xs"
-                className="text-muted-foreground hover:text-destructive rounded-md shrink-0"
-                title="Sign Out"
-              >
-                <LogOut className="w-4 h-4" />
-              </Button>
-            </form>
+          <div className={cn("flex items-center gap-1 sm:gap-1.5 shrink-0", isCollapsed && "flex-col mt-4 gap-3")}>
+            {/* Briefcase Icon when collapsed replacing standard icons if needed or just styling standard icons */}
+            {isCollapsed ? (
+               <div className="relative group/tooltip flex justify-center w-full">
+                  <Button variant="ghost" size="icon" className="w-10 h-10 rounded-lg text-muted-foreground hover:text-foreground border border-transparent hover:bg-muted/50">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                  </Button>
+                  <div className="absolute left-full top-1/2 -translate-y-1/2 ml-4 px-3 py-1.5 bg-zinc-950 text-white text-xs font-bold rounded-md shadow-lg opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all whitespace-nowrap z-100">
+                    Workspace
+                  </div>
+               </div>
+            ) : (
+              <>
+                <NotificationBell alignDirection="up" />
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  onClick={() =>
+                    window.dispatchEvent(new CustomEvent("toggle-shortcuts"))
+                  }
+                  className="text-muted-foreground hover:text-foreground shrink-0 rounded-md"
+                  title="Keyboard Shortcuts (Press ?)"
+                >
+                  <CircleHelp className="w-4 h-4" />
+                </Button>
+                <SidebarSettings />
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  className="text-muted-foreground hover:text-foreground rounded-md shrink-0 hidden sm:inline-flex"
+                  title="Download Desktop App"
+                >
+                  <Download className="w-4 h-4" />
+                </Button>
+                <form action={signOut}>
+                  <Button
+                    type="submit"
+                    variant="ghost"
+                    size="icon-xs"
+                    className="text-muted-foreground hover:text-destructive rounded-md shrink-0"
+                    title="Sign Out"
+                  >
+                    <LogOut className="w-4 h-4" />
+                  </Button>
+                </form>
+              </>
+            )}
           </div>
         </div>
       </aside>
@@ -235,13 +272,20 @@ export default function DashboardLayoutClient({
           </button>
           <span className="font-extrabold text-xs tracking-tight text-foreground flex items-center gap-1.5 uppercase">
             <Sparkles className="w-4 h-4 text-amber-500 fill-amber-400" />
-            {process.env.NEXT_PUBLIC_APP_NAME || "Make Me Sound"}
+            {process.env.NEXT_PUBLIC_APP_NAME}
           </span>
           <div className="w-8" /> {/* Spacer */}
         </header>
 
         {children}
       </main>
+
+      {/* Global Search Modal */}
+      <SearchModal
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+        conversations={conversations}
+      />
     </div>
   );
 }

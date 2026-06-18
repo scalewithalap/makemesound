@@ -12,7 +12,11 @@ export interface NotificationItem {
   read: boolean;
 }
 
-export default function NotificationBell() {
+export default function NotificationBell({
+  alignDirection = "down",
+}: {
+  alignDirection?: "down" | "up";
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [now, setNow] = useState<number>(0);
@@ -131,7 +135,7 @@ export default function NotificationBell() {
         title="Notifications"
         type="button"
       >
-        <Bell className="w-5 h-5" />
+        <Bell className="w-4 h-4" />
         {unreadCount > 0 && (
           <span className="absolute top-1 right-1.5 w-2 h-2 bg-rose-500 rounded-full border border-card" />
         )}
@@ -139,10 +143,13 @@ export default function NotificationBell() {
 
       {/* Dropdown Panel */}
       {isOpen && (
-        <div className="absolute right-0 mt-2.5 w-76 bg-white border-2 border-border shadow-neo rounded-xl overflow-hidden z-40 select-none animate-scale-up text-foreground">
+        <div className={cn(
+          "absolute right-0 w-76 bg-white border-2 border-border shadow-neo rounded-xl overflow-hidden z-40 select-none animate-scale-up text-foreground",
+          alignDirection === "up" ? "bottom-full mb-2.5" : "mt-2.5"
+        )}>
           {/* Header */}
           <div className="flex items-center justify-between p-3.5 border-b-2 border-border bg-card">
-            <h4 className="text-xs font-black text-foreground uppercase tracking-wide">
+            <h4 className="text-xs font-black text-foreground">
               Notifications
             </h4>
             {unreadCount > 0 && (
