@@ -34,21 +34,31 @@ export default function Footer() {
               <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
                 <Sparkles className="w-4.5 h-4.5 text-primary" />
               </div>
-              <span className="font-extrabold text-base tracking-tight text-foreground">
+              <span className="font-extrabold text-base text-foreground">
                 MakeMeSound
               </span>
             </Link>
             <p className="text-sm font-medium text-muted-foreground max-w-xs leading-relaxed">
-              Transform your raw drafts, scripts, or messages into any voice, style, and tone instantly.
+              Transform your raw drafts, scripts, or messages into any voice,
+              style, and tone instantly.
             </p>
             <div className="flex items-center gap-4 pt-2">
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a
+                href="#"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
                 <Twitter className="w-5 h-5" />
               </a>
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a
+                href="#"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
                 <Github className="w-5 h-5" />
               </a>
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a
+                href="#"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
                 <Linkedin className="w-5 h-5" />
               </a>
             </div>
@@ -56,9 +66,7 @@ export default function Footer() {
 
           {/* Links */}
           <div>
-            <h3 className="text-xs font-bold text-foreground mb-4">
-              Product
-            </h3>
+            <h3 className="text-xs font-bold text-foreground mb-4">Product</h3>
             <ul className="space-y-3">
               {footerLinks.product.map((link) => (
                 <li key={link.name}>
@@ -74,9 +82,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold text-foreground mb-4">
-              Company
-            </h3>
+            <h3 className="text-xs font-bold text-foreground mb-4">Company</h3>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
@@ -92,9 +98,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold text-foreground mb-4">
-              Legal
-            </h3>
+            <h3 className="text-xs font-bold text-foreground mb-4">Legal</h3>
             <ul className="space-y-3">
               {footerLinks.legal.map((link) => (
                 <li key={link.name}>

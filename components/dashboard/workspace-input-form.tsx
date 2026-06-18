@@ -60,19 +60,19 @@ export function WorkspaceInputForm({
           }
         }}
         className={cn(
-          "w-full border-0 bg-transparent shadow-none px-0 py-0 focus-visible:ring-0 focus-visible:border-transparent resize-none leading-relaxed text-foreground",
-          textareaClassName || "min-h-[70px] max-h-[160px] text-sm",
+          "w-full border-0 bg-transparent shadow-none px-0 py-0 focus-visible:ring-0 focus-visible:border-transparent resize-none leading-[1.7] text-foreground",
+          textareaClassName || "min-h-[100px] max-h-[200px] text-base",
         )}
       />
 
-      <div className="flex items-center justify-between pt-2 border-t border-border/30">
+      <div className="flex items-center justify-between pt-3 border-t border-border/30">
         {/* Left: Attachment Plus Button & Character Count */}
         <div className="flex items-center gap-3 select-none">
           <Button
             type="button"
             disabled={isStreaming || isPending}
             variant="outline"
-            size="icon-xs"
+            size="icon-sm"
             className="rounded-full cursor-pointer shadow-none shrink-0"
           >
             <PlusIcon className="w-4 h-4" />
@@ -80,7 +80,7 @@ export function WorkspaceInputForm({
           {rawText.length > 0 && (
             <span
               className={cn(
-                "text-[11px] font-mono font-bold",
+                "text-xs font-mono font-bold",
                 rawText.length > currentMaxChars
                   ? "text-rose-500 font-extrabold animate-pulse"
                   : rawText.length > currentMaxChars * 0.8
@@ -97,14 +97,14 @@ export function WorkspaceInputForm({
         <div className="flex items-center gap-3">
           {/* Tone Selector Dropdown */}
           <div className="relative flex items-center gap-2">
-            <div className="text-xs text-muted-foreground font-semibold mt-0.25">
+            <div className="text-sm text-muted-foreground font-semibold mt-0.25">
               Select Tone Style
             </div>
             <button
               type="button"
               disabled={isStreaming || isPending}
               onClick={() => setIsOpen((prev) => !prev)}
-              className="appearance-none bg-card hover:bg-muted text-foreground border border-border font-bold text-[11px] py-1.5 px-3.5 rounded-lg transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring flex items-center gap-1.5 select-none shadow-neo-sm hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none"
+              className="appearance-none bg-card hover:bg-muted text-foreground border border-border font-bold text-xs py-2 px-4 rounded-lg transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring flex items-center gap-1.5 select-none shadow-neo-sm hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none"
             >
               <span>
                 {TONE_PRESETS.find((g) => g.group === parentTone)?.options.find(

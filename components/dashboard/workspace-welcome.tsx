@@ -56,11 +56,11 @@ export function WorkspaceWelcome({
   };
 
   return (
-    <div className="max-w-3xl w-full mx-auto px-6 py-12 flex flex-col items-center justify-center">
+    <div className="max-w-3xl w-full mx-auto px-6 sm:px-8 py-0 flex-1 flex flex-col items-center justify-center">
       {/* Greeting */}
-      <div className="flex items-center gap-2 mb-4">
+      <div className="flex items-center gap-3 mb-6 animate-fade-in-up delay-75">
         <svg
-          className="w-8 h-8 text-amber-500 shrink-0"
+          className="w-10 h-10 text-amber-500 shrink-0"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -73,13 +73,13 @@ export function WorkspaceWelcome({
             strokeLinejoin="round"
           />
         </svg>
-        <h2 className="text-xl sm:text-2xl font-black text-foreground select-none">
+        <h2 className="text-3xl sm:text-4xl font-black text-foreground select-none">
           {getGreeting()}, {userName}.
         </h2>
       </div>
 
       {/* Input Card */}
-      <div className="w-full bg-card/65 dark:bg-card/30 backdrop-blur-md border border-border/40 shadow-md rounded-xl p-4 transition-all duration-300 hover:shadow-lg focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/10">
+      <div className="w-full bg-card/65 dark:bg-card/30 backdrop-blur-md border border-border/40 shadow-lg rounded-2xl p-6 transition-all duration-300 hover:shadow-xl focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/10 animate-fade-in-up delay-150">
         <WorkspaceInputForm
           onSubmit={onSubmit}
           rawText={rawText}
@@ -91,36 +91,38 @@ export function WorkspaceWelcome({
           isPending={isPending}
           currentMaxChars={currentMaxChars}
           onSaveTemplateClick={onSaveTemplateClick}
-          textareaClassName="min-h-[90px] max-h-[220px] text-md"
+          textareaClassName="min-h-[120px] max-h-[260px] text-lg"
         />
       </div>
 
       {/* Suggestion Quick Actions */}
-      <div className="flex flex-col mt-5 w-full max-w-3xl mx-auto">
-        <div className="flex flex-col">
-          {SUGGESTIONS.map((item, index) => {
-            return (
-              <React.Fragment key={item.prompt}>
-                <button
-                  type="button"
-                  onClick={() => setRawText(item.prompt)}
-                  className="w-full text-left py-3 px-2 hover:bg-muted/30 rounded-lg cursor-pointer transition-colors flex items-center select-none"
-                >
-                  <p className="text-sm text-muted-foreground font-semibold italic">
-                    {item.prompt}
-                  </p>
-                </button>
-                {index < SUGGESTIONS.length - 1 && (
-                  <div className="border-b border-border/40 my-1" />
-                )}
-              </React.Fragment>
-            );
-          })}
-        </div>
+      <div className="flex flex-col mt-6 w-full max-w-3xl mx-auto">
+        {SUGGESTIONS.map((item, index) => {
+          const delayClass =
+            index === 0 ? "delay-200" : index === 1 ? "delay-300" : "delay-500";
+          return (
+            <React.Fragment key={item.prompt}>
+              <button
+                type="button"
+                onClick={() => setRawText(item.prompt)}
+                className={`w-full text-left py-2 px-3 hover:bg-muted/40 rounded-xl cursor-pointer transition-colors flex items-center select-none animate-fade-in-up ${delayClass}`}
+              >
+                <p className="text-[14.5px] text-muted-foreground font-medium">
+                  {item.prompt}
+                </p>
+              </button>
+              {index < SUGGESTIONS.length - 1 && (
+                <div
+                  className={`border-b border-border/30 my-1 animate-fade-in-up ${delayClass}`}
+                />
+              )}
+            </React.Fragment>
+          );
+        })}
       </div>
 
       {error && (
-        <div className="mt-4 w-full p-3 bg-red-50 border-2 border-destructive text-destructive text-xs rounded-xl flex items-center gap-2 font-semibold shadow-neo">
+        <div className="mt-4 w-full p-3 bg-red-50 border-2 border-destructive text-destructive text-xs rounded-xl flex items-center gap-2 font-semibold shadow-neo animate-fade-in-up delay-500">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>

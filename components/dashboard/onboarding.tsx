@@ -52,7 +52,9 @@ interface OnboardingWelcomeProps {
   userName?: string;
 }
 
-export default function OnboardingWelcome({ userName }: OnboardingWelcomeProps) {
+export default function OnboardingWelcome({
+  userName,
+}: OnboardingWelcomeProps) {
   const [shouldShow, setShouldShow] = useState(false);
   const [selectedTone, setSelectedTone] = useState<string | null>(null);
   const [displayedText, setDisplayedText] = useState("");
@@ -102,7 +104,9 @@ export default function OnboardingWelcome({ userName }: OnboardingWelcomeProps) 
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(entry),
-        }).catch((err) => console.error("Failed to seed onboarding word:", entry.word, err));
+        }).catch((err) =>
+          console.error("Failed to seed onboarding word:", entry.word, err),
+        );
       }
 
       // Refresh count on panel
@@ -168,7 +172,7 @@ export default function OnboardingWelcome({ userName }: OnboardingWelcomeProps) 
       <div className="relative z-10 w-full px-6 mt-2 sm:px-10 py-4 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2.5">
           <span
-            className={`font-heading font-bold text-sm tracking-tight transition-colors duration-500 text-slate-800 dark:text-white/90`}
+            className={`font-heading font-bold text-sm transition-colors duration-500 text-slate-800 dark:text-white/90`}
           >
             Make Me Sound
           </span>
@@ -200,7 +204,7 @@ export default function OnboardingWelcome({ userName }: OnboardingWelcomeProps) 
             See it in action
           </div>
           <h1
-            className={`text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold tracking-tight leading-[1.15] transition-colors duration-500 text-slate-900 dark:text-white`}
+            className={`text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold leading-[1.15] transition-colors duration-500 text-slate-900 dark:text-white`}
           >
             Watch your words{" "}
             <span className="text-transparent bg-clip-text bg-linear-to-r from-violet-500 via-purple-500 to-indigo-500 dark:from-violet-400 dark:via-purple-400 dark:to-indigo-400">
@@ -356,12 +360,12 @@ export default function OnboardingWelcome({ userName }: OnboardingWelcomeProps) 
               Introducing AI Dictionary 📖
             </h3>
             <p className="text-xs text-slate-500 dark:text-white/55 leading-relaxed font-semibold">
-              Teach the AI your custom words (names, brands, slang, technical jargon).
-              MakeMeSound will automatically preserve them intact during tone translations!
+              Teach the AI your custom words (names, brands, slang, technical
+              jargon). MakeMeSound will automatically preserve them intact
+              during tone translations!
             </p>
           </div>
         </div>
-
       </div>
     </div>
   );

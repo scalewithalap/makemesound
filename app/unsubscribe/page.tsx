@@ -67,7 +67,7 @@ function renderSuccess() {
           <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-violet-650 to-indigo-650 flex items-center justify-center shadow-lg shadow-violet-500/10">
             <Sparkles className="w-4 h-4 text-white animate-pulse" />
           </div>
-          <span className="font-bold text-sm tracking-tight text-white font-sans">
+          <span className="font-bold text-sm text-white font-sans">
             {process.env.NEXT_PUBLIC_APP_NAME}
           </span>
         </Link>
@@ -121,7 +121,7 @@ function renderError(message: string) {
           <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-violet-650 to-indigo-650 flex items-center justify-center shadow-lg shadow-violet-500/10">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
-          <span className="font-bold text-sm tracking-tight text-white font-sans">
+          <span className="font-bold text-sm text-white font-sans">
             {process.env.NEXT_PUBLIC_APP_NAME}
           </span>
         </Link>

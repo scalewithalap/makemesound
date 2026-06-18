@@ -29,21 +29,45 @@ export default async function AdminDashboardPage() {
   const typedProfiles = (profiles || []) as unknown as ProfileRecord[];
 
   const totalUsers = typedProfiles.length;
-  const freeUsers = typedProfiles.filter((p) => !p.subscription_tier || p.subscription_tier.toLowerCase() === "free").length;
-  const silverUsers = typedProfiles.filter((p) => p.subscription_tier?.toLowerCase() === "silver").length;
-  const goldUsers = typedProfiles.filter((p) => p.subscription_tier?.toLowerCase() === "gold").length;
+  const freeUsers = typedProfiles.filter(
+    (p) => !p.subscription_tier || p.subscription_tier.toLowerCase() === "free",
+  ).length;
+  const silverUsers = typedProfiles.filter(
+    (p) => p.subscription_tier?.toLowerCase() === "silver",
+  ).length;
+  const goldUsers = typedProfiles.filter(
+    (p) => p.subscription_tier?.toLowerCase() === "gold",
+  ).length;
   const paidUsersCount = silverUsers + goldUsers;
 
-  const paidRatio = totalUsers > 0 ? ((paidUsersCount / totalUsers) * 100).toFixed(1) : "0";
+  const paidRatio =
+    totalUsers > 0 ? ((paidUsersCount / totalUsers) * 100).toFixed(1) : "0";
 
   // MRR & LTV Sales calculations
-  const silverSubsCount = typedProfiles.filter((p) => p.subscription_tier?.toLowerCase() === "silver" && p.subscription_type === "subscription").length;
-  const goldSubsCount = typedProfiles.filter((p) => p.subscription_tier?.toLowerCase() === "gold" && p.subscription_type === "subscription").length;
-  const estimatedMrr = (silverSubsCount * 9.95) + (goldSubsCount * 19.95);
+  const silverSubsCount = typedProfiles.filter(
+    (p) =>
+      p.subscription_tier?.toLowerCase() === "silver" &&
+      p.subscription_type === "subscription",
+  ).length;
+  const goldSubsCount = typedProfiles.filter(
+    (p) =>
+      p.subscription_tier?.toLowerCase() === "gold" &&
+      p.subscription_type === "subscription",
+  ).length;
+  const estimatedMrr = silverSubsCount * 9.95 + goldSubsCount * 19.95;
 
-  const silverLifetimeCount = typedProfiles.filter((p) => p.subscription_tier?.toLowerCase() === "silver" && p.subscription_type === "lifetime").length;
-  const goldLifetimeCount = typedProfiles.filter((p) => p.subscription_tier?.toLowerCase() === "gold" && p.subscription_type === "lifetime").length;
-  const totalLifetimeSales = (silverLifetimeCount * 199) + (goldLifetimeCount * 349);
+  const silverLifetimeCount = typedProfiles.filter(
+    (p) =>
+      p.subscription_tier?.toLowerCase() === "silver" &&
+      p.subscription_type === "lifetime",
+  ).length;
+  const goldLifetimeCount = typedProfiles.filter(
+    (p) =>
+      p.subscription_tier?.toLowerCase() === "gold" &&
+      p.subscription_type === "lifetime",
+  ).length;
+  const totalLifetimeSales =
+    silverLifetimeCount * 199 + goldLifetimeCount * 349;
 
   // 2. Fetch WAU / DAU from analytics
   const wauLimitDate = new Date();
@@ -77,7 +101,10 @@ export default async function AdminDashboardPage() {
 
   const upgradesInitiated = initiatedCount || 0;
   const upgradesCompleted = completedCount || 0;
-  const conversionRate = upgradesInitiated > 0 ? ((upgradesCompleted / upgradesInitiated) * 100).toFixed(1) : "0";
+  const conversionRate =
+    upgradesInitiated > 0
+      ? ((upgradesCompleted / upgradesInitiated) * 100).toFixed(1)
+      : "0";
 
   // 4. Fetch most popular tones (last 30 days)
   const toneLimitDate = new Date();
@@ -113,7 +140,10 @@ export default async function AdminDashboardPage() {
     .map(([reason, count]) => ({ reason, count }))
     .sort((a, b) => b.count - a.count);
 
-  const totalChurnFeedback = churnReasons.reduce((sum, item) => sum + item.count, 0);
+  const totalChurnFeedback = churnReasons.reduce(
+    (sum, item) => sum + item.count,
+    0,
+  );
 
   // Math for conic gradient (Tier distribution)
   const freePct = totalUsers > 0 ? (freeUsers / totalUsers) * 100 : 0;
@@ -153,7 +183,9 @@ export default async function AdminDashboardPage() {
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl font-bold text-white">{totalUsers}</span>
-            <span className="text-[10px] text-zinc-400">profiles registered</span>
+            <span className="text-[10px] text-zinc-400">
+              profiles registered
+            </span>
           </div>
           <div className="mt-4 flex items-center gap-1.5 text-[10px] text-zinc-500">
             <span className="text-emerald-400 font-semibold">{dau} DAU</span>
@@ -177,7 +209,10 @@ export default async function AdminDashboardPage() {
             <span className="text-[10px] text-zinc-400">conversion rate</span>
           </div>
           <div className="mt-4 flex items-center gap-1.5 text-[10px] text-zinc-500">
-            <span>{paidUsersCount} total paying users ({silverUsers} Silver, {goldUsers} Gold)</span>
+            <span>
+              {paidUsersCount} total paying users ({silverUsers} Silver,{" "}
+              {goldUsers} Gold)
+            </span>
           </div>
         </div>
 
@@ -192,7 +227,9 @@ export default async function AdminDashboardPage() {
             </div>
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-white">${estimatedMrr.toFixed(2)}</span>
+            <span className="text-2xl font-bold text-white">
+              ${estimatedMrr.toFixed(2)}
+            </span>
             <span className="text-[10px] text-zinc-400">USD / mo</span>
           </div>
           <div className="mt-4 flex items-center gap-1.5 text-[10px] text-zinc-500">
@@ -211,33 +248,42 @@ export default async function AdminDashboardPage() {
             </div>
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-white">${totalLifetimeSales.toFixed(2)}</span>
+            <span className="text-2xl font-bold text-white">
+              ${totalLifetimeSales.toFixed(2)}
+            </span>
             <span className="text-[10px] text-zinc-400">USD total</span>
           </div>
           <div className="mt-4 flex items-center gap-1.5 text-[10px] text-zinc-500">
-            <span>{silverLifetimeCount + goldLifetimeCount} lifetime purchases purchased</span>
+            <span>
+              {silverLifetimeCount + goldLifetimeCount} lifetime purchases
+              purchased
+            </span>
           </div>
         </div>
       </div>
 
       {/* Main Charts Layout Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        
         {/* Chart 1: Tier Distribution (Conic Gradient Donut) */}
         <div className="bg-zinc-950/40 border border-zinc-900 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6">
           <div className="flex items-center justify-between border-b border-zinc-900 pb-4">
-            <h2 className="text-sm font-bold text-white">
-              Tier Distributions
-            </h2>
-            <span className="text-[10px] text-zinc-500">All Registered Accounts</span>
+            <h2 className="text-sm font-bold text-white">Tier Distributions</h2>
+            <span className="text-[10px] text-zinc-500">
+              All Registered Accounts
+            </span>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-around gap-6 py-4">
             {/* Donut Chart Rendering */}
-            <div className="relative w-40 h-40 rounded-full flex items-center justify-center transition-transform hover:scale-102" style={{ background: tierGradient }}>
+            <div
+              className="relative w-40 h-40 rounded-full flex items-center justify-center transition-transform hover:scale-102"
+              style={{ background: tierGradient }}
+            >
               {/* Central Hole cutout */}
               <div className="absolute w-28 h-28 rounded-full bg-[#09090b] flex flex-col items-center justify-center shadow-inner">
-                <span className="text-xl font-bold text-white">{totalUsers}</span>
+                <span className="text-xl font-bold text-white">
+                  {totalUsers}
+                </span>
                 <span className="text-[9px] text-zinc-500 uppercase tracking-wider font-semibold">
                   Users
                 </span>
@@ -249,24 +295,36 @@ export default async function AdminDashboardPage() {
               <div className="flex items-center gap-3">
                 <div className="w-3.5 h-3.5 rounded-md bg-violet-500 shrink-0" />
                 <div className="min-w-0">
-                  <span className="block text-xs font-semibold text-zinc-300">Free Tier</span>
-                  <span className="text-[10px] text-zinc-500">{freeUsers} users ({freePct.toFixed(1)}%)</span>
+                  <span className="block text-xs font-semibold text-zinc-300">
+                    Free Tier
+                  </span>
+                  <span className="text-[10px] text-zinc-500">
+                    {freeUsers} users ({freePct.toFixed(1)}%)
+                  </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
                 <div className="w-3.5 h-3.5 rounded-md bg-indigo-600 shrink-0" />
                 <div className="min-w-0">
-                  <span className="block text-xs font-semibold text-zinc-300">Silver Tier</span>
-                  <span className="text-[10px] text-zinc-500">{silverUsers} users ({silverPct.toFixed(1)}%)</span>
+                  <span className="block text-xs font-semibold text-zinc-300">
+                    Silver Tier
+                  </span>
+                  <span className="text-[10px] text-zinc-500">
+                    {silverUsers} users ({silverPct.toFixed(1)}%)
+                  </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
                 <div className="w-3.5 h-3.5 rounded-md bg-amber-500 shrink-0" />
                 <div className="min-w-0">
-                  <span className="block text-xs font-semibold text-zinc-300">Gold Tier</span>
-                  <span className="text-[10px] text-zinc-500">{goldUsers} users ({goldPct.toFixed(1)}%)</span>
+                  <span className="block text-xs font-semibold text-zinc-300">
+                    Gold Tier
+                  </span>
+                  <span className="text-[10px] text-zinc-500">
+                    {goldUsers} users ({goldPct.toFixed(1)}%)
+                  </span>
                 </div>
               </div>
             </div>
@@ -276,32 +334,46 @@ export default async function AdminDashboardPage() {
         {/* Chart 2: Converting Funnels (Grid-based Horizontal Bars) */}
         <div className="bg-zinc-950/40 border border-zinc-900 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6">
           <div className="flex items-center justify-between border-b border-zinc-900 pb-4">
-            <h2 className="text-sm font-bold text-white">
-              Conversion Funnel
-            </h2>
-            <span className="text-[10px] text-zinc-500">Initiations vs Upgrades</span>
+            <h2 className="text-sm font-bold text-white">Conversion Funnel</h2>
+            <span className="text-[10px] text-zinc-500">
+              Initiations vs Upgrades
+            </span>
           </div>
 
           <div className="space-y-6 py-2">
             {/* Step 1: Upgrades Initiated */}
             <div className="space-y-2">
               <div className="flex justify-between items-baseline text-xs">
-                <span className="font-semibold text-zinc-300">1. Checkout Initiated</span>
-                <span className="font-bold text-white">{upgradesInitiated} sessions</span>
+                <span className="font-semibold text-zinc-300">
+                  1. Checkout Initiated
+                </span>
+                <span className="font-bold text-white">
+                  {upgradesInitiated} sessions
+                </span>
               </div>
               <div className="h-3.5 w-full bg-zinc-900 rounded-lg overflow-hidden border border-zinc-850">
-                <div className="h-full bg-violet-650 transition-all duration-500 rounded-r-lg" style={{ width: "100%" }} />
+                <div
+                  className="h-full bg-violet-650 transition-all duration-500 rounded-r-lg"
+                  style={{ width: "100%" }}
+                />
               </div>
             </div>
 
             {/* Step 2: Upgrades Completed */}
             <div className="space-y-2">
               <div className="flex justify-between items-baseline text-xs">
-                <span className="font-semibold text-zinc-300">2. Checkout Completed</span>
-                <span className="font-bold text-white">{upgradesCompleted} transactions</span>
+                <span className="font-semibold text-zinc-300">
+                  2. Checkout Completed
+                </span>
+                <span className="font-bold text-white">
+                  {upgradesCompleted} transactions
+                </span>
               </div>
               <div className="h-3.5 w-full bg-zinc-900 rounded-lg overflow-hidden border border-zinc-850">
-                <div className="h-full bg-indigo-600 transition-all duration-500 rounded-r-lg" style={{ width: `${conversionRate}%` }} />
+                <div
+                  className="h-full bg-indigo-600 transition-all duration-500 rounded-r-lg"
+                  style={{ width: `${conversionRate}%` }}
+                />
               </div>
             </div>
 
@@ -311,26 +383,28 @@ export default async function AdminDashboardPage() {
                 <span className="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
                   Conversion Rate
                 </span>
-                <span className="text-[11px] text-zinc-400">Initiated to payment completed</span>
+                <span className="text-[11px] text-zinc-400">
+                  Initiated to payment completed
+                </span>
               </div>
-              <span className="text-2xl font-black text-violet-400 font-sans tracking-tight">
+              <span className="text-2xl font-black text-violet-400 font-sans">
                 {conversionRate}%
               </span>
             </div>
           </div>
         </div>
-
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        
         {/* Chart 3: Popular Tones (CSS Bar Grid) */}
         <div className="bg-zinc-950/40 border border-zinc-900 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6">
           <div className="flex items-center justify-between border-b border-zinc-900 pb-4">
             <h2 className="text-sm font-bold text-white">
               Popular Tones (Last 30d)
             </h2>
-            <span className="text-[10px] text-zinc-500">Most requested emotion targets</span>
+            <span className="text-[10px] text-zinc-500">
+              Most requested emotion targets
+            </span>
           </div>
 
           <div className="space-y-4 py-2">
@@ -358,7 +432,9 @@ export default async function AdminDashboardPage() {
                 );
               })
             ) : (
-              <p className="text-xs text-zinc-550 py-4 text-center">No translations recorded in the last 30 days.</p>
+              <p className="text-xs text-zinc-550 py-4 text-center">
+                No translations recorded in the last 30 days.
+              </p>
             )}
           </div>
         </div>
@@ -369,7 +445,9 @@ export default async function AdminDashboardPage() {
             <h2 className="text-sm font-bold text-white">
               Cancellation Feedbacks
             </h2>
-            <span className="text-[10px] text-zinc-500">Primary reasons for subscription churn</span>
+            <span className="text-[10px] text-zinc-500">
+              Primary reasons for subscription churn
+            </span>
           </div>
 
           <div className="space-y-4 py-2">
@@ -397,11 +475,12 @@ export default async function AdminDashboardPage() {
                 );
               })
             ) : (
-              <p className="text-xs text-zinc-550 py-4 text-center">No subscription cancellations logged yet.</p>
+              <p className="text-xs text-zinc-550 py-4 text-center">
+                No subscription cancellations logged yet.
+              </p>
             )}
           </div>
         </div>
-
       </div>
     </div>
   );

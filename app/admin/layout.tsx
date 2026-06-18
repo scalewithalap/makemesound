@@ -47,7 +47,7 @@ export default async function AdminLayout({
                 <Sparkles className="w-4 h-4 text-white animate-pulse" />
               </div>
               <div>
-                <span className="font-bold text-sm tracking-tight text-white block leading-none">
+                <span className="font-bold text-sm text-white block leading-none">
                   {process.env.NEXT_PUBLIC_APP_NAME}
                 </span>
                 <span className="text-[9px] font-bold text-violet-400 uppercase tracking-widest mt-1 block">

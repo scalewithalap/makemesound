@@ -3,7 +3,15 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, Plus, LogOut, Search, PanelLeft, Download, Menu, CircleHelp } from "lucide-react";
+import {
+  Sparkles,
+  Plus,
+  LogOut,
+  Search,
+  PanelLeft,
+  Download,
+  Menu,
+} from "lucide-react";
 import { signOut } from "@/app/login/actions";
 import SidebarPanel from "./sidebar-panel";
 import BillingLink from "./billing-link";
@@ -88,7 +96,8 @@ export default function DashboardLayoutClient({
       setIsSearchOpen(true);
     };
     window.addEventListener("trigger-search", handleTriggerSearch);
-    return () => window.removeEventListener("trigger-search", handleTriggerSearch);
+    return () =>
+      window.removeEventListener("trigger-search", handleTriggerSearch);
   }, []);
 
   return (
@@ -106,40 +115,69 @@ export default function DashboardLayoutClient({
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex flex-col justify-between bg-card border-r border-border h-full w-72 transition-transform duration-300 ease-in-out md:relative md:translate-x-0 md:h-screen shrink-0",
           isMobileOpen ? "translate-x-0" : "-translate-x-full",
-          isCollapsed ? "md:w-16" : "md:w-80"
+          isCollapsed ? "md:w-16" : "md:w-80",
         )}
       >
         <div className="flex flex-col flex-1 min-h-0">
           {/* Sidebar Brand Header */}
-          <div className={cn("p-4 flex", isCollapsed ? "flex-col items-center pt-5" : "items-center justify-between border-b border-border")}>
+          <div
+            className={cn(
+              "p-4 flex",
+              isCollapsed
+                ? "flex-col items-center pt-5"
+                : "items-center justify-between border-b border-border",
+            )}
+          >
             {!isCollapsed ? (
               <>
                 <Link href="/" className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-primary border border-border flex items-center justify-center shadow-neo">
                     <Sparkles className="w-4 h-4 text-primary-foreground" />
                   </div>
-                  <span className="font-extrabold text-sm tracking-tight text-foreground">
+                  <span className="font-extrabold text-sm text-foreground">
                     {process.env.NEXT_PUBLIC_APP_NAME}
                   </span>
                 </Link>
                 <div className="flex items-center gap-1.5 text-muted-foreground">
-                  <Button variant="ghost" size="icon-xs" onClick={() => setIsSearchOpen(true)} className="rounded-md shrink-0 text-muted-foreground hover:text-foreground" title="Search Chats (Cmd+K)">
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    onClick={() => setIsSearchOpen(true)}
+                    className="rounded-md shrink-0 text-muted-foreground hover:text-foreground"
+                    title="Search Chats (Cmd+K)"
+                  >
                     <Search className="w-4 h-4" />
                   </Button>
-                  <Button variant="ghost" size="icon-xs" onClick={() => setIsCollapsed(true)} className="rounded-md shrink-0 text-muted-foreground hover:text-foreground hidden md:inline-flex" title="Toggle Sidebar">
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    onClick={() => setIsCollapsed(true)}
+                    className="rounded-md shrink-0 text-muted-foreground hover:text-foreground hidden md:inline-flex"
+                    title="Toggle Sidebar"
+                  >
                     <PanelLeft className="w-4 h-4" />
                   </Button>
                 </div>
               </>
             ) : (
-              <Button variant="ghost" size="icon" onClick={() => setIsCollapsed(false)} className="rounded-md shrink-0 text-muted-foreground hover:text-foreground w-10 h-10 mb-2">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsCollapsed(false)}
+                className="rounded-md shrink-0 text-muted-foreground hover:text-foreground w-10 h-10 mb-2"
+              >
                 <PanelLeft className="w-5 h-5" />
               </Button>
             )}
           </div>
 
           {/* New Chat Button */}
-          <div className={cn("p-4", isCollapsed && "pt-0 pb-2 px-2 flex justify-center")}>
+          <div
+            className={cn(
+              "p-4",
+              isCollapsed && "pt-0 pb-2 px-2 flex justify-center",
+            )}
+          >
             {isCollapsed ? (
               <div className="relative group/tooltip">
                 <Link
@@ -149,7 +187,10 @@ export default function DashboardLayoutClient({
                   <Plus className="w-5 h-5 text-white" />
                 </Link>
                 <div className="absolute left-full top-1/2 -translate-y-1/2 ml-4 px-3 py-1.5 bg-zinc-950 text-white text-xs font-bold rounded-md shadow-lg opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all whitespace-nowrap z-100 flex items-center gap-2">
-                  New chat <span className="text-white/50 font-mono text-[10px]">Ctrl+⇧+O</span>
+                  New chat{" "}
+                  <span className="text-white/50 font-mono text-[10px]">
+                    Ctrl+⇧+O
+                  </span>
                 </div>
               </div>
             ) : (
@@ -157,7 +198,7 @@ export default function DashboardLayoutClient({
                 href="/dashboard"
                 className={cn(
                   buttonVariants({ variant: "default" }),
-                  "w-full flex items-center justify-center gap-2 font-bold border-2 border-border shadow-neo-sm hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 transition-transform"
+                  "w-full flex items-center justify-center gap-2 font-bold border-2 border-border shadow-neo-sm hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 transition-transform",
                 )}
               >
                 <Plus className="w-4 h-4" />
@@ -168,7 +209,10 @@ export default function DashboardLayoutClient({
 
           {/* Sidebar tabs switcher panel (Recents, Favorites, Templates) */}
           <div className="flex-1 min-h-0 flex flex-col">
-            <SidebarPanel conversations={conversations} isCollapsed={isCollapsed} />
+            <SidebarPanel
+              conversations={conversations}
+              isCollapsed={isCollapsed}
+            />
           </div>
         </div>
 
@@ -184,7 +228,12 @@ export default function DashboardLayoutClient({
         </div>
 
         {/* User profile section at bottom */}
-        <div className={cn("p-4 border-t border-border bg-muted/20 flex justify-between gap-3", isCollapsed ? "flex-col items-center" : "items-center")}>
+        <div
+          className={cn(
+            "p-4 border-t border-border bg-muted/20 flex justify-between gap-3",
+            isCollapsed ? "flex-col items-center" : "items-center",
+          )}
+        >
           {!isCollapsed ? (
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-8 h-8 rounded-full bg-primary border border-border flex items-center justify-center text-xs font-black text-primary-foreground shadow-sm shrink-0">
@@ -197,42 +246,54 @@ export default function DashboardLayoutClient({
                 <span className="text-[10px] text-muted-foreground font-semibold truncate leading-none">
                   {displayTier}
                 </span>
-                {tier !== "free" && (
-                  <BillingLink tier={tier} />
-                )}
+                {tier !== "free" && <BillingLink tier={tier} />}
               </div>
             </div>
           ) : (
-            <div className="w-8 h-8 rounded-full bg-primary border border-border flex items-center justify-center text-xs font-black text-primary-foreground shadow-sm shrink-0" title={capitalizedName}>
+            <div
+              className="w-8 h-8 rounded-full bg-primary border border-border flex items-center justify-center text-xs font-black text-primary-foreground shadow-sm shrink-0"
+              title={capitalizedName}
+            >
               {initials}
             </div>
           )}
 
-          <div className={cn("flex items-center gap-1 sm:gap-1.5 shrink-0", isCollapsed && "flex-col mt-4 gap-3")}>
+          <div
+            className={cn(
+              "flex items-center gap-1 sm:gap-1.5 shrink-0",
+              isCollapsed && "flex-col mt-4 gap-3",
+            )}
+          >
             {/* Briefcase Icon when collapsed replacing standard icons if needed or just styling standard icons */}
             {isCollapsed ? (
-               <div className="relative group/tooltip flex justify-center w-full">
-                  <Button variant="ghost" size="icon" className="w-10 h-10 rounded-lg text-muted-foreground hover:text-foreground border border-transparent hover:bg-muted/50">
-                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                  </Button>
-                  <div className="absolute left-full top-1/2 -translate-y-1/2 ml-4 px-3 py-1.5 bg-zinc-950 text-white text-xs font-bold rounded-md shadow-lg opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all whitespace-nowrap z-100">
-                    Workspace
-                  </div>
-               </div>
+              <div className="relative group/tooltip flex justify-center w-full">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="w-10 h-10 rounded-lg text-muted-foreground hover:text-foreground border border-transparent hover:bg-muted/50"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                  </svg>
+                </Button>
+                <div className="absolute left-full top-1/2 -translate-y-1/2 ml-4 px-3 py-1.5 bg-zinc-950 text-white text-xs font-bold rounded-md shadow-lg opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all whitespace-nowrap z-100">
+                  Workspace
+                </div>
+              </div>
             ) : (
               <>
                 <NotificationBell alignDirection="up" />
-                <Button
-                  variant="ghost"
-                  size="icon-xs"
-                  onClick={() =>
-                    window.dispatchEvent(new CustomEvent("toggle-shortcuts"))
-                  }
-                  className="text-muted-foreground hover:text-foreground shrink-0 rounded-md"
-                  title="Keyboard Shortcuts (Press ?)"
-                >
-                  <CircleHelp className="w-4 h-4" />
-                </Button>
                 <SidebarSettings />
                 <Button
                   variant="ghost"
@@ -270,7 +331,7 @@ export default function DashboardLayoutClient({
           >
             <Menu className="w-4 h-4" />
           </button>
-          <span className="font-extrabold text-xs tracking-tight text-foreground flex items-center gap-1.5 uppercase">
+          <span className="font-extrabold text-xs text-foreground flex items-center gap-1.5 uppercase">
             <Sparkles className="w-4 h-4 text-amber-500 fill-amber-400" />
             {process.env.NEXT_PUBLIC_APP_NAME}
           </span>

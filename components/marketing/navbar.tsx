@@ -34,7 +34,7 @@ export default function Navbar({ user }: NavbarProps) {
           <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
             <Sparkles className="w-4.5 h-4.5 text-primary" />
           </div>
-          <span className="font-extrabold text-base tracking-tight text-foreground">
+          <span className="font-extrabold text-base text-foreground">
             MakeMeSound
           </span>
         </Link>
@@ -58,7 +58,7 @@ export default function Navbar({ user }: NavbarProps) {
             href={ctaRoute}
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "flex items-center gap-1.5 font-bold hover:scale-[1.02] transition-transform duration-200"
+              "flex items-center gap-1.5 font-bold hover:scale-[1.02] transition-transform duration-200",
             )}
           >
             {ctaLabel}
@@ -99,7 +99,7 @@ export default function Navbar({ user }: NavbarProps) {
                 onClick={() => setIsOpen(false)}
                 className={cn(
                   buttonVariants({ variant: "default", size: "lg" }),
-                  "w-full flex items-center justify-center gap-2 font-bold"
+                  "w-full flex items-center justify-center gap-2 font-bold",
                 )}
               >
                 {ctaLabel}

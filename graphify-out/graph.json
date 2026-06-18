@@ -1510,7 +1510,7 @@
       "label": "handleIncrement()",
       "file_type": "code",
       "source_file": "components\\dashboard\\layout-client.tsx",
-      "source_location": "L62",
+      "source_location": "L70",
       "id": "dashboard_layout_client_handleincrement",
       "community": 19,
       "norm_label": "handleincrement()"
@@ -1519,7 +1519,7 @@
       "label": "handleKeyDown()",
       "file_type": "code",
       "source_file": "components\\dashboard\\layout-client.tsx",
-      "source_location": "L76",
+      "source_location": "L84",
       "id": "dashboard_layout_client_handlekeydown",
       "community": 19,
       "norm_label": "handlekeydown()"
@@ -1528,7 +1528,7 @@
       "label": "handleTriggerSearch()",
       "file_type": "code",
       "source_file": "components\\dashboard\\layout-client.tsx",
-      "source_location": "L87",
+      "source_location": "L95",
       "id": "dashboard_layout_client_handletriggersearch",
       "community": 19,
       "norm_label": "handletriggersearch()"
@@ -1939,13 +1939,13 @@
       "norm_label": "upgrade-modal.tsx"
     },
     {
-      "label": "getErrorMessageAndTitle()",
+      "label": "UpgradeModal()",
       "file_type": "code",
       "source_file": "components\\dashboard\\upgrade-modal.tsx",
-      "source_location": "L29",
-      "id": "dashboard_upgrade_modal_geterrormessageandtitle",
+      "source_location": "L32",
+      "id": "dashboard_upgrade_modal_upgrademodal",
       "community": 44,
-      "norm_label": "geterrormessageandtitle()"
+      "norm_label": "upgrademodal()"
     },
     {
       "label": "usage-bar.tsx",
@@ -5733,7 +5733,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components\\dashboard\\layout-client.tsx",
-      "source_location": "L62",
+      "source_location": "L70",
       "weight": 1.0,
       "_src": "components_dashboard_layout_client_tsx",
       "_tgt": "dashboard_layout_client_handleincrement",
@@ -5745,7 +5745,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components\\dashboard\\layout-client.tsx",
-      "source_location": "L76",
+      "source_location": "L84",
       "weight": 1.0,
       "_src": "components_dashboard_layout_client_tsx",
       "_tgt": "dashboard_layout_client_handlekeydown",
@@ -5757,7 +5757,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components\\dashboard\\layout-client.tsx",
-      "source_location": "L87",
+      "source_location": "L95",
       "weight": 1.0,
       "_src": "components_dashboard_layout_client_tsx",
       "_tgt": "dashboard_layout_client_handletriggersearch",
@@ -6201,12 +6201,12 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components\\dashboard\\upgrade-modal.tsx",
-      "source_location": "L29",
+      "source_location": "L32",
       "weight": 1.0,
       "_src": "components_dashboard_upgrade_modal_tsx",
-      "_tgt": "dashboard_upgrade_modal_geterrormessageandtitle",
+      "_tgt": "dashboard_upgrade_modal_upgrademodal",
       "source": "components_dashboard_upgrade_modal_tsx",
-      "target": "dashboard_upgrade_modal_geterrormessageandtitle",
+      "target": "dashboard_upgrade_modal_upgrademodal",
       "confidence_score": 1.0
     },
     {

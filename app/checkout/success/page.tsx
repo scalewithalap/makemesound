@@ -128,7 +128,7 @@ export default function CheckoutSuccessPage() {
           <div className="w-8 h-8 rounded-lg bg-primary border-2 border-border flex items-center justify-center shadow-neo">
             <Sparkles className="w-4 h-4 text-primary-foreground" />
           </div>
-          <span className="font-extrabold text-sm tracking-tight text-foreground">
+          <span className="font-extrabold text-sm text-foreground">
             {process.env.NEXT_PUBLIC_APP_NAME}
           </span>
         </div>

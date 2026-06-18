@@ -82,8 +82,8 @@ export function MessageThread({
   };
 
   return (
-    <div className="flex-1 w-full mx-auto px-4 sm:px-6 py-6 space-y-10 pb-36 max-w-3xl">
-      <div className="space-y-12">
+    <div className="flex-1 w-full mx-auto px-4 sm:px-6 py-6 space-y-10 pb-40 max-w-3xl">
+      <div className="space-y-14">
         {groupedMessages.map((group) => {
           const { parent, variations } = group;
           const isParentGenerating = isGeneratingMoreForId === parent.id;
@@ -123,15 +123,15 @@ export function MessageThread({
           return (
             <div
               key={parent.id}
-              className="space-y-4 group/item max-w-2xl mx-auto w-full"
+              className="space-y-5 group/item max-w-2xl mx-auto w-full"
             >
               {/* Raw Input (From User) */}
-              <div className="flex items-start justify-between gap-4 bg-muted/30 dark:bg-card/30 border border-border/30 p-4 rounded-2xl max-w-xl ml-auto shadow-sm transition-all duration-300">
+              <div className="flex items-start justify-between gap-4 bg-muted/30 dark:bg-card/30 border border-border/30 p-5 rounded-2xl max-w-xl ml-auto shadow-sm transition-all duration-300">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider block">
+                  <span className="text-[11px] font-black text-muted-foreground uppercase tracking-wider block">
                     Raw Input
                   </span>
-                  <p className="text-foreground text-sm leading-relaxed font-semibold whitespace-pre-wrap">
+                  <p className="text-foreground text-[15px] leading-[1.7] font-semibold whitespace-pre-wrap">
                     {parent.raw_text}
                   </p>
                 </div>
@@ -203,7 +203,7 @@ export function MessageThread({
               </div>
 
               {/* Output Variations Deck */}
-              <div className="relative h-[250px] sm:h-[210px] w-full">
+              <div className="relative h-[280px] sm:h-[240px] w-full">
                 {deckVariations.map((v, vIndex) => {
                   const isChosen = chosenVariations[parent.id] === v.id;
                   const isShared = !!activeShares[v.id];
@@ -235,13 +235,13 @@ export function MessageThread({
                         }
                       }}
                       className={cn(
-                        "absolute top-0 left-0 w-full h-full p-5 rounded-2xl transition-all duration-500 ease-out flex flex-col justify-between bg-card/90 dark:bg-card/65 backdrop-blur-md border border-border/40 shadow-md",
+                        "absolute top-0 left-0 w-full h-full p-6 rounded-2xl transition-all duration-500 ease-out flex flex-col justify-between bg-card/90 dark:bg-card/65 backdrop-blur-md border border-border/40 shadow-lg",
                         isActive
                           ? "pointer-events-auto"
-                          : "cursor-pointer select-none hover:shadow-lg",
+                          : "cursor-pointer select-none hover:shadow-xl",
                         isChosen &&
                           isActive &&
-                          "border border-emerald-500/80 shadow-[0_4px_20px_-2px_rgba(16,185,129,0.12)] bg-card/95"
+                          "border border-emerald-500/80 shadow-[0_4px_25px_-2px_rgba(16,185,129,0.15)] bg-card/95"
                       )}
                     >
                       {/* Overlay to cycle cards on click when they are in the background */}
@@ -251,14 +251,14 @@ export function MessageThread({
 
                       <div className="space-y-3 overflow-y-auto pr-1 flex-1">
                         <div className="flex items-center justify-between border-b border-border/10 pb-2">
-                          <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/20 text-foreground text-[10px] font-black uppercase tracking-wider">
+                          <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/20 text-foreground text-[11px] font-black uppercase tracking-wider">
                             {isVGenerating
                               ? "Generating..."
                               : `Variation ${String.fromCharCode(65 + vIndex)} · ${getToneLabel(v.tone_setting)}`}
                           </span>
                           {!isVGenerating && vIndex === 0 && (
                             <span
-                              className="text-[10px] text-muted-foreground font-bold"
+                              className="text-[11px] text-muted-foreground font-bold"
                               suppressHydrationWarning
                             >
                               {new Date(v.created_at).toLocaleTimeString([], {
@@ -275,7 +275,7 @@ export function MessageThread({
                             <div className="h-4 bg-muted rounded w-4/6 animate-pulse" />
                           </div>
                         ) : (
-                          <p className="text-foreground text-sm leading-relaxed whitespace-pre-wrap font-medium">
+                          <p className="text-foreground text-base leading-[1.7] whitespace-pre-wrap font-medium">
                             {v.polite_text}
                           </p>
                         )}
@@ -388,13 +388,13 @@ export function MessageThread({
 
       {/* Loading / Skeletal Stream Workspace */}
       {isStreaming && (
-        <div className="space-y-4 group/item max-w-2xl mx-auto w-full">
+        <div className="space-y-5 group/item max-w-2xl mx-auto w-full">
           {/* Raw Input (From User) */}
-          <div className="bg-muted/60 border border-border p-4 rounded-2xl max-w-xl ml-auto shadow-neo">
-            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
+          <div className="bg-muted/60 border border-border p-5 rounded-2xl max-w-xl ml-auto shadow-neo">
+            <span className="text-[11px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
               Raw Input
             </span>
-            <p className="text-foreground text-sm font-semibold whitespace-pre-wrap">
+            <p className="text-foreground text-[15px] leading-[1.7] font-semibold whitespace-pre-wrap">
               {rawText}
             </p>
           </div>
@@ -433,7 +433,7 @@ export function MessageThread({
           </div>
 
           {/* Stream Output Deck */}
-          <div className="relative h-[250px] sm:h-[210px] w-full">
+          <div className="relative h-[280px] sm:h-[240px] w-full">
             {streamingVariations.map((text, idx) => {
               const activeStreamId = viewedVariations["streaming"] || "0";
               const activeStreamIndex = parseInt(activeStreamId) || 0;
@@ -462,10 +462,10 @@ export function MessageThread({
                     }
                   }}
                   className={cn(
-                    "absolute top-0 left-0 w-full h-full p-5 rounded-2xl transition-all duration-500 ease-out flex flex-col justify-between bg-card border border-border shadow-neo",
+                    "absolute top-0 left-0 w-full h-full p-6 rounded-2xl transition-all duration-500 ease-out flex flex-col justify-between bg-card border border-border shadow-lg",
                     isActive
                       ? "pointer-events-auto"
-                      : "cursor-pointer select-none hover:shadow-neo-lg"
+                      : "cursor-pointer select-none hover:shadow-xl"
                   )}
                 >
                   {!isActive && (
@@ -474,7 +474,7 @@ export function MessageThread({
 
                   <div className="space-y-3 overflow-y-auto pr-1">
                     <div className="flex items-center justify-between border-b border-border/10 pb-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/10 text-foreground text-[10px] font-black uppercase tracking-wider">
+                      <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/10 text-foreground text-[11px] font-black uppercase tracking-wider">
                         Variation {String.fromCharCode(65 + idx)} ·{" "}
                         {getToneLabel(toneSetting)}
                       </span>
@@ -485,7 +485,7 @@ export function MessageThread({
                     </div>
 
                     {text ? (
-                      <p className="text-foreground text-sm leading-relaxed whitespace-pre-wrap font-medium">
+                      <p className="text-foreground text-base leading-[1.7] whitespace-pre-wrap font-medium">
                         {text}
                       </p>
                     ) : (
@@ -500,10 +500,10 @@ export function MessageThread({
             })}
 
             {streamingVariations.length === 0 && (
-              <div className="absolute top-0 left-0 w-full h-full p-5 rounded-2xl bg-card border border-border shadow-neo flex flex-col justify-between">
+              <div className="absolute top-0 left-0 w-full h-full p-6 rounded-2xl bg-card border border-border shadow-lg flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between border-b border-border/10 pb-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/10 text-muted-foreground text-[10px] font-black uppercase tracking-wider">
+                    <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border/10 text-muted-foreground text-[11px] font-black uppercase tracking-wider">
                       Variation A · {getToneLabel(toneSetting)}
                     </span>
                     <span className="text-xs text-muted-foreground flex items-center gap-1.5 font-bold">

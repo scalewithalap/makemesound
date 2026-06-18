@@ -4,7 +4,7 @@ import React, { useState, useTransition, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { initiateConversation } from "@/app/dashboard/actions";
-import { BookA, Sparkles, Blocks } from "lucide-react";
+import { BookA, Sparkles, Blocks, CircleHelp } from "lucide-react";
 import OnboardingWelcome from "./onboarding";
 import DictionaryTab from "./dictionary-tab";
 import TemplatesTab from "./templates-tab";
@@ -14,7 +14,7 @@ import { type TierName } from "@/lib/config/tier-limits";
 import { TONE_PRESETS } from "@/lib/config/tones";
 import { useToast } from "./toast";
 import { type StreakData } from "./streak-badge";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ToneModal, SaveTemplateModal } from "./workspace-modals";
 import { WorkspaceInputForm } from "./workspace-input-form";
@@ -964,19 +964,19 @@ export default function Workspace({
   return (
     <div className="flex-1 flex flex-col justify-between min-h-screen relative bg-background">
       {/* Top Navigation Row */}
-      <div className="w-full bg-background/70 dark:bg-card/40 backdrop-blur-lg sticky top-0 z-20 border-b border-border/40 py-2 px-4 sm:py-3.5 sm:px-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <div className="w-full bg-background/70 dark:bg-card/40 backdrop-blur-lg sticky top-0 z-20 border-b border-border/40 py-3 px-4 sm:py-4 sm:px-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         {/* Left Side */}
         <div className="flex items-center justify-between lg:justify-start gap-2.5 sm:gap-3 flex-wrap lg:flex-1 min-w-0">
           {/* Top Parent Tone Selection Dropdown */}
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">
+            <span className="text-[11px] font-black text-muted-foreground uppercase tracking-wider">
               Make Me Sound
             </span>
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setIsToneModalOpen(true)}
-                className="flex items-center gap-1.5 bg-card/65 dark:bg-card/30 hover:bg-muted text-foreground border border-border/40 font-bold text-xs py-1.5 px-3.5 rounded-lg transition-all cursor-pointer shadow-sm select-none"
+                className="flex items-center gap-1.5 bg-card/65 dark:bg-card/30 hover:bg-muted text-foreground border border-border/40 font-bold text-[13px] py-2 px-4 rounded-lg transition-all cursor-pointer shadow-sm select-none"
               >
                 <span className="text-sm select-none">
                   {TONE_PRESETS.find((g) => g.group === parentTone)?.emoji ||
@@ -1005,7 +1005,7 @@ export default function Workspace({
           <button
             onClick={() => setWorkspaceTab("translate")}
             className={cn(
-              "flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-md transition-all cursor-pointer",
+              "flex items-center gap-1.5 text-[13px] font-bold px-4 py-2 rounded-md transition-all cursor-pointer",
               workspaceTab === "translate"
                 ? "bg-background text-foreground shadow-neo-sm ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/30",
@@ -1017,7 +1017,7 @@ export default function Workspace({
           <button
             onClick={() => setWorkspaceTab("dictionary")}
             className={cn(
-              "flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-md transition-all cursor-pointer",
+              "flex items-center gap-1.5 text-[13px] font-bold px-4 py-2 rounded-md transition-all cursor-pointer",
               workspaceTab === "dictionary"
                 ? "bg-background text-foreground shadow-neo-sm ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/30",
@@ -1029,7 +1029,7 @@ export default function Workspace({
           <button
             onClick={() => setWorkspaceTab("templates")}
             className={cn(
-              "flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-md transition-all cursor-pointer",
+              "flex items-center gap-1.5 text-[13px] font-bold px-4 py-2 rounded-md transition-all cursor-pointer",
               workspaceTab === "templates"
                 ? "bg-background text-foreground shadow-neo-sm ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/30",
@@ -1042,22 +1042,42 @@ export default function Workspace({
 
         {/* Right Side */}
         <div className="flex items-center justify-between lg:justify-end gap-2.5 sm:gap-4 flex-wrap lg:flex-1 min-w-0">
-          <Link
-            href="/pricing"
+          <span
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "rounded-md font-bold px-4 text-sm",
+              "rounded-md font-bold px-4 text-[15px]",
             )}
           >
-            {subscriptionTier === "silver" && "Premium · Silver plan"}
-            {subscriptionTier === "gold" && "Premium · Gold plan"}
-            {subscriptionTier !== "silver" && subscriptionTier !== "gold" && (
-              <span className="underline underline-offset-1">
-                Free plan · Upgrade
+            {subscriptionTier === "silver" && (
+              <span>
+                Silver plan ·{" "}
+                <Link href="/pricing" className="underline underline-offset-1">
+                  Upgrade
+                </Link>
               </span>
             )}
-          </Link>
+            {subscriptionTier === "gold" && "Gold plan · Premium"}
+            {subscriptionTier !== "silver" && subscriptionTier !== "gold" && (
+              <span>
+                Free plan ·{" "}
+                <Link href="/pricing" className="underline underline-offset-1">
+                  Upgrade
+                </Link>
+              </span>
+            )}
+          </span>
         </div>
+
+        <Button
+          variant="ghost"
+          onClick={() =>
+            window.dispatchEvent(new CustomEvent("toggle-shortcuts"))
+          }
+          className="text-muted-foreground hover:text-foreground shrink-0 rounded-md"
+          title="Keyboard Shortcuts (Press ?)"
+        >
+          <CircleHelp className="w-4 h-4" />
+        </Button>
       </div>
 
       {/* Main Content Area */}
@@ -1124,7 +1144,7 @@ export default function Workspace({
       {/* Floating Interactive Input Box (Only when message logs are present) */}
       {workspaceTab === "translate" && hasMessages && (
         <div className="sticky bottom-0 left-0 w-full bg-linear-to-t from-background via-background to-transparent pt-12 pb-6 px-4">
-          <div className="max-w-3xl w-full mx-auto bg-card border border-border shadow-neo-lg rounded-2xl p-4 transition-all duration-200 hover:scale-[1.01]">
+          <div className="max-w-3xl w-full mx-auto bg-card border border-border shadow-lg rounded-2xl p-6 transition-all duration-200">
             <WorkspaceInputForm
               onSubmit={handleTranslate}
               rawText={rawText}
@@ -1136,7 +1156,7 @@ export default function Workspace({
               isPending={isPending}
               currentMaxChars={currentMaxChars}
               onSaveTemplateClick={() => setShowTemplateModal(true)}
-              textareaClassName="min-h-[70px] max-h-[160px] text-lg"
+              textareaClassName="min-h-[100px] max-h-[200px] text-lg"
             />
           </div>
         </div>

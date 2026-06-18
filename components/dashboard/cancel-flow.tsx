@@ -181,7 +181,7 @@ export default function CancelFlow({ isOpen, onClose, tier }: CancelFlowProps) {
         {step === 1 && (
           <div className="space-y-5">
             <DialogHeader>
-              <DialogTitle className="text-xl font-black text-foreground tracking-tight mb-1 text-left">
+              <DialogTitle className="text-xl font-black text-foreground mb-1 text-left">
                 We're sorry to see you go.
               </DialogTitle>
               <DialogDescription className="text-muted-foreground text-xs text-left font-semibold">
@@ -229,7 +229,7 @@ export default function CancelFlow({ isOpen, onClose, tier }: CancelFlowProps) {
         {step === 2 && (
           <div className="space-y-5">
             <DialogHeader>
-              <DialogTitle className="text-xl font-black text-foreground tracking-tight mb-1 text-left">
+              <DialogTitle className="text-xl font-black text-foreground mb-1 text-left">
                 Before you make a final choice...
               </DialogTitle>
               <DialogDescription className="text-muted-foreground text-xs text-left font-semibold">
@@ -306,7 +306,7 @@ export default function CancelFlow({ isOpen, onClose, tier }: CancelFlowProps) {
                 <AlertTriangle className="w-6 h-6" />
               </div>
               <DialogHeader className="items-center text-center">
-                <DialogTitle className="text-xl font-black text-foreground tracking-tight">
+                <DialogTitle className="text-xl font-black text-foreground">
                   Are you absolutely sure?
                 </DialogTitle>
                 <DialogDescription className="text-muted-foreground text-xs max-w-sm font-semibold">

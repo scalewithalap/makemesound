@@ -4,7 +4,13 @@ import React from "react";
 import Link from "next/link";
 import { Sparkles, ShieldAlert } from "lucide-react";
 import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +29,11 @@ interface UpgradeModalProps {
   context: UpgradeModalContext | null;
 }
 
-export default function UpgradeModal({ isOpen, onClose, context }: UpgradeModalProps) {
+export default function UpgradeModal({
+  isOpen,
+  onClose,
+  context,
+}: UpgradeModalProps) {
   if (!context) return null;
 
   const getErrorMessageAndTitle = () => {
@@ -50,7 +60,9 @@ export default function UpgradeModal({ isOpen, onClose, context }: UpgradeModalP
         return {
           title: "Upgrade Your Plan",
           icon: <Sparkles className="w-8 h-8 text-primary" />,
-          description: context.message || "You have reached a limit on your current plan. Upgrade to unlock higher limits.",
+          description:
+            context.message ||
+            "You have reached a limit on your current plan. Upgrade to unlock higher limits.",
         };
     }
   };
@@ -67,7 +79,7 @@ export default function UpgradeModal({ isOpen, onClose, context }: UpgradeModalP
 
         {/* Title & Description */}
         <DialogHeader className="items-center text-center">
-          <DialogTitle className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
+          <DialogTitle className="text-xl sm:text-2xl font-black text-foreground">
             {info.title}
           </DialogTitle>
           <DialogDescription className="text-muted-foreground text-sm leading-relaxed max-w-md font-semibold mt-1">
@@ -91,7 +103,8 @@ export default function UpgradeModal({ isOpen, onClose, context }: UpgradeModalP
             {/* Silver Tier */}
             <div className="flex items-center justify-between text-xs border-b border-border/10 pb-2 bg-primary/10 rounded-md -mx-2 px-2 py-1 font-bold border-2">
               <span className="text-primary flex items-center gap-1">
-                Silver <Sparkles className="w-3 h-3 fill-primary text-primary" />
+                Silver{" "}
+                <Sparkles className="w-3 h-3 fill-primary text-primary" />
               </span>
               <span className="text-primary font-mono text-[10px]">
                 30 trans/day · 2,000 chars · 10/min
@@ -114,12 +127,12 @@ export default function UpgradeModal({ isOpen, onClose, context }: UpgradeModalP
             onClick={onClose}
             className={cn(
               buttonVariants({ variant: "default" }),
-              "w-full text-center py-6 font-bold text-base"
+              "w-full text-center py-6 font-bold text-base",
             )}
           >
             Upgrade to Silver
           </Link>
-          
+
           <div className="flex items-center justify-between gap-4 w-full">
             <Button
               variant="ghost"
@@ -133,7 +146,7 @@ export default function UpgradeModal({ isOpen, onClose, context }: UpgradeModalP
               onClick={onClose}
               className={cn(
                 buttonVariants({ variant: "link" }),
-                "text-xs font-black text-primary hover:text-primary/95 flex items-center gap-1"
+                "text-xs font-black text-primary hover:text-primary/95 flex items-center gap-1",
               )}
             >
               View Gold Plan &rarr;
