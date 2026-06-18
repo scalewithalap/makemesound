@@ -5,11 +5,10 @@ import {
   Plus as PlusIcon,
   Save,
   Mic,
-  Volume2,
   Loader2,
-  ArrowUp,
   ChevronDown,
   Check,
+  SendHorizonal,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -41,16 +40,33 @@ export function WorkspaceInputForm({
   isPending,
   currentMaxChars,
   onSaveTemplateClick,
-  textareaClassName,
 }: WorkspaceInputFormProps) {
   const [isOpen, setIsOpen] = React.useState(false);
+  const dropdownRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    }
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen]);
 
   return (
     <form onSubmit={onSubmit} className="space-y-3">
       <Textarea
         required
         disabled={isStreaming || isPending}
-        placeholder="Paste something you're working on"
+        placeholder="Type or paste content you want to transform or improve..."
         value={rawText}
         onChange={(e) => setRawText(e.target.value)}
         onKeyDown={(e) => {
@@ -60,27 +76,33 @@ export function WorkspaceInputForm({
           }
         }}
         className={cn(
-          "w-full border-0 bg-transparent shadow-none px-0 py-0 focus-visible:ring-0 focus-visible:border-transparent resize-none leading-[1.7] text-foreground",
-          textareaClassName || "min-h-[100px] max-h-[200px] text-base",
+          "w-full text-base md:text-lg border-0 bg-transparent p-0 focus-visible:ring-0 focus-visible:border-transparent leading-tight text-foreground min-h-[75px] max-h-[200px] resize-none",
         )}
       />
 
-      <div className="flex items-center justify-between pt-3 border-t border-border/30">
-        {/* Left: Attachment Plus Button & Character Count */}
-        <div className="flex items-center gap-3 select-none">
-          <Button
-            type="button"
-            disabled={isStreaming || isPending}
-            variant="outline"
-            size="icon-sm"
-            className="rounded-full cursor-pointer shadow-none shrink-0"
-          >
-            <PlusIcon className="w-4 h-4" />
-          </Button>
+      <div className="flex items-center justify-between gap-4">
+        {/* Left: Input Helpers [attachment/volume] & Character Count */}
+        <div className="flex items-center gap-2 select-none">
+          {/* Attachment button */}
+          <div className="relative group/tooltip">
+            <Button
+              type="button"
+              disabled={isStreaming || isPending}
+              variant="outline"
+              size="icon-sm"
+              className="rounded-full cursor-pointer shrink-0 hover:scale-105 active:scale-95 transition-all duration-200"
+            >
+              <PlusIcon className="w-4 h-4" />
+            </Button>
+            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
+              Upload File
+            </div>
+          </div>
+
           {rawText.length > 0 && (
             <span
               className={cn(
-                "text-xs font-mono font-bold",
+                "text-xs font-body font-semibold ml-2",
                 rawText.length > currentMaxChars
                   ? "text-rose-500 font-extrabold animate-pulse"
                   : rawText.length > currentMaxChars * 0.8
@@ -93,40 +115,37 @@ export function WorkspaceInputForm({
           )}
         </div>
 
-        {/* Right: Controls & Send */}
-        <div className="flex items-center gap-3">
+        {/* Right: Actions [save, submit] */}
+        <div className="flex items-center gap-2">
           {/* Tone Selector Dropdown */}
-          <div className="relative flex items-center gap-2">
-            <div className="text-sm text-muted-foreground font-semibold mt-0.25">
-              Select Tone Style
-            </div>
+          <div className="relative" ref={dropdownRef}>
             <button
               type="button"
               disabled={isStreaming || isPending}
               onClick={() => setIsOpen((prev) => !prev)}
-              className="appearance-none bg-card hover:bg-muted text-foreground border border-border font-bold text-xs py-2 px-4 rounded-lg transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring flex items-center gap-1.5 select-none shadow-neo-sm hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none"
+              className={cn(
+                "flex items-center justify-between gap-2 appearance-none px-4 border border-border/70 bg-transparent text-foreground font-medium text-sm py-1.5 rounded-lg transition-all focus:bg-transparent cursor-pointer shadow-none disabled:opacity-50",
+                isOpen && "border-border/60 relative z-50",
+              )}
             >
-              <span>
+              <span className="cursor-pointer tracking-wide">
                 {TONE_PRESETS.find((g) => g.group === parentTone)?.options.find(
                   (opt) => opt.value === toneSetting,
                 )?.label || toneSetting}
               </span>
               <ChevronDown
-                className="w-3 h-3 text-muted-foreground transition-transform duration-200"
+                className="w-3.5 h-3.5 text-muted-foreground transition-transform duration-200"
                 style={{ transform: isOpen ? "rotate(180deg)" : "none" }}
               />
             </button>
 
             {isOpen && (
-              <>
-                <div
-                  className="fixed inset-0 z-40 bg-transparent"
-                  onClick={() => setIsOpen(false)}
-                />
-                <div className="absolute bottom-full mb-2 right-0 min-w-[180px] max-w-[250px] bg-card border-2 border-border shadow-neo rounded-md py-1.5 z-50 animate-scale-up overflow-hidden select-none">
-                  {TONE_PRESETS.find(
-                    (g) => g.group === parentTone,
-                  )?.options.map((opt) => {
+              <div className="absolute bottom-full mb-2 right-0 min-w-[220px] bg-background backdrop-blur-xl border border-border shadow-2xl rounded-lg p-1.5 pt-2.5 z-50 animate-in fade-in zoom-in-95 duration-200 select-none">
+                <div className="text-xs text-muted-foreground/80 font-medium px-2.5 pb-1">
+                  Select Tone Style
+                </div>
+                {TONE_PRESETS.find((g) => g.group === parentTone)?.options.map(
+                  (opt) => {
                     const isSelected = opt.value === toneSetting;
                     return (
                       <button
@@ -137,78 +156,95 @@ export function WorkspaceInputForm({
                           setIsOpen(false);
                         }}
                         className={cn(
-                          "w-full text-left px-3 py-1.5 text-xs font-bold transition-all hover:bg-muted cursor-pointer flex items-center justify-between gap-3",
+                          "w-full text-left px-2.5 py-1.75 text-sm transition-all rounded-md cursor-pointer flex items-center justify-between gap-2 mt-0.5",
                           isSelected
-                            ? "text-primary bg-primary/5"
-                            : "text-foreground hover:text-foreground",
+                            ? "bg-primary/10 text-primary font-semibold"
+                            : "text-foreground/80 hover:bg-muted hover:text-foreground font-medium",
                         )}
                       >
                         <span className="truncate">{opt.label}</span>
                         {isSelected && (
-                          <Check className="w-3.5 h-3.5 text-primary shrink-0" />
+                          <Check className="w-4 h-4 text-primary shrink-0" />
                         )}
                       </button>
                     );
-                  })}
-                </div>
-              </>
+                  },
+                )}
+              </div>
             )}
           </div>
 
           {/* Save Template Button */}
           {rawText.trim().length > 0 && (
-            <Button
-              type="button"
-              onClick={onSaveTemplateClick}
-              variant="ghost"
-              size="icon-sm"
-              className="text-muted-foreground hover:text-foreground rounded-lg"
-              title="Save as Template"
-            >
-              <Save className="w-4 h-4" />
-            </Button>
+            <div className="relative group/tooltip">
+              <Button
+                type="button"
+                onClick={onSaveTemplateClick}
+                variant="ghost"
+                size="icon-sm"
+                className="cursor-pointer text-muted-foreground hover:text-foreground rounded-lg hover:scale-105 active:scale-95 transition-all duration-200"
+                title="Save as Template"
+              >
+                <Save className="w-4 h-4" />
+              </Button>
+              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
+                Save as Template
+              </div>
+            </div>
           )}
 
-          {/* Audio Icons */}
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            className="text-muted-foreground hover:text-foreground rounded-lg"
-            title="Speech to text"
-          >
-            <Mic className="w-4 h-4" />
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            className="text-muted-foreground hover:text-foreground rounded-lg"
-            title="Voice output"
-          >
-            <Volume2 className="w-4 h-4" />
-          </Button>
+          {/* Submit / Speech to Text Dynamic Button */}
+          {/* New Voice Record Button (only when Send button is showing, i.e., rawText.trim() is true) */}
+          {rawText.trim().length > 0 && (
+            <div className="relative group/tooltip">
+              <Button
+                type="button"
+                disabled={isStreaming || isPending}
+                variant="ghost"
+                size="icon-sm"
+                className="cursor-pointer text-muted-foreground hover:text-foreground rounded-full hover:scale-105 active:scale-95 transition-all duration-200"
+                title="Press or hold to record"
+                onClick={() => console.log("Press or hold to record clicked")}
+              >
+                <Mic className="w-4 h-4" />
+              </Button>
+              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
+                Press or hold to record
+              </div>
+            </div>
+          )}
 
-          {/* Submit Send Button */}
-          <Button
-            type="submit"
-            disabled={
-              isStreaming ||
-              isPending ||
-              !rawText.trim() ||
-              rawText.length > currentMaxChars
-            }
-            variant="default"
-            size="icon-sm"
-            className="rounded-full shrink-0"
-            title="Translate"
-          >
-            {isStreaming || isPending ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <ArrowUp className="w-4 h-4" />
-            )}
-          </Button>
+          <div className="relative group/tooltip">
+            <Button
+              type={rawText.trim() ? "submit" : "button"}
+              disabled={
+                isStreaming ||
+                isPending ||
+                (rawText.trim().length > 0 && rawText.length > currentMaxChars)
+              }
+              variant="default"
+              size="icon-sm"
+              className="cursor-pointer rounded-full shrink-0 hover:scale-105 active:scale-95 transition-all duration-200"
+              title={rawText.trim() ? "Send" : "Use Voice Mode"}
+              onClick={(e) => {
+                if (!rawText.trim()) {
+                  e.preventDefault();
+                  console.log("Speech to text clicked");
+                }
+              }}
+            >
+              {isStreaming || isPending ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : rawText.trim() ? (
+                <SendHorizonal className="w-3.5 h-3.5" />
+              ) : (
+                <Mic className="w-4 h-4" />
+              )}
+            </Button>
+            <div className="absolute bottom-full right-0 mb-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
+              {rawText.trim() ? "Send (Ctrl + Enter)" : "Use Voice Mode"}
+            </div>
+          </div>
         </div>
       </div>
     </form>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, Save, Loader2 } from "lucide-react";
+import { Sparkles, Save, Loader2, BookA } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -11,7 +11,9 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { TONE_PRESETS } from "@/lib/config/tones";
+import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 import { cn } from "@/lib/utils";
 import { useToast } from "./toast";
 
@@ -146,7 +148,7 @@ export function SaveTemplateModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md p-6 bg-card border-2 border-border shadow-neo-lg rounded-xl">
+      <DialogContent className="sm:max-w-xl p-6 bg-card border-2 border-border shadow-neo-lg rounded-xl">
         <DialogHeader className="items-center text-center">
           <div className="mb-2 p-3 bg-primary/10 border-2 border-border rounded-xl text-primary shadow-neo w-fit">
             <Save className="w-6 h-6" />
@@ -230,6 +232,222 @@ export function SaveTemplateModal({
                 </>
               ) : (
                 "Create Template"
+              )}
+            </Button>
+            <Button
+              type="button"
+              onClick={() => onOpenChange(false)}
+              variant="outline"
+              className="w-full font-bold"
+            >
+              Cancel
+            </Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+interface AddDictionaryModalProps {
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+  initialWord: string;
+}
+
+export function AddDictionaryModal({
+  isOpen,
+  onOpenChange,
+  initialWord,
+}: AddDictionaryModalProps) {
+  const { showToast } = useToast();
+  const [word, setWord] = useState("");
+  const [category, setCategory] = useState<"name" | "brand" | "technical" | "slang" | "general">("general");
+  const [preservationNote, setPreservationNote] = useState("");
+  const [correctSpelling, setCorrectSpelling] = useState("");
+  const [alternativesText, setAlternativesText] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  // Sync initialWord when it changes/modal opens
+  React.useEffect(() => {
+    if (isOpen) {
+      setWord(initialWord || "");
+      setCategory("general");
+      setPreservationNote("");
+      setCorrectSpelling("");
+      setAlternativesText("");
+    }
+  }, [isOpen, initialWord]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!word.trim()) {
+      showToast("Word is required.", "warning");
+      return;
+    }
+    if (word.trim().length > 60) {
+      showToast("Word must be 60 characters or less.", "warning");
+      return;
+    }
+    setSubmitting(true);
+
+    const alternatives = alternativesText
+      ? alternativesText
+          .split(",")
+          .map((a) => a.trim())
+          .filter((a) => a.length > 0)
+      : null;
+
+    try {
+      const payload = {
+        word: word.trim(),
+        category,
+        preservation_note: preservationNote.trim() || null,
+        correct_spelling: correctSpelling.trim() || null,
+        alternatives,
+      };
+
+      const res = await fetch("/api/dictionary", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        const errData = await res.json();
+        if (res.status === 403 && errData.error === "dictionary_limit") {
+          window.dispatchEvent(
+            new CustomEvent("open-upgrade-modal", {
+              detail: {
+                error: "daily_limit",
+                limit: errData.limit,
+                used: errData.used,
+                tier: errData.tier,
+                message: `You've used all ${errData.limit} dictionary words on the ${TIER_LIMITS[errData.tier as TierName].label} tier. Upgrade your plan to add more.`,
+              },
+            })
+          );
+          throw new Error("Limit reached. Please upgrade.");
+        }
+        throw new Error(errData.error || "Failed to save dictionary entry.");
+      }
+
+      showToast(`"${word.trim()}" added to dictionary!`, "success");
+      
+      // Refresh dictionary entries in the tab and sync counts
+      window.dispatchEvent(new CustomEvent("refresh-dictionary"));
+      window.dispatchEvent(new CustomEvent("refresh-dictionary-count"));
+
+      onOpenChange(false);
+    } catch (err) {
+      console.error(err);
+      const errorMessage = err instanceof Error ? err.message : String(err);
+      showToast(errorMessage || "Failed to save entry.", "error");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-xl p-6 bg-card border-2 border-border shadow-neo-lg rounded-xl">
+        <DialogHeader className="items-center text-center">
+          <div className="mb-2 p-3 bg-primary/10 border-2 border-border rounded-xl text-primary shadow-neo w-fit">
+            <BookA className="w-6 h-6" />
+          </div>
+          <DialogTitle className="text-xl font-black">
+            Add to Dictionary
+          </DialogTitle>
+          <DialogDescription className="text-xs">
+            Save custom names, brand terms, and terminology so the AI knows how to preserve them.
+          </DialogDescription>
+        </DialogHeader>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Word & Category */}
+          <div className="flex gap-4">
+            <div className="flex-1">
+              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1.5">
+                Word/Phrase <span className="text-rose-500">*</span>
+              </label>
+              <Input
+                type="text"
+                required
+                maxLength={60}
+                placeholder="e.g., Makemesound"
+                value={word}
+                onChange={(e) => setWord(e.target.value)}
+              />
+            </div>
+            <div className="w-36 shrink-0 relative">
+              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1.5">
+                Category
+              </label>
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value as typeof category)}
+                className="w-full h-10 px-3 bg-card hover:bg-muted text-foreground border-2 border-border font-bold text-xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-lg"
+              >
+                <option value="general">General</option>
+                <option value="name">Name</option>
+                <option value="brand">Brand</option>
+                <option value="technical">Technical</option>
+                <option value="slang">Slang</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Preservation Note */}
+          <div>
+            <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1.5">
+              Preservation Note / Instructions
+            </label>
+            <Textarea
+              placeholder="Instructions (e.g., 'Do not translate, keep as brand name')"
+              value={preservationNote}
+              onChange={(e) => setPreservationNote(e.target.value)}
+              className="w-full min-h-[60px] resize-none text-xs"
+            />
+          </div>
+
+          {/* Spelling Correction */}
+          <div>
+            <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1.5">
+              Spelling Correction (Optional)
+            </label>
+            <Input
+              type="text"
+              placeholder="e.g. Correct spelling if written poorly"
+              value={correctSpelling}
+              onChange={(e) => setCorrectSpelling(e.target.value)}
+              className="text-xs"
+            />
+          </div>
+
+          {/* Alternatives */}
+          <div>
+            <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1.5">
+              Synonyms / Alternatives (Optional, comma-separated)
+            </label>
+            <Input
+              type="text"
+              placeholder="e.g. MMS, Make Me Sound"
+              value={alternativesText}
+              onChange={(e) => setAlternativesText(e.target.value)}
+              className="text-xs"
+            />
+          </div>
+
+          {/* Actions */}
+          <div className="mt-6 flex flex-col gap-3">
+            <Button type="submit" disabled={submitting} className="w-full font-bold">
+              {submitting ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                "Add Word"
               )}
             </Button>
             <Button

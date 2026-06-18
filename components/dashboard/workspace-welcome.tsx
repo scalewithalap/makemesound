@@ -56,7 +56,7 @@ export function WorkspaceWelcome({
   };
 
   return (
-    <div className="max-w-3xl w-full mx-auto px-6 sm:px-8 py-0 flex-1 flex flex-col items-center justify-center">
+    <div className="max-w-4xl w-full mx-auto px-6 sm:px-8 py-0 flex-1 flex flex-col items-center justify-center">
       {/* Greeting */}
       <div className="flex items-center gap-3 mb-6 animate-fade-in-up delay-75">
         <svg
@@ -79,7 +79,7 @@ export function WorkspaceWelcome({
       </div>
 
       {/* Input Card */}
-      <div className="w-full bg-card/65 dark:bg-card/30 backdrop-blur-md border border-border/40 shadow-lg rounded-2xl p-6 transition-all duration-300 hover:shadow-xl focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/10 animate-fade-in-up delay-150">
+      <div className="w-full bg-card/65 dark:bg-card/30 backdrop-blur-md border border-border/40 shadow-lg rounded-2xl p-6 transition-all duration-300 hover:shadow-xl focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20 focus-within:shadow-[0_0_24px_rgba(139,92,246,0.18)] animate-fade-in-up delay-150">
         <WorkspaceInputForm
           onSubmit={onSubmit}
           rawText={rawText}
@@ -91,9 +91,15 @@ export function WorkspaceWelcome({
           isPending={isPending}
           currentMaxChars={currentMaxChars}
           onSaveTemplateClick={onSaveTemplateClick}
-          textareaClassName="min-h-[120px] max-h-[260px] text-lg"
         />
       </div>
+
+      {error && (
+        <div className="mt-4 w-full p-3 bg-red-50 border-2 border-destructive text-destructive text-xs rounded-xl flex items-center gap-2 font-semibold shadow-neo animate-fade-in-up delay-500">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
 
       {/* Suggestion Quick Actions */}
       <div className="flex flex-col mt-6 w-full max-w-3xl mx-auto">
@@ -107,7 +113,7 @@ export function WorkspaceWelcome({
                 onClick={() => setRawText(item.prompt)}
                 className={`w-full text-left py-2 px-3 hover:bg-muted/40 rounded-xl cursor-pointer transition-colors flex items-center select-none animate-fade-in-up ${delayClass}`}
               >
-                <p className="text-[14.5px] text-muted-foreground font-medium">
+                <p className="text-[16px] text-muted-foreground font-medium">
                   {item.prompt}
                 </p>
               </button>
@@ -120,13 +126,6 @@ export function WorkspaceWelcome({
           );
         })}
       </div>
-
-      {error && (
-        <div className="mt-4 w-full p-3 bg-red-50 border-2 border-destructive text-destructive text-xs rounded-xl flex items-center gap-2 font-semibold shadow-neo animate-fade-in-up delay-500">
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{error}</span>
-        </div>
-      )}
     </div>
   );
 }

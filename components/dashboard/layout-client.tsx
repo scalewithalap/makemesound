@@ -113,9 +113,9 @@ export default function DashboardLayoutClient({
       {/* Left Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex flex-col justify-between bg-card border-r border-border h-full w-72 transition-transform duration-300 ease-in-out md:relative md:translate-x-0 md:h-screen shrink-0",
+          "fixed inset-y-0 left-0 z-50 flex flex-col justify-between bg-card border-r border-border h-full w-64 transition-transform duration-300 ease-in-out md:relative md:translate-x-0 md:h-screen shrink-0",
           isMobileOpen ? "translate-x-0" : "-translate-x-full",
-          isCollapsed ? "md:w-16" : "md:w-80",
+          isCollapsed ? "md:w-14" : "md:w-[18rem]",
         )}
       >
         <div className="flex flex-col flex-1 min-h-0">

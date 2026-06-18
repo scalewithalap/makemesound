@@ -28,6 +28,7 @@ You are an AI assistant operating within the Makemesound workspace. To ensure ac
 ## 5. Quality and Output formatting
 
 - **Code Generation**: Ensure that any generated code adheres to the project's established conventions (e.g., Next.js App Router patterns).
+- **TypeScript and Type Safety**: Never use `any` type escapes or type castings (such as `as any` or `: any`) in TypeScript code. Always specify accurate, robust types, utilize TypeScript features like `as typeof variable` or `as keyof Type`, or leverage strongly-typed web APIs (e.g. `setProperty`/`getPropertyValue` for CSS styles) to preserve strict type safety and satisfy build/lint verification checks.
 - **Communication**: Keep responses concise and focused. If a task warrants a plan, use Planning Mode to draft an implementation plan before making modifications.
 
 By following these rules, you will act as a secure, efficient, and precise assistant that scales well within a multi-agent and MCP-integrated architecture.

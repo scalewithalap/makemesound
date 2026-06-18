@@ -16,7 +16,7 @@ import { useToast } from "./toast";
 import { type StreakData } from "./streak-badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ToneModal, SaveTemplateModal } from "./workspace-modals";
+import { ToneModal, SaveTemplateModal, AddDictionaryModal } from "./workspace-modals";
 import { WorkspaceInputForm } from "./workspace-input-form";
 import { WorkspaceWelcome } from "./workspace-welcome";
 import { MessageThread } from "./message-thread";
@@ -43,6 +43,72 @@ interface WorkspaceProps {
 }
 
 const EMPTY_MESSAGES: Message[] = [];
+
+// Helper to get selection caret coordinates in a textarea for precise tooltip positioning
+function getTextareaCaretCoordinates(textarea: HTMLTextAreaElement, position: number) {
+  const style = window.getComputedStyle(textarea);
+
+  const div = document.createElement("div");
+  document.body.appendChild(div);
+
+  const properties = [
+    "direction",
+    "box-sizing",
+    "width",
+    "height",
+    "overflow-x",
+    "overflow-y",
+    "border-width",
+    "border-style",
+    "padding-top",
+    "padding-right",
+    "padding-bottom",
+    "padding-left",
+    "font-style",
+    "font-variant",
+    "font-weight",
+    "font-stretch",
+    "font-size",
+    "font-size-adjust",
+    "line-height",
+    "font-family",
+    "text-align",
+    "text-transform",
+    "text-indent",
+    "text-decoration",
+    "letter-spacing",
+    "word-spacing",
+    "tab-size",
+    "-moz-tab-size",
+  ];
+
+  properties.forEach((prop) => {
+    div.style.setProperty(prop, style.getPropertyValue(prop));
+  });
+
+  div.style.position = "absolute";
+  div.style.visibility = "hidden";
+  div.style.whiteSpace = "pre-wrap";
+  div.style.wordBreak = "break-word";
+
+  const text = textarea.value.substring(0, position);
+  div.textContent = text;
+
+  const span = document.createElement("span");
+  span.textContent = textarea.value.substring(position) || ".";
+  div.appendChild(span);
+
+  const rect = textarea.getBoundingClientRect();
+  const spanOffsetTop = span.offsetTop;
+  const spanOffsetLeft = span.offsetLeft;
+
+  const x = rect.left + spanOffsetLeft - textarea.scrollLeft;
+  const y = rect.top + spanOffsetTop - textarea.scrollTop;
+
+  document.body.removeChild(div);
+
+  return { x, y };
+}
 
 function Confetti() {
   const [particles, setParticles] = useState<
@@ -161,6 +227,7 @@ export default function Workspace({
     new Set(),
   );
   const [showTemplateModal, setShowTemplateModal] = useState(false);
+  const [showAddDictionaryModal, setShowAddDictionaryModal] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const [onboardingSeen, setOnboardingSeen] = useState(true);
 
@@ -397,10 +464,15 @@ export default function Workspace({
 
         if (text && text.length > 0 && text.length <= 60) {
           setSelectedText(text);
-          const rect = textarea.getBoundingClientRect();
+          const caretCoords = getTextareaCaretCoordinates(textarea, textarea.selectionEnd);
+          const textareaRect = textarea.getBoundingClientRect();
+          
           setTooltipPos({
-            x: rect.left + rect.width / 2,
-            y: rect.top - 46, // 46px above the textarea element
+            x: Math.min(
+              textareaRect.right - 80,
+              Math.max(textareaRect.left + 80, caretCoords.x)
+            ),
+            y: caretCoords.y + 24, // 24px below the selected text line
           });
           return;
         }
@@ -416,20 +488,10 @@ export default function Workspace({
   }, []);
 
   const handleQuickAddToDictionary = () => {
-    // 1. Switch workspace tab to dictionary
-    setWorkspaceTab("dictionary");
+    // 1. Open the inline add dictionary modal
+    setShowAddDictionaryModal(true);
 
-    // 2. Dispatch quick-add event to pre-populate word and open add form (delayed slightly to allow mount)
-    setTimeout(() => {
-      window.dispatchEvent(
-        new CustomEvent("quick-add-dictionary", {
-          detail: { word: selectedText },
-        }),
-      );
-    }, 50);
-
-    // 3. Clear local selection state
-    setSelectedText("");
+    // 2. Clear tooltip position (this hides the tooltip button)
     setTooltipPos(null);
   };
 
@@ -1144,7 +1206,7 @@ export default function Workspace({
       {/* Floating Interactive Input Box (Only when message logs are present) */}
       {workspaceTab === "translate" && hasMessages && (
         <div className="sticky bottom-0 left-0 w-full bg-linear-to-t from-background via-background to-transparent pt-12 pb-6 px-4">
-          <div className="max-w-3xl w-full mx-auto bg-card border border-border shadow-lg rounded-2xl p-6 transition-all duration-200">
+          <div className="max-w-3xl w-full mx-auto bg-card border border-border shadow-lg rounded-2xl p-6 transition-all duration-300 focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20 focus-within:shadow-[0_0_24px_rgba(139,92,246,0.18)]">
             <WorkspaceInputForm
               onSubmit={handleTranslate}
               rawText={rawText}
@@ -1156,7 +1218,6 @@ export default function Workspace({
               isPending={isPending}
               currentMaxChars={currentMaxChars}
               onSaveTemplateClick={() => setShowTemplateModal(true)}
-              textareaClassName="min-h-[100px] max-h-[200px] text-lg"
             />
           </div>
         </div>
@@ -1182,6 +1243,17 @@ export default function Workspace({
         toneSetting={toneSetting}
         parentTone={parentTone}
       />
+
+      <AddDictionaryModal
+        isOpen={showAddDictionaryModal}
+        onOpenChange={(open) => {
+          setShowAddDictionaryModal(open);
+          if (!open) {
+            setSelectedText("");
+          }
+        }}
+        initialWord={selectedText}
+      />
       {showConfetti && <Confetti />}
 
       {/* Floating Quick-Add Tooltip */}
@@ -1200,10 +1272,10 @@ export default function Workspace({
             type="button"
             onMouseDown={(e) => e.preventDefault()} // Keep selection active!
             onClick={handleQuickAddToDictionary}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-card hover:bg-neutral-50 dark:hover:bg-muted border-2 border-border text-foreground text-[10px] font-black uppercase tracking-wider rounded-xl shadow-neo cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0 select-none"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-850 dark:hover:bg-zinc-700 text-white text-[11px] font-semibold tracking-wide rounded-full shadow-lg border border-zinc-800 dark:border-zinc-700 cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 select-none"
           >
-            <BookA className="w-3.5 h-3.5 text-primary" />
-            Add to Dictionary
+            <BookA className="w-3.5 h-3.5 text-violet-400" />
+            <span>Add to Dictionary</span>
           </button>
         </div>
       )}
