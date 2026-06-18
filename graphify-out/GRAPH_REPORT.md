@@ -1,11 +1,11 @@
 # Graph Report - makemesound  (2026-06-18)
 
 ## Corpus Check
-- 110 files · ~58,874 words
+- 114 files · ~65,487 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 326 nodes · 355 edges · 17 communities detected
+- 328 nodes · 354 edges · 18 communities detected
 - Extraction: 68% EXTRACTED · 32% INFERRED · 0% AMBIGUOUS · INFERRED: 114 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
@@ -17,11 +17,12 @@
 - [[_COMMUNITY_Community 4|Community 4]]
 - [[_COMMUNITY_Community 5|Community 5]]
 - [[_COMMUNITY_Community 6|Community 6]]
-- [[_COMMUNITY_Community 7|Community 7]]
 - [[_COMMUNITY_Community 8|Community 8]]
+- [[_COMMUNITY_Community 9|Community 9]]
 - [[_COMMUNITY_Community 10|Community 10]]
-- [[_COMMUNITY_Community 11|Community 11]]
 - [[_COMMUNITY_Community 12|Community 12]]
+- [[_COMMUNITY_Community 13|Community 13]]
+- [[_COMMUNITY_Community 15|Community 15]]
 - [[_COMMUNITY_Community 16|Community 16]]
 - [[_COMMUNITY_Community 18|Community 18]]
 - [[_COMMUNITY_Community 22|Community 22]]
@@ -33,7 +34,7 @@
 2. `trackEvent()` - 15 edges
 3. `createAdmin()` - 13 edges
 4. `GET()` - 11 edges
-5. `POST()` - 9 edges
+5. `POST()` - 10 edges
 6. `GET()` - 9 edges
 7. `GET()` - 7 edges
 8. `deleteAccount()` - 6 edges
@@ -55,56 +56,60 @@
 ## Communities
 
 ### Community 0 - "Community 0"
-Cohesion: 0.09
-Nodes (27): AdminLayout(), GET(), POST(), GET(), handleTranslate(), createServer(), GET(), POST() (+19 more)
+Cohesion: 0.07
+Nodes (35): AdminLayout(), GET(), POST(), GET(), handleTranslate(), createServer(), POST(), GET() (+27 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.13
-Nodes (15): AdminAnalyticsPage(), createAdmin(), POST(), downgradeUser(), POST(), upgradeUser(), consumeStreakFreeze(), getISOWeek() (+7 more)
+Cohesion: 0.1
+Nodes (19): trackEvent(), AdminAnalyticsPage(), POST(), createAdmin(), DELETE(), GET(), POST(), PUT() (+11 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.1
+Cohesion: 0.12
 Nodes (2): handleFavsRefresh(), loadFavs()
 
 ### Community 3 - "Community 3"
-Cohesion: 0.12
-Nodes (9): POST(), deleteAccount(), setNewPassword(), updatePassword(), updateProfile(), handleDeleteAccount(), handleExport(), handleSaveProfile() (+1 more)
-
-### Community 4 - "Community 4"
-Cohesion: 0.15
-Nodes (11): trackEvent(), POST(), DELETE(), GET(), POST(), PUT(), DELETE(), generateSlug() (+3 more)
-
-### Community 5 - "Community 5"
 Cohesion: 0.18
 Nodes (2): fetchCounts(), handleFavsRefresh()
 
-### Community 6 - "Community 6"
+### Community 4 - "Community 4"
 Cohesion: 0.2
 Nodes (6): DashboardLayout(), DashboardRootPage(), ConversationPage(), generateMetadata(), getStreakData(), SettingsPage()
 
-### Community 7 - "Community 7"
+### Community 5 - "Community 5"
 Cohesion: 0.22
 Nodes (3): fetchUserTier(), handleCloseForm(), handleSubmit()
 
-### Community 8 - "Community 8"
+### Community 6 - "Community 6"
 Cohesion: 0.31
 Nodes (5): trackEventClient(), handleAcceptOffer(), handleClose(), handleFinalCancel(), handleReasonContinue()
 
-### Community 10 - "Community 10"
+### Community 8 - "Community 8"
 Cohesion: 0.29
 Nodes (2): handleRefresh(), loadTemplates()
 
-### Community 11 - "Community 11"
+### Community 9 - "Community 9"
+Cohesion: 0.43
+Nodes (5): checkRateLimit(), buildSystemPrompt(), getOpenRouterClient(), mergeStreamsSequentially(), POST()
+
+### Community 10 - "Community 10"
 Cohesion: 0.43
 Nodes (5): buildDigestHtml(), sendWeeklyDigest(), GET(), handleCron(), POST()
 
 ### Community 12 - "Community 12"
-Cohesion: 0.47
-Nodes (4): checkRateLimit(), getOpenRouterClient(), mergeStreamsSequentially(), POST()
+Cohesion: 0.5
+Nodes (4): DELETE(), generateSlug(), GET(), POST()
 
-### Community 16 - "Community 16"
+### Community 13 - "Community 13"
+Cohesion: 0.4
+Nodes (1): handleSaveProfile()
+
+### Community 15 - "Community 15"
 Cohesion: 0.4
 Nodes (2): updateSession(), proxy()
+
+### Community 16 - "Community 16"
+Cohesion: 0.83
+Nodes (3): renderError(), renderSuccess(), UnsubscribePage()
 
 ### Community 18 - "Community 18"
 Cohesion: 0.83
@@ -123,13 +128,15 @@ Cohesion: 1.0
 Nodes (2): generateMetadata(), getToneLabel()
 
 ## Knowledge Gaps
-- **Thin community `Community 2`** (22 nodes): `workspace.tsx`, `cn()`, `getGreeting()`, `getToneLabel()`, `handleCopy()`, `handleFavsRefresh()`, `handleGenerateMore()`, `handleLoadTemplate()`, `handleOnboardingDismissed()`, `handleOpenUpgradeModal()`, `handleParentToneChange()`, `handlePickVariation()`, `handlePushToast()`, `handleQuickAddToDictionary()`, `handleRegenerate()`, `handleSaveTemplate()`, `handleSelection()`, `handleTabChange()`, `handleToggleFavorite()`, `handleToggleShare()`, `loadFavs()`, `loadShares()`
+- **Thin community `Community 2`** (18 nodes): `workspace.tsx`, `handleCopy()`, `handleFavsRefresh()`, `handleGenerateMore()`, `handleLoadTemplate()`, `handleOnboardingDismissed()`, `handleOpenUpgradeModal()`, `handleParentToneChange()`, `handlePickVariation()`, `handlePushToast()`, `handleQuickAddToDictionary()`, `handleRegenerate()`, `handleSelection()`, `handleTabChange()`, `handleToggleFavorite()`, `handleToggleShare()`, `loadFavs()`, `loadShares()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 5`** (12 nodes): `sidebar-panel.tsx`, `cn()`, `fetchCounts()`, `handleDelete()`, `handleFavsRefresh()`, `handleGlobalClick()`, `handleSaveRename()`, `handleTouchEnd()`, `handleTouchMove()`, `handleTouchStart()`, `handleUndo()`, `startRename()`
+- **Thin community `Community 3`** (12 nodes): `sidebar-panel.tsx`, `cn()`, `fetchCounts()`, `handleDelete()`, `handleFavsRefresh()`, `handleGlobalClick()`, `handleSaveRename()`, `handleTouchEnd()`, `handleTouchMove()`, `handleTouchStart()`, `handleUndo()`, `startRename()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 10`** (8 nodes): `templates-tab.tsx`, `formatToneLabel()`, `handleCreate()`, `handleDelete()`, `handleRefresh()`, `handleToneChange()`, `handleUse()`, `loadTemplates()`
+- **Thin community `Community 8`** (8 nodes): `templates-tab.tsx`, `formatToneLabel()`, `handleCreate()`, `handleDelete()`, `handleRefresh()`, `handleToneChange()`, `handleUse()`, `loadTemplates()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 16`** (5 nodes): `createClient()`, `updateSession()`, `supabase.ts`, `proxy()`, `proxy.ts`
+- **Thin community `Community 13`** (5 nodes): `profile-section.tsx`, `getInitials()`, `handleAvatarClick()`, `handleFileChange()`, `handleSaveProfile()`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 15`** (5 nodes): `createClient()`, `updateSession()`, `supabase.ts`, `proxy()`, `proxy.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 24`** (3 nodes): `actions.ts`, `getOpenRouterClient()`, `initiateConversation()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -139,12 +146,12 @@ Nodes (2): generateMetadata(), getToneLabel()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `createServer()` connect `Community 0` to `Community 1`, `Community 3`, `Community 4`, `Community 6`, `Community 12`, `Community 16`, `Community 24`, `Community 26`?**
-  _High betweenness centrality (0.152) - this node is a cross-community bridge._
+- **Why does `createServer()` connect `Community 0` to `Community 1`, `Community 4`, `Community 9`, `Community 12`, `Community 15`, `Community 24`, `Community 26`?**
+  _High betweenness centrality (0.146) - this node is a cross-community bridge._
+- **Why does `createAdmin()` connect `Community 1` to `Community 0`, `Community 4`, `Community 10`, `Community 15`, `Community 16`?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Why does `handleTranslate()` connect `Community 0` to `Community 2`?**
-  _High betweenness centrality (0.058) - this node is a cross-community bridge._
-- **Why does `createAdmin()` connect `Community 1` to `Community 3`, `Community 4`, `Community 6`, `Community 11`, `Community 16`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Are the 46 inferred relationships involving `createServer()` (e.g. with `MarketingLayout()` and `LandingPage()`) actually correct?**
   _`createServer()` has 46 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 14 inferred relationships involving `trackEvent()` (e.g. with `POST()` and `POST()`) actually correct?**
