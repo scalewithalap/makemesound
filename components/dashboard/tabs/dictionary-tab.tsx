@@ -633,7 +633,7 @@ export default function DictionaryTab() {
                 <p className="text-[10px] text-muted-foreground max-w-[200px] leading-relaxed mb-4 font-semibold">
                   {searchQuery || selectedCategoryFilter !== "all"
                     ? "Try adjusting your search query or category filter."
-                    : "Add names, acronyms, brand terms, or slang to preserve them in tone translations."}
+                    : "Add names, acronyms, brand terms, or slang to preserve them in tone transformations."}
                 </p>
                 {!searchQuery && selectedCategoryFilter === "all" && (
                   <Button

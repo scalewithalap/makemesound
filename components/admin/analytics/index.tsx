@@ -17,13 +17,17 @@ interface AnalyticsClientProps {
   initialEvents: LoggedEvent[];
 }
 
-export default function AnalyticsClient({ initialEvents }: AnalyticsClientProps) {
+export default function AnalyticsClient({
+  initialEvents,
+}: AnalyticsClientProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterType, setFilterType] = useState("all");
   const [viewingData, setViewingData] = useState<LoggedEvent | null>(null);
 
   // Extract unique event types for filter dropdown
-  const uniqueTypes = Array.from(new Set(initialEvents.map((e) => e.eventType)));
+  const uniqueTypes = Array.from(
+    new Set(initialEvents.map((e) => e.eventType)),
+  );
 
   // Client-side search and filter logic
   const filteredEvents = initialEvents.filter((e) => {
@@ -31,7 +35,9 @@ export default function AnalyticsClient({ initialEvents }: AnalyticsClientProps)
       e.eventType.toLowerCase().includes(searchTerm.toLowerCase()) ||
       (e.email && e.email.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (e.id && e.id.toLowerCase().includes(searchTerm.toLowerCase())) ||
-      JSON.stringify(e.eventData).toLowerCase().includes(searchTerm.toLowerCase());
+      JSON.stringify(e.eventData)
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase());
 
     const matchesType = filterType === "all" || e.eventType === filterType;
 
@@ -40,7 +46,15 @@ export default function AnalyticsClient({ initialEvents }: AnalyticsClientProps)
 
   // Export to CSV helper
   const handleExportCSV = () => {
-    const headers = ["Event ID", "Timestamp (UTC)", "User ID", "User Email", "Event Type", "Session ID", "Event Data"];
+    const headers = [
+      "Event ID",
+      "Timestamp (UTC)",
+      "User ID",
+      "User Email",
+      "Event Type",
+      "Session ID",
+      "Event Data",
+    ];
     const rows = filteredEvents.map((e) => [
       e.id,
       e.createdAt,
@@ -54,9 +68,7 @@ export default function AnalyticsClient({ initialEvents }: AnalyticsClientProps)
     const csvContent = [
       headers.join(","),
       ...rows.map((row) =>
-        row
-          .map((val) => `"${String(val).replace(/"/g, '""')}"`)
-          .join(",")
+        row.map((val) => `"${String(val).replace(/"/g, '""')}"`).join(","),
       ),
     ].join("\n");
 
@@ -64,7 +76,10 @@ export default function AnalyticsClient({ initialEvents }: AnalyticsClientProps)
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.setAttribute("href", url);
-    link.setAttribute("download", `mms_analytics_events_${new Date().toISOString().split("T")[0]}.csv`);
+    link.setAttribute(
+      "download",
+      `mms_analytics_events_${new Date().toISOString().split("T")[0]}.csv`,
+    );
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -142,7 +157,10 @@ export default function AnalyticsClient({ initialEvents }: AnalyticsClientProps)
             <tbody className="divide-y divide-zinc-900/60 text-xs text-zinc-300">
               {filteredEvents.length > 0 ? (
                 filteredEvents.map((e) => (
-                  <tr key={e.id} className="hover:bg-zinc-900/30 transition-colors">
+                  <tr
+                    key={e.id}
+                    className="hover:bg-zinc-900/30 transition-colors"
+                  >
                     {/* Timestamp */}
                     <td className="p-4 sm:p-5 text-zinc-400 font-mono text-[11px] whitespace-nowrap">
                       <div className="flex items-center gap-1.5">
@@ -153,15 +171,17 @@ export default function AnalyticsClient({ initialEvents }: AnalyticsClientProps)
 
                     {/* Event Type Badge */}
                     <td className="p-4 sm:p-5 font-bold">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] uppercase font-mono tracking-wider border ${
-                        e.eventType.startsWith("translation.")
-                          ? "bg-violet-950/30 border-violet-900/30 text-violet-400"
-                          : e.eventType.startsWith("upgrade.")
-                            ? "bg-emerald-950/30 border-emerald-900/30 text-emerald-400"
-                            : e.eventType.startsWith("streak.")
-                              ? "bg-amber-950/30 border-amber-900/30 text-amber-400"
-                              : "bg-zinc-800/30 border-zinc-700/30 text-zinc-400"
-                      }`}>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] uppercase font-mono tracking-wider border ${
+                          e.eventType.startsWith("transformation.")
+                            ? "bg-violet-950/30 border-violet-900/30 text-violet-400"
+                            : e.eventType.startsWith("upgrade.")
+                              ? "bg-emerald-950/30 border-emerald-900/30 text-emerald-400"
+                              : e.eventType.startsWith("streak.")
+                                ? "bg-amber-950/30 border-amber-900/30 text-amber-400"
+                                : "bg-zinc-800/30 border-zinc-700/30 text-zinc-400"
+                        }`}
+                      >
                         {e.eventType}
                       </span>
                     </td>
@@ -171,7 +191,10 @@ export default function AnalyticsClient({ initialEvents }: AnalyticsClientProps)
                       {e.userId ? (
                         <div className="flex items-center gap-1.5">
                           <User className="w-3.5 h-3.5 text-zinc-600" />
-                          <span className="truncate" title={e.email || "No Email"}>
+                          <span
+                            className="truncate"
+                            title={e.email || "No Email"}
+                          >
                             {e.email || e.userId}
                           </span>
                         </div>
@@ -205,7 +228,10 @@ export default function AnalyticsClient({ initialEvents }: AnalyticsClientProps)
                 ))
               ) : (
                 <tr>
-                  <td colSpan={6} className="p-10 text-center text-zinc-550 italic">
+                  <td
+                    colSpan={6}
+                    className="p-10 text-center text-zinc-550 italic"
+                  >
                     No analytics events matching search parameters.
                   </td>
                 </tr>
@@ -249,7 +275,10 @@ export default function AnalyticsClient({ initialEvents }: AnalyticsClientProps)
             {/* Bottom info banner */}
             <div className="mt-4 flex items-center gap-2 text-[10px] text-zinc-500 border-t border-zinc-900/60 pt-4">
               <Info className="w-3.5 h-3.5 text-zinc-650" />
-              <span>User Email: {viewingData.email || "anonymous"} • Session ID: {viewingData.sessionId || "none"}</span>
+              <span>
+                User Email: {viewingData.email || "anonymous"} • Session ID:{" "}
+                {viewingData.sessionId || "none"}
+              </span>
             </div>
 
             {/* Close action */}

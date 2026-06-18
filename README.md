@@ -20,14 +20,14 @@ Forget basic "formal" or "casual" settings. Make Me Sound features a deeply engi
 ### ⚡ Multi-Stream AI Engine
 
 - **Parallel Generation:** Depending on your subscription tier (Free, Silver, Gold), the engine streams 2 to 3 distinct variations of your text simultaneously using sequential stream merging.
-- **Sub-400ms Response:** Direct streaming APIs ensure your translations appear in real-time, instantly ready to copy.
+- **Sub-400ms Response:** Direct streaming APIs ensure your transformations appear in real-time, instantly ready to copy.
 - **Model Fallbacks:** Robust fallback architecture ensures high availability through OpenRouter.
 
 ### 🎨 Elegant Workspace & Dashboard
 
-- **Interactive Stacked Variations:** View translation results in a dynamic, 3D card deck layout that lets you seamlessly cycle through generated options.
+- **Interactive Stacked Variations:** View transformation results in a dynamic, 3D card deck layout that lets you seamlessly cycle through generated options.
 - **Keyboard Shortcuts Engine:** Power-user friendly with global hotkeys:
-  - `Ctrl/Cmd + Enter`: Submit translation
+  - `Ctrl/Cmd + Enter`: Submit transformation
   - `Ctrl/Cmd + N`: Start a new draft
   - `Ctrl/Cmd + K`: Focus search
   - `?`: Toggle shortcuts cheat-sheet
@@ -42,11 +42,11 @@ Forget basic "formal" or "casual" settings. Make Me Sound features a deeply engi
 
 - **Tiered Subscriptions (Lemonsqueezy):** Dynamic character and daily message limits depending on Free, Silver, or Gold plans.
 - **Upstash Redis Rate Limiting:** Advanced sliding-window rate limiters actively prevent API abuse.
-- **Streak Tracking Engine:** Gamified analytics that track your longest translation streaks, milestone days, and apply "streak freezes" to keep you motivated.
+- **Streak Tracking Engine:** Gamified analytics that track your longest transformation streaks, milestone days, and apply "streak freezes" to keep you motivated.
 
 ### 🗂️ Conversation Management
 
-- **Smart History & Auto-Save:** All translations sync to your account. Unfinished drafts are auto-saved locally.
+- **Smart History & Auto-Save:** All transformations sync to your account. Unfinished drafts are auto-saved locally.
 - **Soft Deletions:** Deleting a thread triggers an optimistic 5-second countdown with an "Undo" toast before permanent removal.
 
 ---

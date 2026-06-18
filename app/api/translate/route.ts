@@ -58,10 +58,8 @@ ${activeDirective}
 ## OUTPUT FORMAT
 - Return ONLY the rewritten message as plain text.
 - Do NOT include: quotation marks around the output, markdown formatting (headers, bold, italic, lists), introductory phrases ("Here's your message:", "Sure!"), explanatory commentary, or conversational responses.
-- Output must be a direct, clean drop-in replacement of the input text.${vocabularyPromptRules ? `\n\n## DICTIONARY\nThe following vocabulary rules are NON-NEGOTIABLE. These terms must be preserved, spelled, and used exactly as specified — they override any stylistic changes from the tone directive.${vocabularyPromptRules}` : ''}`;
+- Output must be a direct, clean drop-in replacement of the input text.${vocabularyPromptRules ? `\n\n## DICTIONARY\nThe following vocabulary rules are NON-NEGOTIABLE. These terms must be preserved, spelled, and used exactly as specified — they override any stylistic changes from the tone directive.${vocabularyPromptRules}` : ""}`;
 }
-
-
 
 function mergeStreamsSequentially(
   streams: ReadableStream<string>[],
@@ -160,7 +158,7 @@ export async function POST(request: Request) {
     const rateLimitResult = await checkRateLimit(user.id, tier);
     if (!rateLimitResult.allowed) {
       await trackEvent(
-        "translation.rate_limited",
+        "transformation.rate_limited",
         {
           tier,
           retryAfterMs: rateLimitResult.resetMs - Date.now(),
@@ -189,7 +187,7 @@ export async function POST(request: Request) {
             error: "rate_limit",
             limit: minuteLimit,
             tier,
-            message: `Rate limit exceeded. ${planLabel} plan allows ${minuteLimit} translations per minute.`,
+            message: `Rate limit exceeded. ${planLabel} plan allows ${minuteLimit} transformations per minute.`,
             upgradeUrl: "/pricing",
             retryAfterMs: rateLimitResult.resetMs - Date.now(),
           },
@@ -202,7 +200,7 @@ export async function POST(request: Request) {
     const maxChars = TIER_LIMITS[tier].maxCharsPerMessage;
     if (rawText.length > maxChars) {
       await trackEvent(
-        "translation.limit_hit",
+        "transformation.limit_hit",
         {
           limitType: "character_limit",
           tier,
@@ -226,9 +224,9 @@ export async function POST(request: Request) {
     }
 
     // 3. Daily limit check (Supabase)
-    const dailyLimit = TIER_LIMITS[tier].dailyTranslations;
+    const dailyLimit = TIER_LIMITS[tier].dailyTransformations;
 
-    // Count translations for the current user today (UTC)
+    // Count transformations for the current user today (UTC)
     // Join through conversations to filter by user_id for accurate per-user counting
     const { count: todayCount, error: countError } = await supabase
       .from("messages")
@@ -248,7 +246,7 @@ export async function POST(request: Request) {
 
     if (dailyLimit !== Infinity && (todayCount || 0) >= dailyLimit) {
       await trackEvent(
-        "translation.limit_hit",
+        "transformation.limit_hit",
         {
           limitType: "daily_limit",
           tier,
@@ -264,7 +262,7 @@ export async function POST(request: Request) {
           limit: dailyLimit,
           used: todayCount || 0,
           tier,
-          message: `Daily translation limit reached (${dailyLimit} messages) for the ${TIER_LIMITS[tier].label} tier.`,
+          message: `Daily transformation limit reached (${dailyLimit} messages) for the ${TIER_LIMITS[tier].label} tier.`,
           upgradeUrl: "/pricing",
         },
         { status: 429 },
@@ -319,7 +317,7 @@ export async function POST(request: Request) {
       }
     }
 
-    // Fetch user dictionary rules to apply during translation
+    // Fetch user dictionary rules to apply during transformation
     let vocabularyPromptRules = "";
     try {
       const { data: dictEntries } = await supabase
@@ -367,7 +365,10 @@ export async function POST(request: Request) {
 
     if (isSingleVariation) {
       // Generate a single variation (e.g. for "Generate More")
-      const systemPrompt = buildSystemPrompt(activeDirective, vocabularyPromptRules);
+      const systemPrompt = buildSystemPrompt(
+        activeDirective,
+        vocabularyPromptRules,
+      );
 
       const result = await streamText({
         model: client(modelName),
@@ -387,7 +388,7 @@ export async function POST(request: Request) {
                 variationIndex !== undefined ? variationIndex : 1,
             });
             await trackEvent(
-              "translation.completed",
+              "transformation.completed",
               {
                 tier,
                 tone: toneSetting,
@@ -411,7 +412,10 @@ export async function POST(request: Request) {
 
     // Default multi-output variation logic
     const parentMsgId = randomUUID();
-    const systemPrompt = buildSystemPrompt(activeDirective, vocabularyPromptRules);
+    const systemPrompt = buildSystemPrompt(
+      activeDirective,
+      vocabularyPromptRules,
+    );
 
     // Free/Silver get 2 variations (0.6, 0.8), Gold gets 3 variations (0.6, 0.8, 1.0)
     const runGoldVariation = tier === "gold";
@@ -435,7 +439,7 @@ export async function POST(request: Request) {
               parent_message_id: null,
             });
             await trackEvent(
-              "translation.completed",
+              "transformation.completed",
               {
                 tier,
                 tone: toneSetting,

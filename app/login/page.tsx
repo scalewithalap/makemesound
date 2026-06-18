@@ -13,9 +13,24 @@ import {
   Sparkles,
   Loader2,
   MessageSquare,
-  Facebook,
   ArrowLeft,
 } from "lucide-react";
+
+function FacebookIcon(props: React.ComponentProps<"svg">) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -36,7 +51,7 @@ export default function LoginPage() {
   const [resetEmail, setResetEmail] = useState("");
   const [resetState, resetAction, isResetPending] = useActionState(
     resetPassword,
-    null
+    null,
   );
 
   const handleSubmit = (e: React.SyntheticEvent) => {
@@ -299,7 +314,9 @@ export default function LoginPage() {
             type="submit"
             disabled={
               isPending ||
-              (activeTab === "signup" && password.length > 0 && !isPasswordValid(password))
+              (activeTab === "signup" &&
+                password.length > 0 &&
+                !isPasswordValid(password))
             }
             className="w-full h-11 font-black text-base mt-2"
           >
@@ -365,7 +382,7 @@ export default function LoginPage() {
             className="flex items-center justify-center h-10 text-blue-600 hover:text-blue-700"
             title="Sign in with Facebook"
           >
-            <Facebook className="w-5 h-5 fill-current shrink-0" />
+            <FacebookIcon className="w-5 h-5 fill-current shrink-0" />
           </Button>
 
           <Button

@@ -69,7 +69,7 @@ export default async function SettingsPage() {
   if (rawStreak) {
     const maxFreezes = tier === "gold" ? 3 : tier === "silver" ? 1 : 0;
 
-    // Calculate translations this week (last 7 days rolling)
+    // Calculate transformations this week (last 7 days rolling)
     const startOfLast7Days = new Date();
     startOfLast7Days.setDate(startOfLast7Days.getDate() - 7);
 
@@ -82,8 +82,10 @@ export default async function SettingsPage() {
       .eq("conversations.user_id", user.id)
       .gte("created_at", startOfLast7Days.toISOString());
 
-    const translationsThisWeek = thisWeekCount || 0;
-    const avgTranslationsPerDay = Number((translationsThisWeek / 7).toFixed(1));
+    const transformationsThisWeek = thisWeekCount || 0;
+    const avgTransformationsPerDay = Number(
+      (transformationsThisWeek / 7).toFixed(1),
+    );
 
     streakData = {
       currentStreak: rawStreak.newStreakCount,
@@ -91,8 +93,8 @@ export default async function SettingsPage() {
       freezeCount: rawStreak.freezeCount,
       totalActiveDays: rawStreak.totalActiveDays,
       maxFreezes,
-      translationsThisWeek,
-      avgTranslationsPerDay,
+      transformationsThisWeek,
+      avgTransformationsPerDay,
     };
   }
 
@@ -120,7 +122,7 @@ export default async function SettingsPage() {
       }))}
       emailPreferences={emailPreferences}
       dailyUsed={dailyUsed}
-      dailyLimit={limits.dailyTranslations}
+      dailyLimit={limits.dailyTransformations}
       maxChars={limits.maxCharsPerMessage}
       streakData={streakData}
     />

@@ -127,8 +127,8 @@ export default function EmailPreferencesModal({
                   Weekly Stats Digest
                 </span>
                 <span className="block text-[11px] text-zinc-400 leading-normal max-w-[240px]">
-                  Recap your translations count, favorite tones, templates, and
-                  streak freeze protections.
+                  Recap your transformations count, favorite tones, templates,
+                  and streak freeze protections.
                 </span>
               </div>
               <button

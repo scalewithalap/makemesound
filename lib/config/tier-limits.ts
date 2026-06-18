@@ -1,6 +1,6 @@
 export const TIER_LIMITS = {
   free: {
-    dailyTranslations: 3,
+    dailyTransformations: 3,
     maxCharsPerMessage: 1000,
     requestsPerMinute: 3,
     abuseThresholdPer5Min: 10,
@@ -8,7 +8,7 @@ export const TIER_LIMITS = {
     label: "Free",
   },
   silver: {
-    dailyTranslations: 30,
+    dailyTransformations: 30,
     maxCharsPerMessage: 5000,
     requestsPerMinute: 5,
     abuseThresholdPer5Min: 25,
@@ -16,7 +16,7 @@ export const TIER_LIMITS = {
     label: "Silver",
   },
   gold: {
-    dailyTranslations: Infinity,
+    dailyTransformations: Infinity,
     maxCharsPerMessage: 10000,
     requestsPerMinute: 30,
     abuseThresholdPer5Min: 50,

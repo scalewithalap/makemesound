@@ -96,7 +96,7 @@ export default function CheckoutSuccessPage() {
     {
       icon: ShieldCheck,
       title: "Increased Limits",
-      desc: "Enjoy higher daily translation quotas.",
+      desc: "Enjoy higher daily transformation quotas.",
     },
     {
       icon: Zap,

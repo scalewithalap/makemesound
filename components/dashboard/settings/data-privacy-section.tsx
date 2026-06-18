@@ -105,8 +105,8 @@ export default function DataPrivacySection() {
             </h4>
             <p className="text-[11px] text-muted-foreground font-bold leading-normal mt-1">
               Download a structured JSON file containing all your conversations,
-              message translation history, templates, favorites, streak history,
-              and profile data.
+              message transformation history, templates, favorites, streak
+              history, and profile data.
             </p>
           </div>
           <Button
@@ -161,7 +161,7 @@ export default function DataPrivacySection() {
                 className="space-y-4 animate-scale-up text-left"
               >
                 <div className="p-3 bg-rose-50 text-rose-650 border border-rose-200 text-[10px] font-bold rounded-lg leading-relaxed">
-                  ⚠️ This will delete your profile, translations history,
+                  ⚠️ This will delete your profile, transformations history,
                   templates, streaks, active subscriptions, and logins. There is
                   no way to recover this data.
                 </div>

@@ -85,7 +85,7 @@ export default function OnboardingWelcome({
         {
           word: userName || "User",
           category: "name",
-          preservation_note: "Always keep as-is during translations.",
+          preservation_note: "Always keep as-is during transformations.",
         },
         {
           word: "MakeMeSound",
@@ -362,7 +362,7 @@ export default function OnboardingWelcome({
             <p className="text-xs text-slate-500 dark:text-white/55 leading-relaxed font-semibold">
               Teach the AI your custom words (names, brands, slang, technical
               jargon). MakeMeSound will automatically preserve them intact
-              during tone translations!
+              during tone transformations!
             </p>
           </div>
         </div>

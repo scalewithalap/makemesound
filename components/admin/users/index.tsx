@@ -164,7 +164,7 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
             >
               <option value="newest">Registration (Newest)</option>
               <option value="oldest">Registration (Oldest)</option>
-              <option value="messages">Total Translations</option>
+              <option value="messages">Total Transformations</option>
               <option value="streak">Current Streak</option>
               <option value="longest_streak">Longest Streak</option>
               <option value="last_active">Last Active Date</option>
@@ -181,7 +181,7 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
               <tr className="border-b border-zinc-900 bg-zinc-950/60 text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
                 <th className="p-4 sm:p-5">User Profile</th>
                 <th className="p-4 sm:p-5">Plan Tier</th>
-                <th className="p-4 sm:p-5 text-center">Translations</th>
+                <th className="p-4 sm:p-5 text-center">Transformations</th>
                 <th className="p-4 sm:p-5 text-center">Current Streak</th>
                 <th className="p-4 sm:p-5">Last Activity</th>
                 <th className="p-4 sm:p-5">Registered</th>
@@ -229,7 +229,7 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
                         )}
                     </td>
 
-                    {/* Translations Count */}
+                    {/* Transformations Count */}
                     <td className="p-4 sm:p-5 text-center font-bold text-white">
                       <div className="flex items-center justify-center gap-1.5">
                         <MessageSquare className="w-3.5 h-3.5 text-zinc-500" />
@@ -389,8 +389,8 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
                 <ShieldAlert className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
                 <span>
                   <strong>Warning:</strong> Downgrading will reset daily
-                  translation limits and message length boundaries to Free plan
-                  quotas.
+                  transformation limits and message length boundaries to Free
+                  plan quotas.
                 </span>
               </div>
             )}

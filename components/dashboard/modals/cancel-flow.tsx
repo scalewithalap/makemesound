@@ -71,7 +71,7 @@ export default function CancelFlow({ isOpen, onClose, tier }: CancelFlowProps) {
         return {
           title: "You can pause your subscription for 1 month instead",
           description:
-            "Don't lose your translation history, streak records, templates, or favorites. Take a temporary billing break.",
+            "Don't lose your transformation history, streak records, templates, or favorites. Take a temporary billing break.",
           actionText: "Pause Subscription for 1 Month",
         };
       default:
@@ -146,7 +146,9 @@ export default function CancelFlow({ isOpen, onClose, tier }: CancelFlowProps) {
   const getTierBenefits = () => {
     const isGold = tier.toLowerCase() === "gold";
     return {
-      limit: isGold ? "Unlimited translations/day" : "30 translations/day",
+      limit: isGold
+        ? "Unlimited transformations/day"
+        : "30 transformations/day",
       model: isGold ? "Gold-tier AI models" : "Silver-tier AI models",
       freezes: isGold ? "3 streak freezes max" : "1 streak freeze max",
     };

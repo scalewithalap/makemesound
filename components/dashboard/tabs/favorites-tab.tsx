@@ -116,7 +116,7 @@ export default function FavoritesTab() {
           No favorites saved
         </h3>
         <p className="text-[10px] text-muted-foreground max-w-[200px] leading-relaxed font-semibold">
-          Heart ❤️ any translation output in the workspace to save it here.
+          Heart ❤️ any transformation output in the workspace to save it here.
         </p>
       </div>
     );

@@ -24,7 +24,7 @@ export default function KeyboardShortcuts() {
       // If user is typing, ignore other global shortcuts
       if (isInput) return;
 
-      // 3. Ctrl+N / Cmd+N -> New translation
+      // 3. Ctrl+N / Cmd+N -> New transformation
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "n") {
         e.preventDefault();
         router.push("/dashboard");

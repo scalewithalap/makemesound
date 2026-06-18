@@ -72,7 +72,7 @@ export async function POST(request: Request) {
 
     if (existing) {
       return NextResponse.json({
-        shareUrl: `/s/${existing.share_slug}`,
+        shareUrl: `/shared/${existing.share_slug}`,
         slug: existing.share_slug,
       });
     }
@@ -92,14 +92,12 @@ export async function POST(request: Request) {
       attempts++;
     }
     // Insert new share
-    const { error } = await supabase
-      .from("shared_outputs")
-      .insert({
-        user_id: user.id,
-        message_id: messageId,
-        share_slug: slug,
-        is_active: true,
-      });
+    const { error } = await supabase.from("shared_outputs").insert({
+      user_id: user.id,
+      message_id: messageId,
+      share_slug: slug,
+      is_active: true,
+    });
 
     if (error) {
       console.error("Error creating shared output:", error);
@@ -109,7 +107,7 @@ export async function POST(request: Request) {
     await trackEvent("share.created", { messageId, slug }, user.id);
 
     return NextResponse.json({
-      shareUrl: `/s/${slug}`,
+      shareUrl: `/shared/${slug}`,
       slug: slug,
     });
   } catch (err) {

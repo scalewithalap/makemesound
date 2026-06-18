@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Sparkles } from "lucide-react";
 import { WorkspaceInputForm } from "./workspace-input-form";
 
 const SUGGESTIONS = [
@@ -111,15 +111,16 @@ export function WorkspaceWelcome({
               <button
                 type="button"
                 onClick={() => setRawText(item.prompt)}
-                className={`w-full text-left py-2 px-3 hover:bg-muted/40 rounded-xl cursor-pointer transition-colors flex items-center select-none animate-fade-in-up ${delayClass}`}
+                className={`w-full py-3 cursor-pointer transition-colors flex items-center select-none animate-fade-in-up ${delayClass}`}
               >
-                <p className="text-[16px] text-muted-foreground font-medium">
+                <p className="text-[16px] text-muted-foreground hover:text-primary text-left leading-snug font-medium hover:font-semibold flex items-center justify-center gap-2.5">
+                  <Sparkles className="w-4.5 h-4.5" />
                   {item.prompt}
                 </p>
               </button>
               {index < SUGGESTIONS.length - 1 && (
                 <div
-                  className={`border-b border-border/30 my-1 animate-fade-in-up ${delayClass}`}
+                  className={`border-b border-border/90 my-1 animate-fade-in-up ${delayClass}`}
                 />
               )}
             </React.Fragment>

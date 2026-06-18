@@ -131,7 +131,7 @@ export default function PricingClient({
               <ul className="space-y-3.5 text-sm text-foreground/90 font-medium">
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>3 translations per day</span>
+                  <span>3 transformations per day</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
@@ -139,11 +139,11 @@ export default function PricingClient({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>3 translations per minute</span>
+                  <span>3 transformations per minute</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>Base translation quality</span>
+                  <span>Base transformation quality</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
@@ -207,7 +207,7 @@ export default function PricingClient({
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                   <span className="font-bold text-foreground">
-                    30 translations per day
+                    30 transformations per day
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -216,7 +216,7 @@ export default function PricingClient({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>10 translations per minute</span>
+                  <span>10 transformations per minute</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
@@ -297,7 +297,7 @@ export default function PricingClient({
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                   <span className="font-bold text-foreground">
-                    Unlimited translations
+                    Unlimited transformations
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -306,7 +306,7 @@ export default function PricingClient({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>30 translations per minute</span>
+                  <span>30 transformations per minute</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />

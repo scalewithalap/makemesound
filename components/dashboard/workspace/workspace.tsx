@@ -316,7 +316,7 @@ export default function Workspace({
     setCurrentMaxChars(maxChars);
   }, [dailyUsed, dailyLimit, maxChars]);
 
-  // Draft auto-save: restore on mount (only for new translation pages)
+  // Draft auto-save: restore on mount (only for new transformation pages)
   const draftRestoredRef = useRef(false);
   useEffect(() => {
     if (draftRestoredRef.current || initialConversationId) return;
@@ -344,7 +344,7 @@ export default function Workspace({
 
   // Draft auto-save: debounced save to localStorage
   useEffect(() => {
-    // Only save drafts on the new translation page (no conversation ID yet)
+    // Only save drafts on the new transformation page (no conversation ID yet)
     if (initialConversationId) return;
 
     const timer = setTimeout(() => {
@@ -681,7 +681,7 @@ export default function Workspace({
             [messageId]: data.slug,
           }));
 
-          const fullUrl = `${window.location.origin}/s/${data.slug}`;
+          const fullUrl = `${window.location.origin}/shared/${data.slug}`;
           await navigator.clipboard.writeText(fullUrl);
           showToast(`Share link copied to clipboard! 🔗`, "success");
         } else {
@@ -810,7 +810,7 @@ export default function Workspace({
         setConversationId(activeId);
       }
 
-      // Step 2: Request streaming translation from the edge API route
+      // Step 2: Request streaming transformation from the edge API route
       const response = await fetch("/api/translate", {
         method: "POST",
         headers: {
@@ -866,7 +866,7 @@ export default function Workspace({
 
         const errText = await response.text();
         throw new Error(
-          errText || "Error communicating with translation engine.",
+          errText || "Error communicating with transformation engine.",
         );
       }
 
@@ -952,14 +952,14 @@ export default function Workspace({
               type: "limit",
               message:
                 remaining === 0
-                  ? "⚠️ You have reached your daily translation limit today!"
-                  : `⚠️ Approaching daily limit: ${remaining} translation${remaining === 1 ? "" : "s"} remaining today.`,
+                  ? "⚠️ You have reached your daily transformation limit today!"
+                  : `⚠️ Approaching daily limit: ${remaining} transformation${remaining === 1 ? "" : "s"} remaining today.`,
             },
           }),
         );
       }
 
-      // Clear saved draft after successful translation
+      // Clear saved draft after successful transformation
       try {
         localStorage.removeItem("mms_draft");
       } catch {
@@ -977,7 +977,9 @@ export default function Workspace({
     } catch (err) {
       console.error(err);
       const message = err instanceof Error ? err.message : String(err);
-      setError(message || "An unexpected error occurred during translation.");
+      setError(
+        message || "An unexpected error occurred during transformation.",
+      );
       setIsStreaming(false);
       setStreamedOutput("");
     }
@@ -1052,37 +1054,25 @@ export default function Workspace({
   return (
     <div className="flex-1 flex flex-col justify-between min-h-screen relative bg-background">
       {/* Top Navigation Row */}
-      <div className="w-full bg-background/70 dark:bg-card/40 backdrop-blur-lg sticky top-0 z-20 border-b border-border/40 py-3 px-4 sm:py-4 sm:px-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <div className="w-full bg-background/70 dark:bg-card/40 backdrop-blur-lg sticky top-0 z-20 py-1.5 px-2 sm:py-3 sm:px-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         {/* Left Side */}
         <div className="flex items-center justify-between lg:justify-start gap-2.5 sm:gap-3 flex-wrap lg:flex-1 min-w-0">
           {/* Top Parent Tone Selection Dropdown */}
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-black text-muted-foreground uppercase tracking-wider">
+            <span className="text-md font-bold font-heading text-muted-foreground">
               Make Me Sound
             </span>
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setIsToneModalOpen(true)}
-                className="flex items-center gap-1.5 bg-card/65 dark:bg-card/30 hover:bg-muted text-foreground border border-border/40 font-bold text-[13px] py-2 px-4 rounded-lg transition-all cursor-pointer shadow-sm select-none"
+                className="flex items-center gap-1 text-foreground font-heading font-bold text-md cursor-pointer select-none"
               >
+                <span>{parentTone}</span>
                 <span className="text-sm select-none">
                   {TONE_PRESETS.find((g) => g.group === parentTone)?.emoji ||
                     "🎨"}
                 </span>
-                <span>{parentTone}</span>
-                <svg
-                  className="h-3.5 w-3.5 text-muted-foreground ml-0.5 shrink-0"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
-                    clipRule="evenodd"
-                  />
-                </svg>
               </button>
             </div>
           </div>

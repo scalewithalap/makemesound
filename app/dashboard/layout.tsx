@@ -93,16 +93,18 @@ export default async function DashboardLayout({
       })
       .eq("conversations.user_id", user.id)
       .gte("created_at", startOfLast7Days.toISOString());
-    const translationsThisWeek = thisWeekCount || 0;
-    const avgTranslationsPerDay = Number((translationsThisWeek / 7).toFixed(1));
+    const transformationsThisWeek = thisWeekCount || 0;
+    const avgTransformationsPerDay = Number(
+      (transformationsThisWeek / 7).toFixed(1),
+    );
     streakData = {
       currentStreak: rawStreak.newStreakCount,
       longestStreak: rawStreak.longestStreak,
       freezeCount: rawStreak.freezeCount,
       totalActiveDays: rawStreak.totalActiveDays,
       maxFreezes,
-      translationsThisWeek,
-      avgTranslationsPerDay,
+      transformationsThisWeek,
+      avgTransformationsPerDay,
     };
   }
 
@@ -117,7 +119,7 @@ export default async function DashboardLayout({
         tier={tier}
         conversations={conversations || []}
         dailyUsed={dailyUsed}
-        dailyLimit={limits.dailyTranslations}
+        dailyLimit={limits.dailyTransformations}
         maxChars={limits.maxCharsPerMessage}
         streakData={streakData}
       >

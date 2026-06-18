@@ -12,7 +12,7 @@ export default function PricingPreview() {
       period: "forever",
       description: "Test out standard voice tones and basic drafts.",
       features: [
-        "3 translations per day",
+        "3 transformations per day",
         "500 characters per message",
         "6 standard voice tones",
         "Saved history",
@@ -28,7 +28,7 @@ export default function PricingPreview() {
       period: "/month",
       description: "Great for active writers and communication pros.",
       features: [
-        "30 translations per day",
+        "30 transformations per day",
         "2,000 characters per message",
         "Premium AI models (DeepSeek)",
         "High-speed generation",
@@ -45,7 +45,7 @@ export default function PricingPreview() {
       period: "/month",
       description: "Unlimited capabilities for power users and creators.",
       features: [
-        "Unlimited translations",
+        "Unlimited transformations",
         "10,000 characters per message",
         "Ultra AI models",
         "Instant zero-queue speed",
@@ -67,7 +67,8 @@ export default function PricingPreview() {
             Simple, transparent pricing
           </h2>
           <p className="text-muted-foreground text-lg font-medium">
-            Unlock the full potential of AI tone transformation. Choose a plan that matches your workflow.
+            Unlock the full potential of AI tone transformation. Choose a plan
+            that matches your workflow.
           </p>
         </div>
 
@@ -78,7 +79,9 @@ export default function PricingPreview() {
               key={tier.name}
               className={cn(
                 "p-8 glass-card flex flex-col justify-between relative group hover:scale-[1.005] transition-all duration-300",
-                tier.popular ? "border-primary/50 shadow-lg shadow-primary/5 scale-[1.015] md:scale-[1.03] bg-card/80 dark:bg-card/45" : "border-border/40"
+                tier.popular
+                  ? "border-primary/50 shadow-lg shadow-primary/5 scale-[1.015] md:scale-[1.03] bg-card/80 dark:bg-card/45"
+                  : "border-border/40",
               )}
             >
               {tier.popular && (
@@ -86,14 +89,18 @@ export default function PricingPreview() {
                   Most Popular
                 </span>
               )}
-              
+
               <div>
                 <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest block mb-2">
                   {tier.name}
                 </span>
                 <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-3xl font-black text-foreground">{tier.price}</span>
-                  <span className="text-muted-foreground text-xs font-semibold">{tier.period}</span>
+                  <span className="text-3xl font-black text-foreground">
+                    {tier.price}
+                  </span>
+                  <span className="text-muted-foreground text-xs font-semibold">
+                    {tier.period}
+                  </span>
                 </div>
                 <p className="text-muted-foreground text-sm font-semibold leading-relaxed mb-6">
                   {tier.description}
@@ -115,8 +122,10 @@ export default function PricingPreview() {
                 <Link
                   href={tier.href}
                   className={cn(
-                    buttonVariants({ variant: tier.popular ? "default" : "outline" }),
-                    "w-full font-bold"
+                    buttonVariants({
+                      variant: tier.popular ? "default" : "outline",
+                    }),
+                    "w-full font-bold",
                   )}
                 >
                   {tier.cta}
@@ -132,7 +141,9 @@ export default function PricingPreview() {
             href="/pricing"
             className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:text-primary/80 transition-colors"
           >
-            <span>View detailed feature comparison, yearly & lifetime plans</span>
+            <span>
+              View detailed feature comparison, yearly & lifetime plans
+            </span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>

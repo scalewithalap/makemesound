@@ -1,6 +1,6 @@
 -- Phase 2: Engagement & Stickiness
 -- Table: favorites
--- Stores user-favorited translation outputs for quick access
+-- Stores user-favorited transformation outputs for quick access
 
 CREATE TABLE IF NOT EXISTS public.favorites (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,

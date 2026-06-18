@@ -202,7 +202,7 @@ export default function DashboardLayoutClient({
                 )}
               >
                 <Plus className="w-4 h-4" />
-                New Translation
+                New Transformation
               </Link>
             )}
           </div>

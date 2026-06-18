@@ -28,7 +28,7 @@ export async function initiateConversation(rawText: string) {
   }
 
   // Fallback title
-  let title = "New Translation";
+  let title = "New Transformation";
 
   // Generate a short 2-4 word title using OpenRouter
   try {

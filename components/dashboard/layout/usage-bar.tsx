@@ -27,7 +27,7 @@ export default function UsageBar({
   // Determine indicator color using solid Neo-Brutalist colors
   let barColor = "bg-emerald-500";
   let textColor = "text-emerald-600 dark:text-emerald-400";
-  
+
   if (!isInfinite) {
     if (percentage > 80) {
       barColor = "bg-rose-500 animate-pulse";
@@ -46,15 +46,20 @@ export default function UsageBar({
     <div className="bg-card border border-border rounded-xl p-3 text-xs text-foreground shadow-neo-sm hover:shadow-neo transition-all duration-200 flex flex-col gap-2.5">
       {/* Top Row: Today Usage Label & Streak Badge */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5" title={`${tier.charAt(0).toUpperCase() + tier.slice(1)} plan daily translations usage`}>
+        <div
+          className="flex items-center gap-1.5"
+          title={`${tier.charAt(0).toUpperCase() + tier.slice(1)} plan daily transformations usage`}
+        >
           <span className="font-extrabold text-foreground/80 tracking-wider uppercase text-[10px]">
             Today:
           </span>
-          <span className={`font-mono font-bold leading-none text-[11px] ${textColor}`}>
+          <span
+            className={`font-mono font-bold leading-none text-[11px] ${textColor}`}
+          >
             {limitLabel}
           </span>
         </div>
-        
+
         {/* StreakBadge */}
         <div className="shrink-0">
           <StreakBadge initialStreakData={streakData} />
@@ -75,9 +80,7 @@ export default function UsageBar({
       <div className="flex items-center justify-between text-[10px] text-muted-foreground font-semibold pt-1.5 border-t border-border/10">
         <div className="flex items-center gap-1">
           <Info className="w-3.5 h-3.5 text-muted-foreground/80 shrink-0" />
-          <span>
-            {charLabel} char limit
-          </span>
+          <span>{charLabel} char limit</span>
         </div>
         <span className="capitalize text-[9px] font-black px-1.5 py-0.5 rounded-md bg-muted border border-border text-foreground tracking-wide">
           {tier}

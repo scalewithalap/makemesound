@@ -5,8 +5,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const metadata = {
-  title: `About Us | ${process.env.NEXT_PUBLIC_APP_NAME || "MakeMeSound"}`,
-  description: "Learn about the mission, vision, and team behind the ultimate tone translation tool.",
+  title: `About Us - ${process.env.NEXT_PUBLIC_APP_NAME}`,
+  description:
+    "Learn about the mission, vision, and team behind the ultimate tone transformation tool.",
 };
 
 export default function AboutPage() {
@@ -14,20 +15,26 @@ export default function AboutPage() {
     {
       icon: Target,
       title: "Contextual Clarity",
-      description: "We believe communication shouldn't get lost in translation. Our goal is to align your intent with the perfect delivery style.",
-      colorClass: "bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400 border-blue-100 dark:border-blue-900/50",
+      description:
+        "We believe communication shouldn't get lost in transformation. Our goal is to align your intent with the perfect delivery style.",
+      colorClass:
+        "bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400 border-blue-100 dark:border-blue-900/50",
     },
     {
       icon: Shield,
       title: "Privacy First",
-      description: "We enforce strict data isolation policies. Your drafts, context, and message logs remain private to you.",
-      colorClass: "bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/50",
+      description:
+        "We enforce strict data isolation policies. Your drafts, context, and message logs remain private to you.",
+      colorClass:
+        "bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/50",
     },
     {
       icon: Zap,
       title: "Frictionless Speed",
-      description: "Writing copilots should accelerate your flow, not slow you down. Our streaming architecture returns results instantly.",
-      colorClass: "bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 border-amber-100 dark:border-amber-900/50",
+      description:
+        "Writing copilots should accelerate your flow, not slow you down. Our streaming architecture returns results instantly.",
+      colorClass:
+        "bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 border-amber-100 dark:border-amber-900/50",
     },
   ];
 
@@ -35,7 +42,7 @@ export default function AboutPage() {
     <div className="relative min-h-screen bg-background text-foreground font-sans overflow-hidden transition-colors duration-200 py-16 md:py-24">
       {/* Background glow details */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[400px] bg-linear-to-b from-primary/5 via-primary/0 to-transparent blur-[120px] pointer-events-none" />
-      
+
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Intro */}
         <div className="text-center mb-16">
@@ -48,17 +55,27 @@ export default function AboutPage() {
             perfect tone, every time
           </h1>
           <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed font-medium">
-            MakeMeSound was born out of a simple problem: digital communication is hard. It's easy for raw drafts, emails, or slack messages to sound too harsh, overly eager, or slightly off. We built a platform that lets you align style with intent instantly.
+            MakeMeSound was born out of a simple problem: digital communication
+            is hard. It's easy for raw drafts, emails, or slack messages to
+            sound too harsh, overly eager, or slightly off. We built a platform
+            that lets you align style with intent instantly.
           </p>
         </div>
 
         {/* Narrative / Mission */}
         <div className="prose prose-neutral dark:prose-invert max-w-none mb-16 border-y border-border/60 py-12 space-y-6 text-foreground/80 font-medium">
           <p className="text-base sm:text-lg leading-relaxed">
-            Digital workspaces demand massive context switching. You might need to draft a professional update to an executive, joke with a coworker, write a warm, romantic letter, or state a firm boundary to a client all in the same hour. Standard AI assistants require lengthy prompts and yield inconsistent styles.
+            Digital workspaces demand massive context switching. You might need
+            to draft a professional update to an executive, joke with a
+            coworker, write a warm, romantic letter, or state a firm boundary to
+            a client all in the same hour. Standard AI assistants require
+            lengthy prompts and yield inconsistent styles.
           </p>
           <p className="text-base sm:text-lg leading-relaxed">
-            By engineering specialized presets and streaming pipelines, MakeMeSound acts as an instant contextual overlay. It is a tool built for professionals who want clean writing without having to spend minutes editing and polishing every draft.
+            By engineering specialized presets and streaming pipelines,
+            MakeMeSound acts as an instant contextual overlay. It is a tool
+            built for professionals who want clean writing without having to
+            spend minutes editing and polishing every draft.
           </p>
         </div>
 
@@ -71,8 +88,13 @@ export default function AboutPage() {
             {values.map((v, i) => {
               const Icon = v.icon;
               return (
-                <Card key={i} className="p-6 bg-card flex flex-col items-start hover:scale-[1.01] transition-transform duration-200 border-border/60">
-                  <div className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${v.colorClass}`}>
+                <Card
+                  key={i}
+                  className="p-6 bg-card flex flex-col items-start hover:scale-[1.01] transition-transform duration-200 border-border/60"
+                >
+                  <div
+                    className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${v.colorClass}`}
+                  >
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-extrabold text-lg text-foreground mb-2">
@@ -94,14 +116,15 @@ export default function AboutPage() {
             Ready to rewrite your first message?
           </h3>
           <p className="text-muted-foreground text-sm font-semibold mb-6 max-w-md mx-auto">
-            Get started for free today and experience the speed of instant tone transformation.
+            Get started for free today and experience the speed of instant tone
+            transformation.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/login"
               className={cn(
                 buttonVariants({ variant: "default" }),
-                "w-full sm:w-auto font-bold shadow-md hover:scale-[1.02] transition-transform"
+                "w-full sm:w-auto font-bold shadow-md hover:scale-[1.02] transition-transform",
               )}
             >
               Get Started - It's Free
@@ -110,7 +133,7 @@ export default function AboutPage() {
               href="/pricing"
               className={cn(
                 buttonVariants({ variant: "outline" }),
-                "w-full sm:w-auto font-bold hover:scale-[1.02] transition-transform"
+                "w-full sm:w-auto font-bold hover:scale-[1.02] transition-transform",
               )}
             >
               View Pricing

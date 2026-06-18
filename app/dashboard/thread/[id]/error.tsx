@@ -31,8 +31,9 @@ export default function ConversationError({
             Couldn&apos;t load this conversation
           </h2>
           <p className="text-sm text-muted-foreground font-semibold leading-relaxed">
-            There was a problem loading this translation history. The
-            conversation may have been deleted or there&apos;s a temporary issue.
+            There was a problem loading this transformation history. The
+            conversation may have been deleted or there&apos;s a temporary
+            issue.
           </p>
           {error.digest && (
             <p className="text-[10px] text-muted-foreground/60 font-mono mt-2">
@@ -54,7 +55,7 @@ export default function ConversationError({
             href="/dashboard"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "w-full flex items-center justify-center gap-2 font-bold"
+              "w-full flex items-center justify-center gap-2 font-bold",
             )}
           >
             <ArrowLeft className="w-4 h-4" />

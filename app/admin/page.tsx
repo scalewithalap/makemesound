@@ -433,7 +433,7 @@ export default async function AdminDashboardPage() {
               })
             ) : (
               <p className="text-xs text-zinc-550 py-4 text-center">
-                No translations recorded in the last 30 days.
+                No messages recorded in the last 30 days.
               </p>
             )}
           </div>

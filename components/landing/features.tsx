@@ -1,5 +1,16 @@
 import { Card } from "@/components/ui/card";
-import { Zap, ShieldCheck, History, Sparkles, MessageCircle, RefreshCw, Smile, Heart, Flame, Briefcase } from "lucide-react";
+import {
+  Zap,
+  ShieldCheck,
+  History,
+  Sparkles,
+  MessageCircle,
+  RefreshCw,
+  Smile,
+  Heart,
+  Flame,
+  Briefcase,
+} from "lucide-react";
 
 export default function FeaturesBento() {
   return (
@@ -11,7 +22,8 @@ export default function FeaturesBento() {
             Transform communication without the friction
           </h2>
           <p className="text-muted-foreground text-lg font-medium">
-            Explore premium features designed to give you instant control over your voice, style, and history.
+            Explore premium features designed to give you instant control over
+            your voice, style, and history.
           </p>
         </div>
 
@@ -28,10 +40,12 @@ export default function FeaturesBento() {
                 6 Tailored Tone Adjustments
               </h3>
               <p className="text-muted-foreground font-medium leading-relaxed max-w-lg mb-6 text-sm">
-                Pivot your writing from angry to polite, romantic to flirty, or casual to professional instantly. Hand-crafted presets deliver precise linguistic nuances matching your target style.
+                Pivot your writing from angry to polite, romantic to flirty, or
+                casual to professional instantly. Hand-crafted presets deliver
+                precise linguistic nuances matching your target style.
               </p>
             </div>
-            
+
             {/* Interactive tone tags preview */}
             <div className="flex flex-wrap gap-2.5 pt-4">
               {[
@@ -66,7 +80,9 @@ export default function FeaturesBento() {
                 Instant Processing
               </h3>
               <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
-                Experience ultra-fast text transformations. Direct streaming APIs return your customized draft in real time so you can copy and send without waiting.
+                Experience ultra-fast text transformations. Direct streaming
+                APIs return your customized draft in real time so you can copy
+                and send without waiting.
               </p>
             </div>
             <div className="pt-6 flex items-center gap-2 text-xs font-bold text-amber-600 dark:text-amber-400">
@@ -85,7 +101,9 @@ export default function FeaturesBento() {
                 Full Message History
               </h3>
               <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
-                All transformations are synced automatically to your account. Access prior drafts, see variations, search contents, and copy past styles anytime from any device.
+                All transformations are synced automatically to your account.
+                Access prior drafts, see variations, search contents, and copy
+                past styles anytime from any device.
               </p>
             </div>
             <div className="pt-6 border-t border-border/40">
@@ -107,12 +125,19 @@ export default function FeaturesBento() {
                 Privacy-First Storage
               </h3>
               <p className="text-muted-foreground font-medium leading-relaxed max-w-lg text-sm">
-                Your data is fully secure. We leverage advanced Row Level Security (RLS) policies with Supabase DB. This guarantees your private drafts and translations remain exclusively yours and are never shared or sold.
+                Your data is fully secure. We leverage advanced Row Level
+                Security (RLS) policies with Supabase DB. This guarantees your
+                private drafts and transformations remain exclusively yours and
+                are never shared or sold.
               </p>
             </div>
             <div className="pt-6 flex items-center gap-4 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200/30 dark:border-emerald-900/20">Supabase Secured</span>
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200/30 dark:border-emerald-900/20">Row Level Security</span>
+              <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200/30 dark:border-emerald-900/20">
+                Supabase Secured
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200/30 dark:border-emerald-900/20">
+                Row Level Security
+              </span>
             </div>
           </Card>
         </div>

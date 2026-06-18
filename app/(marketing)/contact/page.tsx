@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Mail, MessageSquare, Clock, ShieldCheck } from "lucide-react";
 
 export const metadata = {
-  title: `Contact Us | ${process.env.NEXT_PUBLIC_APP_NAME || "MakeMeSound"}`,
+  title: `Contact Us - ${process.env.NEXT_PUBLIC_APP_NAME}`,
   description:
     "Get in touch with the MakeMeSound support team for billing, feedback, or feature requests.",
 };

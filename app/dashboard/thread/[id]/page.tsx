@@ -23,12 +23,12 @@ export async function generateMetadata({ params }: PageProps) {
       title: data?.title
         ? `${data.title} - ${process.env.NEXT_PUBLIC_APP_NAME}`
         : `Conversation - ${process.env.NEXT_PUBLIC_APP_NAME}`,
-      description: "View and continue your translation history.",
+      description: "View and continue your transformation history.",
     };
   } catch {
     return {
       title: `Conversation - ${process.env.NEXT_PUBLIC_APP_NAME}`,
-      description: "View and continue your translation history.",
+      description: "View and continue your transformation history.",
     };
   }
 }
@@ -88,7 +88,8 @@ export default async function ConversationPage({ params }: PageProps) {
   } else {
     const displayEmail = user.email || "User";
     const displayName = displayEmail.split("@")[0];
-    capitalizedName = displayName.charAt(0).toUpperCase() + displayName.slice(1);
+    capitalizedName =
+      displayName.charAt(0).toUpperCase() + displayName.slice(1);
   }
 
   // Get today's usage (UTC)
@@ -114,7 +115,7 @@ export default async function ConversationPage({ params }: PageProps) {
   if (rawStreak) {
     const maxFreezes = tier === "gold" ? 3 : tier === "silver" ? 1 : 0;
 
-    // Calculate translations this week (last 7 days rolling)
+    // Calculate transformations this week (last 7 days rolling)
     const startOfLast7Days = new Date();
     startOfLast7Days.setDate(startOfLast7Days.getDate() - 7);
 
@@ -127,8 +128,10 @@ export default async function ConversationPage({ params }: PageProps) {
       .eq("conversations.user_id", user.id)
       .gte("created_at", startOfLast7Days.toISOString());
 
-    const translationsThisWeek = thisWeekCount || 0;
-    const avgTranslationsPerDay = Number((translationsThisWeek / 7).toFixed(1));
+    const transformationsThisWeek = thisWeekCount || 0;
+    const avgTransformationsPerDay = Number(
+      (transformationsThisWeek / 7).toFixed(1),
+    );
 
     streakData = {
       currentStreak: rawStreak.newStreakCount,
@@ -136,8 +139,8 @@ export default async function ConversationPage({ params }: PageProps) {
       freezeCount: rawStreak.freezeCount,
       totalActiveDays: rawStreak.totalActiveDays,
       maxFreezes,
-      translationsThisWeek,
-      avgTranslationsPerDay,
+      transformationsThisWeek,
+      avgTransformationsPerDay,
     };
   }
 
@@ -148,7 +151,7 @@ export default async function ConversationPage({ params }: PageProps) {
       userName={capitalizedName}
       subscriptionTier={subscriptionTier}
       dailyUsed={dailyUsed}
-      dailyLimit={limits.dailyTranslations}
+      dailyLimit={limits.dailyTransformations}
       maxChars={limits.maxCharsPerMessage}
       streakData={streakData}
     />

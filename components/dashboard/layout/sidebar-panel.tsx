@@ -362,7 +362,7 @@ export default function SidebarPanel({
                   const isActive = pathname === `/dashboard/thread/${conv.id}`;
                   const isEditing = editingId === conv.id;
 
-                  // Mobile Swipe Translation
+                  // Mobile Swipe Transformation
                   const offset =
                     swipeOffset[conv.id] ||
                     (activeSwipedId === conv.id ? -70 : 0);
@@ -480,7 +480,7 @@ export default function SidebarPanel({
               ) : (
                 <div className="flex flex-col items-center justify-center py-12 px-4 text-center select-none">
                   <p className="text-muted-foreground text-xs font-bold uppercase tracking-wider">
-                    No translation history yet
+                    No transformation history yet
                   </p>
                 </div>
               )}

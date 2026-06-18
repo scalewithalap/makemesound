@@ -1,5 +1,7 @@
 import { createAdmin } from "@/lib/db/supabase";
-import AnalyticsClient, { type LoggedEvent } from "@/components/admin/analytics";
+import AnalyticsClient, {
+  type LoggedEvent,
+} from "@/components/admin/analytics";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +21,7 @@ export default async function AdminAnalyticsPage() {
 
   // 2. Resolve user emails for all unique user IDs
   const userIds = Array.from(
-    new Set((events || []).map((e) => e.user_id).filter(Boolean))
+    new Set((events || []).map((e) => e.user_id).filter(Boolean)),
   );
 
   const emailMap: Record<string, string> = {};
@@ -58,7 +60,8 @@ export default async function AdminAnalyticsPage() {
           Live Events Feed
         </h1>
         <p className="text-zinc-400 text-xs mt-1">
-          Monitor raw application event triggers, checkout flows, translation sessions, and streak counts in real-time.
+          Monitor raw application event triggers, checkout flows, transformation
+          sessions, and streak counts in real-time.
         </p>
       </div>
 

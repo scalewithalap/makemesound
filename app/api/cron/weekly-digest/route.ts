@@ -15,7 +15,7 @@ async function handleCron(request: Request) {
     const { searchParams } = new URL(request.url);
     const querySecret = searchParams.get("secret");
     const authHeader = request.headers.get("Authorization");
-    
+
     let token = "";
     if (authHeader && authHeader.startsWith("Bearer ")) {
       token = authHeader.substring(7);
@@ -25,7 +25,10 @@ async function handleCron(request: Request) {
 
     if (!cronSecret) {
       console.error("CRON_SECRET environment variable is not configured.");
-      return NextResponse.json({ error: "Configuration error" }, { status: 500 });
+      return NextResponse.json(
+        { error: "Configuration error" },
+        { status: 500 },
+      );
     }
 
     // Verify token
@@ -70,10 +73,13 @@ async function handleCron(request: Request) {
         .eq("user_id", userId)
         .maybeSingle();
 
-      // Count total translations (messages) in the last 7 days
+      // Count total transformations (messages) in the last 7 days
       const { count: msgCount } = await supabase
         .from("messages")
-        .select("id, conversations!inner(user_id)", { count: "exact", head: true })
+        .select("id, conversations!inner(user_id)", {
+          count: "exact",
+          head: true,
+        })
         .eq("conversations.user_id", userId)
         .gte("created_at", startOfLast7DaysIso);
 
@@ -116,19 +122,19 @@ async function handleCron(request: Request) {
         .eq("user_id", userId)
         .gte("created_at", startOfLast7DaysIso);
 
-      // Count translation limit hits from analytics_events in the last 7 days
+      // Count transformation limit hits from analytics_events in the last 7 days
       const { count: limitHitsCount } = await supabase
         .from("analytics_events")
         .select("id", { count: "exact", head: true })
         .eq("user_id", userId)
-        .eq("event_type", "translation.limit_hit")
+        .eq("event_type", "transformation.limit_hit")
         .gte("created_at", startOfLast7DaysIso);
 
       const digestData: WeeklyDigestData = {
         userId,
         userEmail: profile.email,
         userName: profile.email.split("@")[0],
-        totalTranslations: msgCount || 0,
+        totalTransformations: msgCount || 0,
         streakDays: streak?.current_streak || 0,
         longestStreak: streak?.longest_streak || 0,
         mostUsedTone: mostUsedTone || "Polite",
@@ -143,7 +149,11 @@ async function handleCron(request: Request) {
         results.push({ email: profile.email, success: true });
       } catch (err) {
         console.error(`Failed to send digest to ${profile.email}:`, err);
-        results.push({ email: profile.email, success: false, error: String(err) });
+        results.push({
+          email: profile.email,
+          success: false,
+          error: String(err),
+        });
       }
     }
 
@@ -152,7 +162,7 @@ async function handleCron(request: Request) {
     console.error("Weekly digest cron error:", err);
     return NextResponse.json(
       { error: err instanceof Error ? err.message : String(err) },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

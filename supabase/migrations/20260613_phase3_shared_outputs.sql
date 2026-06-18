@@ -1,6 +1,6 @@
 -- Phase 3: Growth & Virality
 -- Table: shared_outputs
--- Tracks publicly shared translation outputs with unique slugs and view counts
+-- Tracks publicly shared transformation outputs with unique slugs and view counts
 
 CREATE TABLE IF NOT EXISTS public.shared_outputs (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,

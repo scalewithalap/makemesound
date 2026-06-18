@@ -51,20 +51,20 @@ export default function UsageBillingSection({
 
   const features = {
     free: [
-      "10 translations daily",
+      "10 transformations daily",
       "500 character limit",
       "Standard AI voice models",
       "Email Support",
     ],
     silver: [
-      "50 translations daily",
+      "50 transformations daily",
       "2,000 character limit",
       "Advanced AI voice models",
       "Priority Support",
       "1 Streak Freeze protection",
     ],
     gold: [
-      "Unlimited translations daily",
+      "Unlimited transformations daily",
       "10,000 character limit",
       "Premium AI voice models",
       "Dedicated support channel",
@@ -80,12 +80,10 @@ export default function UsageBillingSection({
   return (
     <div className="space-y-6">
       <div className="border-b-2 border-border pb-4">
-        <h3 className="text-lg font-black text-foreground">
-          Usage & Billing
-        </h3>
+        <h3 className="text-lg font-black text-foreground">Usage & Billing</h3>
         <p className="text-xs text-muted-foreground font-semibold">
-          Monitor your translations quotas, view streak performance, and manage
-          your billing settings.
+          Monitor your transformations quotas, view streak performance, and
+          manage your billing settings.
         </p>
       </div>
 
@@ -166,7 +164,7 @@ export default function UsageBillingSection({
             </span>
             <div className="space-y-1.5">
               <div className="flex justify-between items-baseline text-xs font-black uppercase text-foreground">
-                <span>Daily Translations</span>
+                <span>Daily Transformations</span>
                 <span className="font-mono text-sm">
                   {isInfinite ? "Unlimited" : `${dailyUsed} / ${dailyLimit}`}
                 </span>
@@ -191,7 +189,7 @@ export default function UsageBillingSection({
               <Info className="w-3.5 h-3.5 shrink-0 text-muted-foreground/60" />
               <span>
                 {isInfinite
-                  ? "You have unlimited translations on the Gold plan."
+                  ? "You have unlimited transformations on the Gold plan."
                   : `Limit resets daily at midnight UTC (${resetTime || "UTC 00:00"}).`}
               </span>
             </div>
@@ -234,7 +232,7 @@ export default function UsageBillingSection({
                 Streak Analytics
               </h4>
               <p className="text-[10px] text-muted-foreground font-bold">
-                Consistency is key to mastering your translations.
+                Consistency is key to mastering your transformations.
               </p>
             </div>
           </div>
@@ -276,18 +274,18 @@ export default function UsageBillingSection({
             </div>
           </div>
 
-          {streakData.translationsThisWeek !== undefined && (
+          {streakData.transformationsThisWeek !== undefined && (
             <div className="bg-muted/30 border border-border/40 p-3 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
               <div className="text-[11px] font-bold text-muted-foreground">
-                Translations this week (rolling 7d):{" "}
+                Transformations this week (rolling 7d):{" "}
                 <span className="text-foreground font-black font-mono">
-                  {streakData.translationsThisWeek}
+                  {streakData.transformationsThisWeek}
                 </span>
               </div>
               <div className="text-[11px] font-bold text-muted-foreground">
-                Daily translation average:{" "}
+                Daily transformation average:{" "}
                 <span className="text-foreground font-black font-mono">
-                  {streakData.avgTranslationsPerDay}/day
+                  {streakData.avgTransformationsPerDay}/day
                 </span>
               </div>
             </div>

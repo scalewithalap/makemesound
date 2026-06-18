@@ -17,7 +17,7 @@ export default function ShortcutsModal() {
 
     window.addEventListener("toggle-shortcuts", handleToggle);
     window.addEventListener("close-shortcuts", handleClose);
-    
+
     return () => {
       window.removeEventListener("toggle-shortcuts", handleToggle);
       window.removeEventListener("close-shortcuts", handleClose);
@@ -41,8 +41,8 @@ export default function ShortcutsModal() {
   if (!isOpen) return null;
 
   const shortcutList = [
-    { keys: ["Ctrl", "Enter"], desc: "Submit translation" },
-    { keys: ["Ctrl", "N"], desc: "New translation (Go to dashboard)" },
+    { keys: ["Ctrl", "Enter"], desc: "Submit transformation" },
+    { keys: ["Ctrl", "N"], desc: "New transformation (Go to dashboard)" },
     { keys: ["Ctrl", "K"], desc: "Focus search in sidebar" },
     { keys: ["Escape"], desc: "Close modal / Cancel editing" },
     { keys: ["?"], desc: "Toggle keyboard shortcuts help" },
@@ -76,7 +76,7 @@ export default function ShortcutsModal() {
               Keyboard Shortcuts
             </h3>
             <p className="text-[10px] text-muted-foreground font-bold">
-              Speed up your translation workflow with hotkeys.
+              Speed up your transformation workflow with hotkeys.
             </p>
           </div>
         </div>
@@ -92,7 +92,11 @@ export default function ShortcutsModal() {
               <div className="flex items-center gap-1">
                 {sc.keys.map((k, kIdx) => (
                   <React.Fragment key={kIdx}>
-                    {kIdx > 0 && <span className="text-muted-foreground/60 text-[10px]">+</span>}
+                    {kIdx > 0 && (
+                      <span className="text-muted-foreground/60 text-[10px]">
+                        +
+                      </span>
+                    )}
                     <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded font-mono text-[9px] shadow-3xs">
                       {k}
                     </kbd>

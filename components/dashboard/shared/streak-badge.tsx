@@ -11,8 +11,8 @@ export interface StreakData {
   freezeCount: number;
   totalActiveDays: number;
   maxFreezes: number;
-  translationsThisWeek?: number;
-  avgTranslationsPerDay?: number;
+  transformationsThisWeek?: number;
+  avgTransformationsPerDay?: number;
 }
 
 interface StreakBadgeProps {
@@ -78,8 +78,8 @@ export default function StreakBadge({ initialStreakData }: StreakBadgeProps) {
         freezeCount: data.freezeCount,
         totalActiveDays: data.totalActiveDays,
         maxFreezes: streak.maxFreezes,
-        translationsThisWeek: streak.translationsThisWeek,
-        avgTranslationsPerDay: streak.avgTranslationsPerDay,
+        transformationsThisWeek: streak.transformationsThisWeek,
+        avgTransformationsPerDay: streak.avgTransformationsPerDay,
       });
 
       showToast("❄️ Streak freeze successfully applied!", "success");
@@ -169,18 +169,18 @@ export default function StreakBadge({ initialStreakData }: StreakBadgeProps) {
                 {streak.freezeCount}/{streak.maxFreezes}
               </span>
             </div>
-            {streak.translationsThisWeek !== undefined && (
+            {streak.transformationsThisWeek !== undefined && (
               <div className="border-t border-border/30 pt-2 mt-1 space-y-2">
                 <div className="flex justify-between">
                   <span>This Week</span>
                   <span className="font-bold text-foreground font-mono">
-                    {streak.translationsThisWeek} translations
+                    {streak.transformationsThisWeek} transformations
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Daily Average</span>
                   <span className="font-bold text-foreground font-mono">
-                    {streak.avgTranslationsPerDay}/day
+                    {streak.avgTransformationsPerDay}/day
                   </span>
                 </div>
               </div>

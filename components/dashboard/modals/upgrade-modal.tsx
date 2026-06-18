@@ -42,19 +42,19 @@ export default function UpgradeModal({
         return {
           title: "Daily Limit Reached",
           icon: <ShieldAlert className="w-8 h-8 text-amber-500" />,
-          description: `You've used all ${context.limit} daily translations on the ${TIER_LIMITS[context.tier].label} tier today. Upgrade your plan to keep creating without interruption.`,
+          description: `You've used all ${context.limit} daily transformations on the ${TIER_LIMITS[context.tier].label} tier today. Upgrade your plan to keep creating without interruption.`,
         };
       case "character_limit":
         return {
           title: "Message Too Long",
           icon: <ShieldAlert className="w-8 h-8 text-primary" />,
-          description: `Your draft is ${context.inputLength || 0} characters. The ${TIER_LIMITS[context.tier].label} plan supports a maximum of ${context.limit} characters per message. Upgrade for longer translations.`,
+          description: `Your draft is ${context.inputLength || 0} characters. The ${TIER_LIMITS[context.tier].label} plan supports a maximum of ${context.limit} characters per message. Upgrade for longer transformations.`,
         };
       case "rate_limit":
         return {
           title: "Translating Too Fast",
           icon: <ShieldAlert className="w-8 h-8 text-rose-500" />,
-          description: `You've exceeded the rate limit of ${context.limit} translations per minute for the ${TIER_LIMITS[context.tier].label} tier. Wait a moment or upgrade to a higher tier.`,
+          description: `You've exceeded the rate limit of ${context.limit} transformations per minute for the ${TIER_LIMITS[context.tier].label} tier. Wait a moment or upgrade to a higher tier.`,
         };
       default:
         return {

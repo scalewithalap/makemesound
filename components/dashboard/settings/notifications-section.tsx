@@ -89,7 +89,7 @@ export default function NotificationsSection({
               Weekly Stats Digest
             </span>
             <span className="block text-[11px] text-muted-foreground font-bold leading-normal max-w-[340px]">
-              Recap your translations count, favorite tones, templates, and
+              Recap your transformations count, favorite tones, templates, and
               streak freeze protections. Sent every Monday.
             </span>
           </div>

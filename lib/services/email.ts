@@ -4,7 +4,7 @@ export interface WeeklyDigestData {
   userId: string;
   userEmail: string;
   userName: string;
-  totalTranslations: number;
+  totalTransformations: number;
   streakDays: number;
   longestStreak: number;
   mostUsedTone: string;
@@ -19,7 +19,7 @@ export async function sendWeeklyDigest(to: string, data: WeeklyDigestData) {
   const token = Buffer.from(data.userId).toString("base64");
   const unsubscribeUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/unsubscribe?token=${token}`;
 
-  const subject = `Your week: ${data.totalTranslations} translations, 🔥${data.streakDays} day streak`;
+  const subject = `Your week: ${data.totalTransformations} transformations, 🔥${data.streakDays} day streak`;
   const html = buildDigestHtml(data, unsubscribeUrl);
 
   try {
@@ -50,24 +50,24 @@ function buildDigestHtml(
   let ctaText = "Continue Transforming";
   let ctaUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/dashboard`;
 
-  if (data.totalTranslations === 0) {
+  if (data.totalTransformations === 0) {
     // Inactive user
     segmentTitle = "We miss you, " + data.userName + "!";
     segmentBody = `Your 🔥 ${data.streakDays}-day streak is currently at risk of resetting. Come back today and transform a message to keep your momentum going!`;
   } else if (!isPaid && data.limitHits > 0) {
     // Free user hitting limits
     segmentTitle = "Unlock Unlimited Potential";
-    segmentBody = `You hit your daily limit ${data.limitHits} times this week! Upgrade to our Silver or Gold plan to unlock up to 10x more characters, premium AI models, and unlimited translations.`;
+    segmentBody = `You hit your daily limit ${data.limitHits} times this week! Upgrade to our Silver or Gold plan to unlock up to 10x more characters, premium AI models, and unlimited transformations.`;
     ctaText = "Upgrade Your Plan";
     ctaUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/pricing`;
-  } else if (isPaid && data.totalTranslations < 5) {
+  } else if (isPaid && data.totalTransformations < 5) {
     // Paid user with declining/low activity
     segmentTitle = "Make the most of your plan";
-    segmentBody = `We noticed you only completed ${data.totalTranslations} translations this week. You have plenty of quota remaining on your ${data.subscriptionTier.toUpperCase()} tier. What will you polish next?`;
+    segmentBody = `We noticed you only completed ${data.totalTransformations} transformations this week. You have plenty of quota remaining on your ${data.subscriptionTier.toUpperCase()} tier. What will you polish next?`;
   } else {
     // Active user
     segmentTitle = "Incredible progress, " + data.userName + "!";
-    segmentBody = `You polished ${data.totalTranslations} messages this week. Your current active streak is 🔥 ${data.streakDays} days. Keep tuning your communications to perfection!`;
+    segmentBody = `You polished ${data.totalTransformations} messages this week. Your current active streak is 🔥 ${data.streakDays} days. Keep tuning your communications to perfection!`;
   }
 
   const toneLabel = data.mostUsedTone
@@ -116,10 +116,10 @@ function buildDigestHtml(
           <tr>
             <td width="33%" style="text-align: center; border-right: 1px solid #27272a; padding: 8px;">
               <span style="display: block; font-size: 24px; font-weight: bold; color: white; margin-bottom: 4px;">
-                ${data.totalTranslations}
+                ${data.totalTransformations}
               </span>
               <span style="font-size: 10px; font-weight: bold; text-transform: uppercase; color: #71717a; letter-spacing: 0.5px;">
-                Translations
+                Transformations
               </span>
             </td>
             <td width="33%" style="text-align: center; border-right: 1px solid #27272a; padding: 8px;">
