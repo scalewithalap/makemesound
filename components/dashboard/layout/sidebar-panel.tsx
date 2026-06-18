@@ -4,9 +4,9 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { History, Heart, MoreVertical, Trash2, Edit3 } from "lucide-react";
-import FavoritesTab from "./favorites-tab";
+import FavoritesTab from "../tabs/favorites-tab";
 import { cn } from "@/lib/utils";
-import { useToast } from "./toast";
+import { useToast } from "../../ui/toast";
 
 interface Conversation {
   id: string;
@@ -139,7 +139,7 @@ export default function SidebarPanel({
         }
 
         // If user was viewing deleted item, redirect
-        if (pathname === `/dashboard/c/${id}`) {
+        if (pathname === `/dashboard/thread/${id}`) {
           router.push("/dashboard");
         } else {
           router.refresh();
@@ -359,7 +359,7 @@ export default function SidebarPanel({
             <div className="flex-1 overflow-y-auto px-4 py-3 space-y-1 bg-background select-none">
               {localConvs && localConvs.length > 0 ? (
                 localConvs.map((conv) => {
-                  const isActive = pathname === `/dashboard/c/${conv.id}`;
+                  const isActive = pathname === `/dashboard/thread/${conv.id}`;
                   const isEditing = editingId === conv.id;
 
                   // Mobile Swipe Translation
@@ -418,7 +418,7 @@ export default function SidebarPanel({
                           />
                         ) : (
                           <Link
-                            href={`/dashboard/c/${conv.id}`}
+                            href={`/dashboard/thread/${conv.id}`}
                             onDoubleClick={() =>
                               startRename(conv.id, conv.title)
                             }

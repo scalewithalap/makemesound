@@ -4,43 +4,21 @@ import { createServer, createAdmin } from "@/lib/db/supabase";
 import { Sparkles, ArrowRight } from "lucide-react";
 import ImportButton from "@/components/share/import-button";
 import { trackEvent } from "@/lib/analytics";
+import { TONE_PRESETS } from "@/lib/config/tones";
 
 interface SharedPageProps {
   params: Promise<{ slug: string }>;
 }
 
-const TONE_NAMES: Record<string, string> = {
-  polite_positive: "Positive Politeness",
-  polite_negative: "Negative Politeness",
-  polite_off_record: "Off-Record Politeness",
-  polite_diplomatic: "Diplomatic Buffering",
-  polite_deference: "Respectful Deference",
-  flirty_banter: "Playful Banter",
-  flirty_tease: "Subtle Teasing",
-  flirty_bold: "Bold Confidence",
-  flirty_charm: "Warm Charm",
-  flirty_innuendo: "Witty Innuendo",
-  cool_casual: "Effortlessly Casual",
-  cool_detached: "Detached Calm",
-  cool_modern: "Modern Vibe",
-  cool_understated: "Relaxed Understated",
-  cool_sleek: "Sleek Confident",
-  romantic_vulnerable: "Deep Vulnerability",
-  romantic_warmth: "Affectionate Warmth",
-  romantic_devotion: "Passionate Devotion",
-  romantic_poetic: "Poetic Softness",
-  romantic_intimacy: "Sweet Intimacy",
-  angry_urgent: "Urgent Dissatisfaction",
-  angry_boundary: "Firm Boundary",
-  angry_disappointed: "Disappointed Assertive",
-  angry_cold: "Cold Frustration",
-  angry_warning: "Stern Warning",
-  rude_honest: "Brutally Honest",
-  rude_blunt: "Completely Blunt",
-  rude_no_filter: "No Filter",
-  rude_sarcasm: "Dry Sarcasm",
-  rude_dismissal: "Curt Dismissal",
-};
+const TONE_NAMES: Record<string, string> = TONE_PRESETS.reduce(
+  (acc, group) => {
+    group.options.forEach((opt) => {
+      acc[opt.value.toLowerCase()] = opt.label;
+    });
+    return acc;
+  },
+  {} as Record<string, string>
+);
 
 function getToneLabel(tone: string) {
   return TONE_NAMES[tone.toLowerCase()] || tone;

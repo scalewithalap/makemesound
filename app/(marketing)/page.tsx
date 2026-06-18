@@ -1,10 +1,10 @@
 import { createServer } from "@/lib/db/supabase";
-import HeroSection from "@/components/landing/hero-section";
-import FeaturesBento from "@/components/landing/features-bento";
+import HeroSection from "@/components/landing/hero";
+import FeaturesBento from "@/components/landing/features";
 import HowItWorks from "@/components/landing/how-it-works";
 import SocialProof from "@/components/landing/social-proof";
-import PricingPreview from "@/components/landing/pricing-preview";
-import FAQSection from "@/components/landing/faq-section";
+import PricingPreview from "@/components/landing/pricing";
+import FAQSection from "@/components/landing/faqs";
 
 export const dynamic = "force-dynamic";
 

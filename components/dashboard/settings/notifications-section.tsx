@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Mail, Loader2 } from "lucide-react";
-import { useToast } from "../toast";
+import { useToast } from "@/components/ui/toast";
 
 interface NotificationsSectionProps {
   initialWeeklyDigest: boolean;

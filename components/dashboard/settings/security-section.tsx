@@ -2,10 +2,15 @@
 
 import React, { useState } from "react";
 import { Lock, KeyRound, Loader2, Info } from "lucide-react";
-import { useToast } from "../toast";
+import { useToast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
-import PasswordStrength, { isPasswordValid } from "@/components/ui/password-strength";
-import { updatePassword, setNewPassword } from "@/app/dashboard/settings/actions";
+import PasswordStrength, {
+  isPasswordValid,
+} from "@/components/ui/password-strength";
+import {
+  updatePassword,
+  setNewPassword,
+} from "@/app/dashboard/settings/actions";
 import { useRouter } from "next/navigation";
 
 interface SecuritySectionProps {
@@ -15,14 +20,14 @@ interface SecuritySectionProps {
 export default function SecuritySection({ hasPassword }: SecuritySectionProps) {
   const router = useRouter();
   const { showToast } = useToast();
-  
+
   // States for change password
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPasswordVal] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleUpdatePassword = async (e: React.FormEvent) => {
+  const handleUpdatePassword = async (e: React.SyntheticEvent) => {
     e.preventDefault();
 
     if (hasPassword && !currentPassword) {
@@ -41,7 +46,10 @@ export default function SecuritySection({ hasPassword }: SecuritySectionProps) {
     }
 
     if (!isPasswordValid(newPassword)) {
-      showToast("Please ensure your new password meets all strength requirements.", "error");
+      showToast(
+        "Please ensure your new password meets all strength requirements.",
+        "error",
+      );
       return;
     }
 
@@ -60,15 +68,16 @@ export default function SecuritySection({ hasPassword }: SecuritySectionProps) {
       }
 
       showToast("Password updated successfully! 🔐", "success");
-      
+
       // Clear fields
       setCurrentPassword("");
       setNewPasswordVal("");
       setConfirmPassword("");
-      
+
       router.refresh();
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Failed to update password.";
+      const message =
+        err instanceof Error ? err.message : "Failed to update password.";
       showToast(message, "error");
     } finally {
       setLoading(false);
@@ -94,7 +103,9 @@ export default function SecuritySection({ hasPassword }: SecuritySectionProps) {
               <span className="block font-black uppercase tracking-wider text-amber-700 mb-0.5">
                 No password set
               </span>
-              You are currently logged in via an external provider (OAuth). Setting a password will allow you to sign in with your email address as well as your social account.
+              You are currently logged in via an external provider (OAuth).
+              Setting a password will allow you to sign in with your email
+              address as well as your social account.
             </div>
           </div>
         )}
@@ -102,7 +113,10 @@ export default function SecuritySection({ hasPassword }: SecuritySectionProps) {
         <form onSubmit={handleUpdatePassword} className="space-y-4">
           {hasPassword && (
             <div className="space-y-1.5">
-              <label htmlFor="currentPassword" className="text-[10px] font-black uppercase tracking-wider text-foreground block">
+              <label
+                htmlFor="currentPassword"
+                className="text-[10px] font-black uppercase tracking-wider text-foreground block"
+              >
                 Current Password
               </label>
               <div className="relative">
@@ -122,7 +136,10 @@ export default function SecuritySection({ hasPassword }: SecuritySectionProps) {
           )}
 
           <div className="space-y-1.5">
-            <label htmlFor="newPassword" className="text-[10px] font-black uppercase tracking-wider text-foreground block">
+            <label
+              htmlFor="newPassword"
+              className="text-[10px] font-black uppercase tracking-wider text-foreground block"
+            >
               {hasPassword ? "New Password" : "Set Password"}
             </label>
             <div className="relative">
@@ -143,7 +160,10 @@ export default function SecuritySection({ hasPassword }: SecuritySectionProps) {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="confirmPassword" className="text-[10px] font-black uppercase tracking-wider text-foreground block">
+            <label
+              htmlFor="confirmPassword"
+              className="text-[10px] font-black uppercase tracking-wider text-foreground block"
+            >
               Confirm {hasPassword ? "New Password" : "Password"}
             </label>
             <div className="relative">
@@ -198,7 +218,9 @@ export default function SecuritySection({ hasPassword }: SecuritySectionProps) {
             Active Sessions
           </h4>
           <p className="text-[11px] text-muted-foreground font-bold leading-normal">
-            Your sessions are managed securely by Supabase. If you change your password, you will be automatically signed out of all other active sessions and devices for your security.
+            Your sessions are managed securely by Supabase. If you change your
+            password, you will be automatically signed out of all other active
+            sessions and devices for your security.
           </p>
         </div>
       </div>

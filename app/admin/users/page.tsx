@@ -1,6 +1,6 @@
 import { createAdmin } from "@/lib/db/supabase";
-import UsersClient, { type AdminUserRecord } from "@/components/admin/users/users-client";
-import { ToastProvider } from "@/components/dashboard/toast";
+import UsersClient, { type AdminUserRecord } from "@/components/admin/users";
+import { ToastProvider } from "@/components/ui/toast";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +14,10 @@ export default async function AdminUsersPage() {
     .order("created_at", { ascending: false });
 
   if (profileError) {
-    console.error("Admin users directory: failed to fetch profiles", profileError);
+    console.error(
+      "Admin users directory: failed to fetch profiles",
+      profileError,
+    );
   }
 
   // 2. Fetch all streaks
@@ -62,7 +65,8 @@ export default async function AdminUsersPage() {
             Users Directory
           </h1>
           <p className="text-zinc-400 text-xs mt-1">
-            Browse registered profiles, view streaks and message histories, or manually override plan tiers.
+            Browse registered profiles, view streaks and message histories, or
+            manually override plan tiers.
           </p>
         </div>
 

@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 import { createServer } from "@/lib/db/supabase";
-import SettingsClient from "@/components/dashboard/settings/settings-client";
+import SettingsClient from "@/components/dashboard/settings";
 import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 import { getStreakData } from "@/lib/services/streaks";
-import { type StreakData } from "@/components/dashboard/streak-badge";
+import { type StreakData } from "@/components/dashboard/shared/streak-badge";
 
 export const metadata = {
   title: `Settings | ${process.env.NEXT_PUBLIC_APP_NAME}`,

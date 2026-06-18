@@ -16,10 +16,10 @@ import { signOut } from "@/app/login/actions";
 import SidebarPanel from "./sidebar-panel";
 import BillingLink from "./billing-link";
 import SidebarSettings from "./sidebar-settings";
-import SearchModal from "./search-modal";
+import SearchModal from "../modals/search-modal";
 import UsageBar from "./usage-bar";
 import NotificationBell from "./notification-bell";
-import { type StreakData } from "./streak-badge";
+import { type StreakData } from "../shared/streak-badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 

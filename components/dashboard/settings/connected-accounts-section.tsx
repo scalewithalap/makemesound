@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { createBrowserClient } from "@supabase/ssr";
 import { Link2, Unlink, Loader2, AlertTriangle } from "lucide-react";
-import { useToast } from "../toast";
+import { useToast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
 import { type Provider } from "@supabase/supabase-js";
 
@@ -99,7 +99,8 @@ export default function ConnectedAccountsSection({
       if (error) throw error;
     } catch (err) {
       console.error("Link identity error:", err);
-      const message = err instanceof Error ? err.message : `Failed to link ${provider}`;
+      const message =
+        err instanceof Error ? err.message : `Failed to link ${provider}`;
       showToast(message, "error");
       setLoadingProvider(null);
     }
@@ -132,7 +133,8 @@ export default function ConnectedAccountsSection({
       showToast(`Successfully unlinked ${provider}! 🔓`, "success");
     } catch (err) {
       console.error("Unlink identity error:", err);
-      const message = err instanceof Error ? err.message : `Failed to unlink ${provider}`;
+      const message =
+        err instanceof Error ? err.message : `Failed to unlink ${provider}`;
       showToast(message, "error");
     } finally {
       setLoadingProvider(null);

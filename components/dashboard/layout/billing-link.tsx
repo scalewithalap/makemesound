@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import CancelFlow from "./cancel-flow";
+import CancelFlow from "../modals/cancel-flow";
 
 interface BillingLinkProps {
   tier: string;

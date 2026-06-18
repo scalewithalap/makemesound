@@ -3,9 +3,12 @@
 import React, { useState } from "react";
 import { createBrowserClient } from "@supabase/ssr";
 import { Download, Trash2, AlertTriangle, Loader2 } from "lucide-react";
-import { useToast } from "../toast";
+import { useToast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
-import { exportUserData, deleteAccount } from "@/app/dashboard/settings/actions";
+import {
+  exportUserData,
+  deleteAccount,
+} from "@/app/dashboard/settings/actions";
 import { useRouter } from "next/navigation";
 
 export default function DataPrivacySection() {
@@ -18,7 +21,7 @@ export default function DataPrivacySection() {
 
   const supabase = createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
   );
 
   const handleExport = async () => {
@@ -45,14 +48,15 @@ export default function DataPrivacySection() {
       showToast("Data export downloaded! 📁", "success");
     } catch (err) {
       console.error(err);
-      const message = err instanceof Error ? err.message : "Failed to export data.";
+      const message =
+        err instanceof Error ? err.message : "Failed to export data.";
       showToast(message, "error");
     } finally {
       setExporting(false);
     }
   };
 
-  const handleDeleteAccount = async (e: React.FormEvent) => {
+  const handleDeleteAccount = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     if (confirmText !== "DELETE MY ACCOUNT") {
       showToast("Please type the confirmation phrase exactly.", "error");
@@ -67,15 +71,16 @@ export default function DataPrivacySection() {
       }
 
       showToast("Your account has been deleted. Goodbye! 👋", "success");
-      
+
       // Sign out session locally
       await supabase.auth.signOut();
-      
+
       // Redirect to home page
       router.push("/");
     } catch (err) {
       console.error(err);
-      const message = err instanceof Error ? err.message : "Failed to delete account.";
+      const message =
+        err instanceof Error ? err.message : "Failed to delete account.";
       showToast(message, "error");
       setDeleting(false);
     }
@@ -84,11 +89,10 @@ export default function DataPrivacySection() {
   return (
     <div className="space-y-6">
       <div className="border-b-2 border-border pb-4">
-        <h3 className="text-lg font-black text-foreground">
-          Data & Privacy
-        </h3>
+        <h3 className="text-lg font-black text-foreground">Data & Privacy</h3>
         <p className="text-xs text-muted-foreground font-semibold">
-          Export your personal workspace data or permanently delete your account.
+          Export your personal workspace data or permanently delete your
+          account.
         </p>
       </div>
 
@@ -100,7 +104,9 @@ export default function DataPrivacySection() {
               Export Account Data
             </h4>
             <p className="text-[11px] text-muted-foreground font-bold leading-normal mt-1">
-              Download a structured JSON file containing all your conversations, message translation history, templates, favorites, streak history, and profile data.
+              Download a structured JSON file containing all your conversations,
+              message translation history, templates, favorites, streak history,
+              and profile data.
             </p>
           </div>
           <Button
@@ -132,7 +138,8 @@ export default function DataPrivacySection() {
                   Danger Zone
                 </h4>
                 <p className="text-[11px] text-rose-600 font-bold leading-normal mt-1">
-                  Permanently delete your account and all associated data. This action is immediate and cannot be undone.
+                  Permanently delete your account and all associated data. This
+                  action is immediate and cannot be undone.
                 </p>
               </div>
             </div>
@@ -149,14 +156,26 @@ export default function DataPrivacySection() {
                 Delete My Account
               </Button>
             ) : (
-              <form onSubmit={handleDeleteAccount} className="space-y-4 animate-scale-up text-left">
+              <form
+                onSubmit={handleDeleteAccount}
+                className="space-y-4 animate-scale-up text-left"
+              >
                 <div className="p-3 bg-rose-50 text-rose-650 border border-rose-200 text-[10px] font-bold rounded-lg leading-relaxed">
-                  ⚠️ This will delete your profile, translations history, templates, streaks, active subscriptions, and logins. There is no way to recover this data.
+                  ⚠️ This will delete your profile, translations history,
+                  templates, streaks, active subscriptions, and logins. There is
+                  no way to recover this data.
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="confirmInput" className="text-[10px] font-black uppercase tracking-wider text-foreground block">
-                    Type <span className="text-rose-600 font-monoSelect bg-rose-50 px-1 border border-rose-200">DELETE MY ACCOUNT</span> to confirm:
+                  <label
+                    htmlFor="confirmInput"
+                    className="text-[10px] font-black uppercase tracking-wider text-foreground block"
+                  >
+                    Type{" "}
+                    <span className="text-rose-600 font-monoSelect bg-rose-50 px-1 border border-rose-200">
+                      DELETE MY ACCOUNT
+                    </span>{" "}
+                    to confirm:
                   </label>
                   <input
                     id="confirmInput"

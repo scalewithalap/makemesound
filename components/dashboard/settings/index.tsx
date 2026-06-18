@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { User, Shield, Link2, Bell, Zap, Database, ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { type StreakData } from "../streak-badge";
+import { type StreakData } from "../shared/streak-badge";
 
 import ProfileSection from "./profile-section";
 import SecuritySection from "./security-section";

@@ -2,18 +2,21 @@
 
 import React, { useState, useEffect } from "react";
 import { X, Mail, Loader2, Settings } from "lucide-react";
-import { useToast } from "./toast";
+import { useToast } from "@/components/ui/toast";
 
 interface EmailPreferencesProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export default function EmailPreferencesModal({ isOpen, onClose }: EmailPreferencesProps) {
+export default function EmailPreferencesModal({
+  isOpen,
+  onClose,
+}: EmailPreferencesProps) {
   const { showToast } = useToast();
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
-  
+
   // Opt-in states
   const [weeklyDigest, setWeeklyDigest] = useState(true);
   const [marketingEmails, setMarketingEmails] = useState(false);
@@ -59,11 +62,14 @@ export default function EmailPreferencesModal({ isOpen, onClose }: EmailPreferen
       const res = await fetch("/api/user/email-preferences", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ weeklyDigest: weekly, marketingEmails: marketing }),
+        body: JSON.stringify({
+          weeklyDigest: weekly,
+          marketingEmails: marketing,
+        }),
       });
 
       if (!res.ok) throw new Error("Failed to save");
-      
+
       showToast("Notification preferences updated! ✉️", "success");
     } catch (err) {
       console.error(err);
@@ -121,7 +127,8 @@ export default function EmailPreferencesModal({ isOpen, onClose }: EmailPreferen
                   Weekly Stats Digest
                 </span>
                 <span className="block text-[11px] text-zinc-400 leading-normal max-w-[240px]">
-                  Recap your translations count, favorite tones, templates, and streak freeze protections.
+                  Recap your translations count, favorite tones, templates, and
+                  streak freeze protections.
                 </span>
               </div>
               <button
@@ -146,7 +153,8 @@ export default function EmailPreferencesModal({ isOpen, onClose }: EmailPreferen
                   Product Updates & Marketing
                 </span>
                 <span className="block text-[11px] text-zinc-400 leading-normal max-w-[240px]">
-                  Receive updates about new tone settings, product features, and promotional discounts.
+                  Receive updates about new tone settings, product features, and
+                  promotional discounts.
                 </span>
               </div>
               <button

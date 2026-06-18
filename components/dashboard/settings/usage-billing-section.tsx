@@ -10,8 +10,8 @@ import {
   ShieldAlert,
   Award,
 } from "lucide-react";
-import { type StreakData } from "../streak-badge";
-import CancelFlow from "../cancel-flow";
+import { type StreakData } from "../shared/streak-badge";
+import CancelFlow from "../modals/cancel-flow";
 
 interface UsageBillingSectionProps {
   subscriptionTier: string;

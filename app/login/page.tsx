@@ -39,7 +39,7 @@ export default function LoginPage() {
     null
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SyntheticEvent) => {
     e.preventDefault();
     setError(null);
     setSuccess(null);

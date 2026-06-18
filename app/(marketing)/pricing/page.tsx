@@ -1,5 +1,5 @@
 import { createServer } from "@/lib/db/supabase";
-import PricingClient from "@/components/pricing/pricing-client";
+import PricingClient from "@/components/pricing";
 
 export const dynamic = "force-dynamic";
 

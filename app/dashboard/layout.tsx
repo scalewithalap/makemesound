@@ -1,9 +1,9 @@
 import { createServer } from "@/lib/db/supabase";
 import { redirect } from "next/navigation";
-import { ToastProvider } from "@/components/dashboard/toast";
-import DashboardLayoutClient from "@/components/dashboard/layout-client";
-import KeyboardShortcuts from "@/components/dashboard/keyboard-shortcuts";
-import ShortcutsModal from "@/components/dashboard/shortcuts-modal";
+import { ToastProvider } from "@/components/ui/toast";
+import DashboardLayoutClient from "@/components/dashboard/layout/layout-client";
+import KeyboardShortcuts from "@/components/dashboard/shared/keyboard-shortcuts";
+import ShortcutsModal from "@/components/dashboard/modals/shortcuts-modal";
 import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 import { getStreakData } from "@/lib/services/streaks";
 
@@ -38,12 +38,12 @@ export default async function DashboardLayout({
 
   const tier = profile?.subscription_tier || "free";
   const displayTier = tier.charAt(0).toUpperCase() + tier.slice(1) + " plan";
-  
+
   const rawName = profile?.display_name || user.email || "User";
   const firstName = rawName.trim().split(" ")[0].split("@")[0];
   const capitalizedName =
     firstName.charAt(0).toUpperCase() + firstName.slice(1);
-    
+
   let initials = "US";
   if (profile?.display_name) {
     const parts = profile.display_name.trim().split(/\s+/);
@@ -68,7 +68,11 @@ export default async function DashboardLayout({
   const dailyUsed = count || 0;
 
   let normalizedTier = tier.toLowerCase() as TierName;
-  if (normalizedTier !== "free" && normalizedTier !== "silver" && normalizedTier !== "gold") {
+  if (
+    normalizedTier !== "free" &&
+    normalizedTier !== "silver" &&
+    normalizedTier !== "gold"
+  ) {
     normalizedTier = "free";
   }
   const limits = TIER_LIMITS[normalizedTier];
@@ -77,12 +81,16 @@ export default async function DashboardLayout({
   let streakData = null;
   const rawStreak = await getStreakData(user.id);
   if (rawStreak) {
-    const maxFreezes = normalizedTier === "gold" ? 3 : normalizedTier === "silver" ? 1 : 0;
+    const maxFreezes =
+      normalizedTier === "gold" ? 3 : normalizedTier === "silver" ? 1 : 0;
     const startOfLast7Days = new Date();
     startOfLast7Days.setDate(startOfLast7Days.getDate() - 7);
     const { count: thisWeekCount } = await supabase
       .from("messages")
-      .select("id, conversations!inner(user_id)", { count: "exact", head: true })
+      .select("id, conversations!inner(user_id)", {
+        count: "exact",
+        head: true,
+      })
       .eq("conversations.user_id", user.id)
       .gte("created_at", startOfLast7Days.toISOString());
     const translationsThisWeek = thisWeekCount || 0;

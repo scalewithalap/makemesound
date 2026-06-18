@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Copy, Plus, Trash2, Play, Loader2, X } from "lucide-react";
-import { useToast } from "./toast";
+import { useToast } from "../../ui/toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -23,7 +23,7 @@ export default function TemplatesTab() {
   const [templates, setTemplates] = useState<Template[]>([]);
   const [loading, setLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
-  
+
   // Form state
   const [name, setName] = useState("");
   const [inputText, setInputText] = useState("");
@@ -33,12 +33,28 @@ export default function TemplatesTab() {
   const [submitting, setSubmitting] = useState(false);
 
   const TONE_OPTIONS = [
-    { value: "polite_positive", label: "Positive Politeness", parent: "Polite" },
-    { value: "polite_negative", label: "Negative Politeness", parent: "Polite" },
-    { value: "polite_diplomatic", label: "Diplomatic Buffering", parent: "Polite" },
+    {
+      value: "polite_positive",
+      label: "Positive Politeness",
+      parent: "Polite",
+    },
+    {
+      value: "polite_negative",
+      label: "Negative Politeness",
+      parent: "Polite",
+    },
+    {
+      value: "polite_diplomatic",
+      label: "Diplomatic Buffering",
+      parent: "Polite",
+    },
     { value: "flirty_banter", label: "Playful Banter", parent: "Flirty" },
     { value: "cool_casual", label: "Effortlessly Casual", parent: "Cool" },
-    { value: "romantic_vulnerable", label: "Deep Vulnerability", parent: "Romantic" },
+    {
+      value: "romantic_vulnerable",
+      label: "Deep Vulnerability",
+      parent: "Romantic",
+    },
     { value: "angry_urgent", label: "Urgent Dissatisfaction", parent: "Angry" },
     { value: "rude_honest", label: "Brutally Honest", parent: "Rude" },
   ];
@@ -80,7 +96,7 @@ export default function TemplatesTab() {
             toneSetting: temp.tone_setting,
             parentTone: temp.parent_tone,
           },
-        })
+        }),
       );
 
       // 2. Call API to increment use count
@@ -92,7 +108,9 @@ export default function TemplatesTab() {
 
       // Optimistically update count
       setTemplates((prev) =>
-        prev.map((t) => (t.id === temp.id ? { ...t, use_count: t.use_count + 1 } : t))
+        prev.map((t) =>
+          t.id === temp.id ? { ...t, use_count: t.use_count + 1 } : t,
+        ),
       );
 
       showToast("Template loaded into workspace!", "success", 2000);
@@ -117,7 +135,7 @@ export default function TemplatesTab() {
     }
   };
 
-  const handleCreate = async (e: React.FormEvent) => {
+  const handleCreate = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     if (!name.trim() || !inputText.trim()) {
       showToast("Please fill in name and input draft.", "warning");
@@ -145,7 +163,7 @@ export default function TemplatesTab() {
 
       const data = await res.json();
       setTemplates((prev) => [data, ...prev]);
-      
+
       // Reset form
       setName("");
       setInputText("");
@@ -169,16 +187,16 @@ export default function TemplatesTab() {
   };
 
   const formatToneLabel = (tone: string) => {
-    return tone
-      .replace(/_/g, " ")
-      .replace(/\b\w/g, (c) => c.toUpperCase());
+    return tone.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   };
 
   if (loading) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-8 text-muted-foreground bg-background">
         <Loader2 className="w-6 h-6 animate-spin text-foreground mb-2" />
-        <span className="text-xs font-bold uppercase tracking-wider">Loading templates...</span>
+        <span className="text-xs font-bold uppercase tracking-wider">
+          Loading templates...
+        </span>
       </div>
     );
   }
@@ -190,88 +208,103 @@ export default function TemplatesTab() {
         {isCreating ? (
           /* Inline Creation Form */
           <div className="max-w-md mx-auto w-full">
-            <form onSubmit={handleCreate} className="bg-card border-2 border-border shadow-neo rounded-xl p-4 space-y-3.5 animate-scale-up">
-            <div className="flex items-center justify-between border-b-2 border-border/10 pb-2 mb-1">
-              <span className="text-xs font-black text-foreground flex items-center gap-1.5 uppercase tracking-wider">
-                <Plus className="w-3.5 h-3.5" />
-                Create Template
-              </span>
-              <Button
-                type="button"
-                onClick={() => setIsCreating(false)}
-                variant="ghost"
-                size="icon-xs"
-                className="text-muted-foreground hover:text-foreground shrink-0 rounded-md"
-              >
-                <X className="w-3.5 h-3.5" />
-              </Button>
-            </div>
-
-            {/* Icon & Name */}
-            <div className="flex gap-2.5">
-              <div className="relative w-14 shrink-0">
-                <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">Icon</label>
-                <select
-                  value={icon}
-                  onChange={(e) => setIcon(e.target.value)}
-                  className="w-full h-10 bg-card hover:bg-muted text-foreground border-2 border-border font-bold text-center text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-lg"
+            <form
+              onSubmit={handleCreate}
+              className="bg-card border-2 border-border shadow-neo rounded-xl p-4 space-y-3.5 animate-scale-up"
+            >
+              <div className="flex items-center justify-between border-b-2 border-border/10 pb-2 mb-1">
+                <span className="text-xs font-black text-foreground flex items-center gap-1.5 uppercase tracking-wider">
+                  <Plus className="w-3.5 h-3.5" />
+                  Create Template
+                </span>
+                <Button
+                  type="button"
+                  onClick={() => setIsCreating(false)}
+                  variant="ghost"
+                  size="icon-xs"
+                  className="text-muted-foreground hover:text-foreground shrink-0 rounded-md"
                 >
-                  <option value="📝">📝</option>
-                  <option value="💡">💡</option>
-                  <option value="💬">💬</option>
-                  <option value="🔥">🔥</option>
-                  <option value="💌">💌</option>
-                  <option value="💼">💼</option>
+                  <X className="w-3.5 h-3.5" />
+                </Button>
+              </div>
+
+              {/* Icon & Name */}
+              <div className="flex gap-2.5">
+                <div className="relative w-14 shrink-0">
+                  <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
+                    Icon
+                  </label>
+                  <select
+                    value={icon}
+                    onChange={(e) => setIcon(e.target.value)}
+                    className="w-full h-10 bg-card hover:bg-muted text-foreground border-2 border-border font-bold text-center text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-lg"
+                  >
+                    <option value="📝">📝</option>
+                    <option value="💡">💡</option>
+                    <option value="💬">💬</option>
+                    <option value="🔥">🔥</option>
+                    <option value="💌">💌</option>
+                    <option value="💼">💼</option>
+                  </select>
+                </div>
+                <div className="flex-1">
+                  <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
+                    Name
+                  </label>
+                  <Input
+                    type="text"
+                    required
+                    placeholder="e.g. Follow-Up Draft"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              {/* Tone Selector */}
+              <div>
+                <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
+                  Tone Setting
+                </label>
+                <select
+                  value={toneSetting}
+                  onChange={(e) => handleToneChange(e.target.value)}
+                  className="w-full h-10 px-2.5 bg-card border-2 border-border rounded-lg text-xs font-bold text-foreground cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring"
+                >
+                  {TONE_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      [{opt.parent}] {opt.label}
+                    </option>
+                  ))}
                 </select>
               </div>
-              <div className="flex-1">
-                <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">Name</label>
-                <Input
-                  type="text"
+
+              {/* Input text draft */}
+              <div>
+                <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
+                  Draft Text
+                </label>
+                <Textarea
                   required
-                  placeholder="e.g. Follow-Up Draft"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Paste the raw text you want as template prompt..."
+                  value={inputText}
+                  onChange={(e) => setInputText(e.target.value)}
+                  className="w-full min-h-[70px] resize-none"
                 />
               </div>
-            </div>
 
-            {/* Tone Selector */}
-            <div>
-              <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">Tone Setting</label>
-              <select
-                value={toneSetting}
-                onChange={(e) => handleToneChange(e.target.value)}
-                className="w-full h-10 px-2.5 bg-card border-2 border-border rounded-lg text-xs font-bold text-foreground cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring"
+              {/* Submit */}
+              <Button
+                type="submit"
+                disabled={submitting}
+                className="w-full font-bold text-xs"
               >
-                {TONE_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    [{opt.parent}] {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Input text draft */}
-            <div>
-              <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">Draft Text</label>
-              <Textarea
-                required
-                placeholder="Paste the raw text you want as template prompt..."
-                value={inputText}
-                onChange={(e) => setInputText(e.target.value)}
-                className="w-full min-h-[70px] resize-none"
-              />
-            </div>
-
-            {/* Submit */}
-            <Button
-              type="submit"
-              disabled={submitting}
-              className="w-full font-bold text-xs"
-            >
-              {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Save Template"}
-            </Button>
+                {submitting ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  "Save Template"
+                )}
+              </Button>
             </form>
           </div>
         ) : templates.length === 0 ? (
@@ -280,9 +313,12 @@ export default function TemplatesTab() {
             <div className="p-3 bg-card border-2 border-border rounded-xl mb-4 text-muted-foreground shadow-neo w-fit">
               <Copy className="w-6 h-6" />
             </div>
-            <h3 className="text-sm font-black text-foreground mb-1">No templates saved</h3>
+            <h3 className="text-sm font-black text-foreground mb-1">
+              No templates saved
+            </h3>
             <p className="text-[10px] text-muted-foreground max-w-[200px] leading-relaxed mb-4 font-semibold">
-              Save reusable drafts and presets as templates for one-click loading.
+              Save reusable drafts and presets as templates for one-click
+              loading.
             </p>
             <Button
               onClick={() => setIsCreating(true)}

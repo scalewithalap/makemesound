@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Info } from "lucide-react";
-import StreakBadge, { type StreakData } from "./streak-badge";
+import StreakBadge, { type StreakData } from "../shared/streak-badge";
 
 interface UsageBarProps {
   tier: string;

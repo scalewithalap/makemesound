@@ -1,9 +1,16 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import { Search, ShieldAlert, Settings, Calendar, MessageSquare, Flame } from "lucide-react";
+import {
+  Search,
+  ShieldAlert,
+  Settings,
+  Calendar,
+  MessageSquare,
+  Flame,
+} from "lucide-react";
 import { updateUserTier } from "@/app/admin/users/actions";
-import { useToast } from "@/components/dashboard/toast";
+import { useToast } from "@/components/ui/toast";
 
 export interface AdminUserRecord {
   id: string;
@@ -25,7 +32,7 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
   const { showToast } = useToast();
   const [isPending, startTransition] = useTransition();
   const [users, setUsers] = useState<AdminUserRecord[]>(initialUsers);
-  
+
   // Search & Filter state
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedTier, setSelectedTier] = useState("all");
@@ -41,7 +48,7 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
     const matchesSearch =
       u.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
       u.id.toLowerCase().includes(searchTerm.toLowerCase());
-    
+
     const matchesTier =
       selectedTier === "all" ||
       u.subscriptionTier.toLowerCase() === selectedTier.toLowerCase();
@@ -52,9 +59,13 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
   const sortedUsers = [...filteredUsers].sort((a, b) => {
     switch (sortBy) {
       case "newest":
-        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        return (
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
       case "oldest":
-        return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+        return (
+          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+        );
       case "messages":
         return b.totalMessages - a.totalMessages;
       case "streak":
@@ -64,7 +75,10 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
       case "last_active":
         if (!a.lastActiveDate) return 1;
         if (!b.lastActiveDate) return -1;
-        return new Date(b.lastActiveDate).getTime() - new Date(a.lastActiveDate).getTime();
+        return (
+          new Date(b.lastActiveDate).getTime() -
+          new Date(a.lastActiveDate).getTime()
+        );
       default:
         return 0;
     }
@@ -83,14 +97,14 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
       const res = await updateUserTier(editingUser.id, editTier, editType);
       if (res.success) {
         showToast("User subscription tier updated successfully! 🎉", "success");
-        
+
         // Update local state
         setUsers((prev) =>
           prev.map((u) =>
             u.id === editingUser.id
               ? { ...u, subscriptionTier: editTier, subscriptionType: editType }
-              : u
-          )
+              : u,
+          ),
         );
         setEditingUser(null);
       } else {
@@ -177,7 +191,10 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
             <tbody className="divide-y divide-zinc-900/60 text-xs text-zinc-300">
               {sortedUsers.length > 0 ? (
                 sortedUsers.map((u) => (
-                  <tr key={u.id} className="hover:bg-zinc-900/30 transition-colors">
+                  <tr
+                    key={u.id}
+                    className="hover:bg-zinc-900/30 transition-colors"
+                  >
                     {/* User Profile */}
                     <td className="p-4 sm:p-5 font-medium text-white max-w-xs truncate">
                       <div className="space-y-0.5">
@@ -192,19 +209,24 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
                     <td className="p-4 sm:p-5 font-semibold">
                       {u.subscriptionTier === "gold" && (
                         <span className="px-2.5 py-1 text-[10px] font-bold uppercase rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400">
-                          Gold {u.subscriptionType !== "none" && `• ${u.subscriptionType}`}
+                          Gold{" "}
+                          {u.subscriptionType !== "none" &&
+                            `• ${u.subscriptionType}`}
                         </span>
                       )}
                       {u.subscriptionTier === "silver" && (
                         <span className="px-2.5 py-1 text-[10px] font-bold uppercase rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
-                          Silver {u.subscriptionType !== "none" && `• ${u.subscriptionType}`}
+                          Silver{" "}
+                          {u.subscriptionType !== "none" &&
+                            `• ${u.subscriptionType}`}
                         </span>
                       )}
-                      {u.subscriptionTier !== "gold" && u.subscriptionTier !== "silver" && (
-                        <span className="px-2.5 py-1 text-[10px] font-bold uppercase rounded-full bg-zinc-800 border border-zinc-700 text-zinc-400">
-                          Free
-                        </span>
-                      )}
+                      {u.subscriptionTier !== "gold" &&
+                        u.subscriptionTier !== "silver" && (
+                          <span className="px-2.5 py-1 text-[10px] font-bold uppercase rounded-full bg-zinc-800 border border-zinc-700 text-zinc-400">
+                            Free
+                          </span>
+                        )}
                     </td>
 
                     {/* Translations Count */}
@@ -236,7 +258,9 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
                           <span>{formatDate(u.lastActiveDate)}</span>
                         </div>
                       ) : (
-                        <span className="text-zinc-600 italic">No activity</span>
+                        <span className="text-zinc-600 italic">
+                          No activity
+                        </span>
                       )}
                     </td>
 
@@ -260,7 +284,10 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={7} className="p-10 text-center text-zinc-550 italic">
+                  <td
+                    colSpan={7}
+                    className="p-10 text-center text-zinc-550 italic"
+                  >
                     No users matching the filters found.
                   </td>
                 </tr>
@@ -306,7 +333,8 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
                       onClick={() => {
                         setEditTier(t);
                         if (t === "free") setEditType("none");
-                        else if (editType === "none") setEditType("subscription");
+                        else if (editType === "none")
+                          setEditType("subscription");
                       }}
                       className={`py-2 px-3 rounded-xl border text-xs font-bold capitalize transition-all cursor-pointer ${
                         editTier === t
@@ -331,7 +359,8 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
                     { val: "subscription", label: "Subscription" },
                     { val: "lifetime", label: "Lifetime" },
                   ].map((item) => {
-                    const isDisabled = editTier === "free" && item.val !== "none";
+                    const isDisabled =
+                      editTier === "free" && item.val !== "none";
                     return (
                       <button
                         key={item.val}
@@ -359,7 +388,9 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
               <div className="mt-5 p-3 bg-amber-50 border border-amber-100 rounded-xl flex items-start gap-2.5 text-amber-800 text-[11px] leading-relaxed">
                 <ShieldAlert className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
                 <span>
-                  <strong>Warning:</strong> Downgrading will reset daily translation limits and message length boundaries to Free plan quotas.
+                  <strong>Warning:</strong> Downgrading will reset daily
+                  translation limits and message length boundaries to Free plan
+                  quotas.
                 </span>
               </div>
             )}

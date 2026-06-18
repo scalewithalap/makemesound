@@ -15,7 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { TONE_PRESETS } from "@/lib/config/tones";
 import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 import { cn } from "@/lib/utils";
-import { useToast } from "./toast";
+import { useToast } from "../../ui/toast";
 
 interface ToneModalProps {
   isOpen: boolean;
@@ -39,8 +39,8 @@ export function ToneModal({
             Choose Your Vibe
           </DialogTitle>
           <DialogDescription className="text-base font-semibold text-muted-foreground -mt-1.5">
-            Select a primary voice category to unlock tailored tone styles,
-            from polite and professional to bold and flirty.
+            Select a primary voice category to unlock tailored tone styles, from
+            polite and professional to bold and flirty.
           </DialogDescription>
         </DialogHeader>
 
@@ -262,7 +262,9 @@ export function AddDictionaryModal({
 }: AddDictionaryModalProps) {
   const { showToast } = useToast();
   const [word, setWord] = useState("");
-  const [category, setCategory] = useState<"name" | "brand" | "technical" | "slang" | "general">("general");
+  const [category, setCategory] = useState<
+    "name" | "brand" | "technical" | "slang" | "general"
+  >("general");
   const [preservationNote, setPreservationNote] = useState("");
   const [correctSpelling, setCorrectSpelling] = useState("");
   const [alternativesText, setAlternativesText] = useState("");
@@ -279,7 +281,7 @@ export function AddDictionaryModal({
     }
   }, [isOpen, initialWord]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     if (!word.trim()) {
       showToast("Word is required.", "warning");
@@ -325,7 +327,7 @@ export function AddDictionaryModal({
                 tier: errData.tier,
                 message: `You've used all ${errData.limit} dictionary words on the ${TIER_LIMITS[errData.tier as TierName].label} tier. Upgrade your plan to add more.`,
               },
-            })
+            }),
           );
           throw new Error("Limit reached. Please upgrade.");
         }
@@ -333,7 +335,7 @@ export function AddDictionaryModal({
       }
 
       showToast(`"${word.trim()}" added to dictionary!`, "success");
-      
+
       // Refresh dictionary entries in the tab and sync counts
       window.dispatchEvent(new CustomEvent("refresh-dictionary"));
       window.dispatchEvent(new CustomEvent("refresh-dictionary-count"));
@@ -359,7 +361,8 @@ export function AddDictionaryModal({
             Add to Dictionary
           </DialogTitle>
           <DialogDescription className="text-xs">
-            Save custom names, brand terms, and terminology so the AI knows how to preserve them.
+            Save custom names, brand terms, and terminology so the AI knows how
+            to preserve them.
           </DialogDescription>
         </DialogHeader>
 
@@ -440,7 +443,11 @@ export function AddDictionaryModal({
 
           {/* Actions */}
           <div className="mt-6 flex flex-col gap-3">
-            <Button type="submit" disabled={submitting} className="w-full font-bold">
+            <Button
+              type="submit"
+              disabled={submitting}
+              className="w-full font-bold"
+            >
               {submitting ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />

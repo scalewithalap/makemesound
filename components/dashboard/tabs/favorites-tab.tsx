@@ -10,7 +10,7 @@ import {
   Loader2,
   Sparkles,
 } from "lucide-react";
-import { useToast } from "./toast";
+import { useToast } from "../../ui/toast";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 

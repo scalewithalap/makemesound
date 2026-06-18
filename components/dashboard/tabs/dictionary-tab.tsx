@@ -11,7 +11,7 @@ import {
   Loader2,
   X,
 } from "lucide-react";
-import { useToast } from "./toast";
+import { useToast } from "../../ui/toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -30,10 +30,14 @@ interface DictionaryEntry {
 
 const CATEGORY_COLORS = {
   name: "bg-violet-100 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300 border-violet-700/20",
-  brand: "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-700/20",
-  technical: "bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-700/20",
-  slang: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-700/20",
-  general: "bg-slate-100 text-slate-700 dark:bg-slate-950/40 dark:text-slate-300 border-slate-700/20",
+  brand:
+    "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-700/20",
+  technical:
+    "bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-700/20",
+  slang:
+    "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-700/20",
+  general:
+    "bg-slate-100 text-slate-700 dark:bg-slate-950/40 dark:text-slate-300 border-slate-700/20",
 };
 
 const CATEGORIES = [
@@ -49,11 +53,14 @@ export default function DictionaryTab() {
   const [entries, setEntries] = useState<DictionaryEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editingEntry, setEditingEntry] = useState<DictionaryEntry | null>(null);
+  const [editingEntry, setEditingEntry] = useState<DictionaryEntry | null>(
+    null,
+  );
 
   // Form State
   const [word, setWord] = useState("");
-  const [category, setCategory] = useState<DictionaryEntry["category"]>("general");
+  const [category, setCategory] =
+    useState<DictionaryEntry["category"]>("general");
   const [preservationNote, setPreservationNote] = useState("");
   const [correctSpelling, setCorrectSpelling] = useState("");
   const [alternativesText, setAlternativesText] = useState("");
@@ -61,8 +68,11 @@ export default function DictionaryTab() {
 
   // Search & Filter State
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>("all");
-  const [sortBy, setSortBy] = useState<"starred" | "newest" | "alpha">("starred");
+  const [selectedCategoryFilter, setSelectedCategoryFilter] =
+    useState<string>("all");
+  const [sortBy, setSortBy] = useState<"starred" | "newest" | "alpha">(
+    "starred",
+  );
 
   // User limits details
   const [userTier, setUserTier] = useState<TierName>("free");
@@ -130,7 +140,9 @@ export default function DictionaryTab() {
       setCategory(entry.category);
       setPreservationNote(entry.preservation_note || "");
       setCorrectSpelling(entry.correct_spelling || "");
-      setAlternativesText(entry.alternatives ? entry.alternatives.join(", ") : "");
+      setAlternativesText(
+        entry.alternatives ? entry.alternatives.join(", ") : "",
+      );
     } else {
       // Check limits before opening form for creating new words
       if (limit !== Infinity && usedCount >= limit) {
@@ -144,9 +156,12 @@ export default function DictionaryTab() {
               tier: userTier,
               message: `You've used all ${limit} dictionary words on the ${TIER_LIMITS[userTier].label} tier. Upgrade your plan to add more.`,
             },
-          })
+          }),
         );
-        showToast(`Dictionary limit reached (${usedCount}/${limit}). Upgrade to add more!`, "warning");
+        showToast(
+          `Dictionary limit reached (${usedCount}/${limit}). Upgrade to add more!`,
+          "warning",
+        );
         return;
       }
 
@@ -170,7 +185,7 @@ export default function DictionaryTab() {
     setAlternativesText("");
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     if (!word.trim()) {
       showToast("Word is required.", "warning");
@@ -220,7 +235,7 @@ export default function DictionaryTab() {
                 tier: errData.tier,
                 message: `You've used all ${errData.limit} dictionary words on the ${TIER_LIMITS[errData.tier as TierName].label} tier. Upgrade your plan to add more.`,
               },
-            })
+            }),
           );
           throw new Error("Limit reached. Please upgrade.");
         }
@@ -231,7 +246,7 @@ export default function DictionaryTab() {
 
       if (isEdit) {
         setEntries((prev) =>
-          prev.map((t) => (t.id === savedEntry.id ? savedEntry : t))
+          prev.map((t) => (t.id === savedEntry.id ? savedEntry : t)),
         );
         showToast("Word updated successfully!", "success");
       } else {
@@ -255,7 +270,12 @@ export default function DictionaryTab() {
 
   const handleDelete = async (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!confirm("Are you sure you want to delete this word from your dictionary?")) return;
+    if (
+      !confirm(
+        "Are you sure you want to delete this word from your dictionary?",
+      )
+    )
+      return;
 
     try {
       const res = await fetch("/api/dictionary", {
@@ -278,13 +298,18 @@ export default function DictionaryTab() {
     }
   };
 
-  const handleToggleStar = async (entry: DictionaryEntry, e: React.MouseEvent) => {
+  const handleToggleStar = async (
+    entry: DictionaryEntry,
+    e: React.MouseEvent,
+  ) => {
     e.stopPropagation();
     const newStarred = !entry.is_starred;
 
     // Optimistic UI update
     setEntries((prev) =>
-      prev.map((t) => (t.id === entry.id ? { ...t, is_starred: newStarred } : t))
+      prev.map((t) =>
+        t.id === entry.id ? { ...t, is_starred: newStarred } : t,
+      ),
     );
 
     try {
@@ -295,17 +320,17 @@ export default function DictionaryTab() {
       });
 
       if (!res.ok) throw new Error("Failed to toggle star status");
-      
+
       const updated = await res.json();
-      setEntries((prev) =>
-        prev.map((t) => (t.id === entry.id ? updated : t))
-      );
+      setEntries((prev) => prev.map((t) => (t.id === entry.id ? updated : t)));
     } catch (err) {
       console.error(err);
       showToast("Failed to update status.", "error");
       // Revert optimistic update
       setEntries((prev) =>
-        prev.map((t) => (t.id === entry.id ? { ...t, is_starred: !newStarred } : t))
+        prev.map((t) =>
+          t.id === entry.id ? { ...t, is_starred: !newStarred } : t,
+        ),
       );
     }
   };
@@ -327,12 +352,15 @@ export default function DictionaryTab() {
                 tier: userTier,
                 message: `You've used all ${limit} dictionary words on the ${TIER_LIMITS[userTier].label} tier. Upgrade your plan to add more.`,
               },
-            })
+            }),
           );
-          showToast(`Limit reached. Upgrade to add "${selectedWord}"`, "warning");
+          showToast(
+            `Limit reached. Upgrade to add "${selectedWord}"`,
+            "warning",
+          );
           return;
         }
-        
+
         // Pre-fill form and open it
         setEditingEntry(null);
         setWord(selectedWord);
@@ -356,12 +384,17 @@ export default function DictionaryTab() {
       const matchesSearch =
         entry.word.toLowerCase().includes(searchQuery.toLowerCase()) ||
         (entry.preservation_note &&
-          entry.preservation_note.toLowerCase().includes(searchQuery.toLowerCase())) ||
+          entry.preservation_note
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase())) ||
         (entry.correct_spelling &&
-          entry.correct_spelling.toLowerCase().includes(searchQuery.toLowerCase()));
+          entry.correct_spelling
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase()));
 
       const matchesCategory =
-        selectedCategoryFilter === "all" || entry.category === selectedCategoryFilter;
+        selectedCategoryFilter === "all" ||
+        entry.category === selectedCategoryFilter;
 
       return matchesSearch && matchesCategory;
     })
@@ -369,9 +402,13 @@ export default function DictionaryTab() {
       if (sortBy === "starred") {
         if (a.is_starred && !b.is_starred) return -1;
         if (!a.is_starred && b.is_starred) return 1;
-        return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+        return (
+          new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+        );
       } else if (sortBy === "newest") {
-        return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+        return (
+          new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+        );
       } else {
         return a.word.localeCompare(b.word);
       }
@@ -387,7 +424,7 @@ export default function DictionaryTab() {
           tier: userTier,
           message: `Unlock unlimited dictionary capacity. Teach the AI all your names, brand terminology, and phrases!`,
         },
-      })
+      }),
     );
   };
 
@@ -395,7 +432,9 @@ export default function DictionaryTab() {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-8 text-muted-foreground bg-background">
         <Loader2 className="w-6 h-6 animate-spin text-foreground mb-2" />
-        <span className="text-xs font-bold uppercase tracking-wider">Loading dictionary...</span>
+        <span className="text-xs font-bold uppercase tracking-wider">
+          Loading dictionary...
+        </span>
       </div>
     );
   }
@@ -411,100 +450,110 @@ export default function DictionaryTab() {
               onSubmit={handleSubmit}
               className="bg-card border-2 border-border shadow-neo rounded-xl p-4 space-y-3.5 animate-scale-up"
             >
-            <div className="flex items-center justify-between border-b-2 border-border/10 pb-2 mb-1">
-              <span className="text-xs font-black text-foreground flex items-center gap-1.5 uppercase tracking-wider">
-                <BookA className="w-3.5 h-3.5" />
-                {editingEntry ? "Edit Word" : "Add Word to AI"}
-              </span>
-              <Button
-                type="button"
-                onClick={handleCloseForm}
-                variant="ghost"
-                size="icon-xs"
-                className="text-muted-foreground hover:text-foreground shrink-0 rounded-md"
-              >
-                <X className="w-3.5 h-3.5" />
-              </Button>
-            </div>
+              <div className="flex items-center justify-between border-b-2 border-border/10 pb-2 mb-1">
+                <span className="text-xs font-black text-foreground flex items-center gap-1.5 uppercase tracking-wider">
+                  <BookA className="w-3.5 h-3.5" />
+                  {editingEntry ? "Edit Word" : "Add Word to AI"}
+                </span>
+                <Button
+                  type="button"
+                  onClick={handleCloseForm}
+                  variant="ghost"
+                  size="icon-xs"
+                  className="text-muted-foreground hover:text-foreground shrink-0 rounded-md"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </Button>
+              </div>
 
-            {/* Word & Category */}
-            <div className="flex gap-2.5">
-              <div className="flex-1">
+              {/* Word & Category */}
+              <div className="flex gap-2.5">
+                <div className="flex-1">
+                  <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
+                    Word/Phrase <span className="text-rose-500">*</span>
+                  </label>
+                  <Input
+                    type="text"
+                    required
+                    maxLength={60}
+                    placeholder="e.g., Makemesound"
+                    value={word}
+                    onChange={(e) => setWord(e.target.value)}
+                  />
+                </div>
+                <div className="relative w-28 shrink-0">
+                  <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
+                    Category
+                  </label>
+                  <select
+                    value={category}
+                    onChange={(e) =>
+                      setCategory(e.target.value as DictionaryEntry["category"])
+                    }
+                    className="w-full h-10 px-2.5 bg-card hover:bg-muted text-foreground border-2 border-border font-bold text-xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-lg"
+                  >
+                    {CATEGORIES.map((cat) => (
+                      <option key={cat.value} value={cat.value}>
+                        {cat.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Preservation Note */}
+              <div>
                 <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
-                  Word/Phrase <span className="text-rose-500">*</span>
+                  Preservation Note / Instructions
+                </label>
+                <Textarea
+                  placeholder="Instructions (e.g., 'Do not translate, keep as brand name')"
+                  value={preservationNote}
+                  onChange={(e) => setPreservationNote(e.target.value)}
+                  className="w-full min-h-[50px] resize-none text-xs"
+                />
+              </div>
+
+              {/* Spelling Correction */}
+              <div>
+                <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
+                  Spelling Correction (Optional)
                 </label>
                 <Input
                   type="text"
-                  required
-                  maxLength={60}
-                  placeholder="e.g., Makemesound"
-                  value={word}
-                  onChange={(e) => setWord(e.target.value)}
+                  placeholder="e.g. Correct spelling if written poorly"
+                  value={correctSpelling}
+                  onChange={(e) => setCorrectSpelling(e.target.value)}
+                  className="text-xs"
                 />
               </div>
-              <div className="relative w-28 shrink-0">
+
+              {/* Alternatives */}
+              <div>
                 <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
-                  Category
+                  Synonyms / Alternatives (Optional, comma-separated)
                 </label>
-                <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value as DictionaryEntry["category"])}
-                  className="w-full h-10 px-2.5 bg-card hover:bg-muted text-foreground border-2 border-border font-bold text-xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-lg"
-                >
-                  {CATEGORIES.map((cat) => (
-                    <option key={cat.value} value={cat.value}>
-                      {cat.label}
-                    </option>
-                  ))}
-                </select>
+                <Input
+                  type="text"
+                  placeholder="e.g. MMS, Make Me Sound"
+                  value={alternativesText}
+                  onChange={(e) => setAlternativesText(e.target.value)}
+                  className="text-xs"
+                />
               </div>
-            </div>
 
-            {/* Preservation Note */}
-            <div>
-              <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
-                Preservation Note / Instructions
-              </label>
-              <Textarea
-                placeholder="Instructions (e.g., 'Do not translate, keep as brand name')"
-                value={preservationNote}
-                onChange={(e) => setPreservationNote(e.target.value)}
-                className="w-full min-h-[50px] resize-none text-xs"
-              />
-            </div>
-
-            {/* Spelling Correction */}
-            <div>
-              <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
-                Spelling Correction (Optional)
-              </label>
-              <Input
-                type="text"
-                placeholder="e.g. Correct spelling if written poorly"
-                value={correctSpelling}
-                onChange={(e) => setCorrectSpelling(e.target.value)}
-                className="text-xs"
-              />
-            </div>
-
-            {/* Alternatives */}
-            <div>
-              <label className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-1">
-                Synonyms / Alternatives (Optional, comma-separated)
-              </label>
-              <Input
-                type="text"
-                placeholder="e.g. MMS, Make Me Sound"
-                value={alternativesText}
-                onChange={(e) => setAlternativesText(e.target.value)}
-                className="text-xs"
-              />
-            </div>
-
-            {/* Submit */}
-            <Button type="submit" disabled={submitting} className="w-full font-bold text-xs">
-              {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Save Entry"}
-            </Button>
+              {/* Submit */}
+              <Button
+                type="submit"
+                disabled={submitting}
+                className="w-full font-bold text-xs"
+              >
+                {submitting ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  "Save Entry"
+                )}
+              </Button>
             </form>
           </div>
         ) : (
@@ -532,7 +581,9 @@ export default function DictionaryTab() {
               </div>
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as "starred" | "newest" | "alpha")}
+                onChange={(e) =>
+                  setSortBy(e.target.value as "starred" | "newest" | "alpha")
+                }
                 className="h-9 px-2 bg-card border-2 border-border rounded-lg text-[10px] font-black uppercase tracking-wider text-foreground cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring"
               >
                 <option value="starred">Starred</option>
@@ -624,7 +675,9 @@ export default function DictionaryTab() {
                         >
                           <Star
                             className={`w-3.5 h-3.5 ${
-                              entry.is_starred ? "fill-amber-400 text-amber-400" : ""
+                              entry.is_starred
+                                ? "fill-amber-400 text-amber-400"
+                                : ""
                             }`}
                           />
                         </button>
@@ -639,24 +692,31 @@ export default function DictionaryTab() {
                     )}
 
                     {/* Meta Section: Spell & Alts */}
-                    {(entry.correct_spelling || (entry.alternatives && entry.alternatives.length > 0)) && (
+                    {(entry.correct_spelling ||
+                      (entry.alternatives &&
+                        entry.alternatives.length > 0)) && (
                       <div className="text-[9px] font-bold text-foreground/80 space-y-0.5 bg-muted/50 border border-border/10 rounded-md p-1.5">
                         {entry.correct_spelling && (
                           <div className="flex items-center gap-1 font-semibold">
                             <span className="text-muted-foreground uppercase text-[8px] font-black">
                               Spell As:
                             </span>
-                            <span className="font-mono">{entry.correct_spelling}</span>
-                          </div>
-                        )}
-                        {entry.alternatives && entry.alternatives.length > 0 && (
-                          <div className="flex items-center gap-1 font-semibold">
-                            <span className="text-muted-foreground uppercase text-[8px] font-black">
-                              Synonyms:
+                            <span className="font-mono">
+                              {entry.correct_spelling}
                             </span>
-                            <span className="font-mono">{entry.alternatives.join(", ")}</span>
                           </div>
                         )}
+                        {entry.alternatives &&
+                          entry.alternatives.length > 0 && (
+                            <div className="flex items-center gap-1 font-semibold">
+                              <span className="text-muted-foreground uppercase text-[8px] font-black">
+                                Synonyms:
+                              </span>
+                              <span className="font-mono">
+                                {entry.alternatives.join(", ")}
+                              </span>
+                            </div>
+                          )}
                       </div>
                     )}
 
@@ -707,10 +767,12 @@ export default function DictionaryTab() {
                     usedCount >= limit
                       ? "bg-rose-500"
                       : usedCount >= limit * 0.8
-                      ? "bg-amber-500"
-                      : "bg-primary"
+                        ? "bg-amber-500"
+                        : "bg-primary"
                   }`}
-                  style={{ width: `${Math.min(100, (usedCount / limit) * 100)}%` }}
+                  style={{
+                    width: `${Math.min(100, (usedCount / limit) * 100)}%`,
+                  }}
                 />
               </div>
               {userTier !== "gold" && (
@@ -739,7 +801,11 @@ export default function DictionaryTab() {
           )}
 
           {/* Create Button */}
-          <Button onClick={() => handleOpenForm(null)} variant="outline" className="w-full font-bold text-xs">
+          <Button
+            onClick={() => handleOpenForm(null)}
+            variant="outline"
+            className="w-full font-bold text-xs"
+          >
             <Plus className="w-4 h-4" />
             Add Word to AI
           </Button>

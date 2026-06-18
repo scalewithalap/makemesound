@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { Flame, ShieldAlert, Award } from "lucide-react";
-import { useToast } from "./toast";
+import { useToast } from "../../ui/toast";
 import { useRouter } from "next/navigation";
 
 export interface StreakData {

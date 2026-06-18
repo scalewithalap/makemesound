@@ -1,5 +1,5 @@
 import { createServer } from "@/lib/db/supabase";
-import Navbar from "@/components/marketing/navbar";
+import Navbar from "@/components/marketing/header";
 import Footer from "@/components/marketing/footer";
 
 export default async function MarketingLayout({

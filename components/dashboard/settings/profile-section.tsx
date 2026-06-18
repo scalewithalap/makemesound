@@ -3,7 +3,7 @@
 import React, { useState, useRef } from "react";
 import { createBrowserClient } from "@supabase/ssr";
 import { Camera, Loader2, Sparkles } from "lucide-react";
-import { useToast } from "../toast";
+import { useToast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
 import { updateProfile } from "@/app/dashboard/settings/actions";
 import { useRouter } from "next/navigation";
@@ -30,7 +30,7 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
 
   const supabase = createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
   );
 
   // Initials for avatar fallback
@@ -57,7 +57,10 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
     // Validate type
     const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
     if (!allowedTypes.includes(file.type)) {
-      showToast("Invalid file type. Only JPEG, PNG and WebP are allowed. 🖼️", "error");
+      showToast(
+        "Invalid file type. Only JPEG, PNG and WebP are allowed. 🖼️",
+        "error",
+      );
       return;
     }
 
@@ -74,9 +77,9 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
       // Upload file with upsert
       const { error: uploadError } = await supabase.storage
         .from("avatars")
-        .upload(filePath, file, { 
+        .upload(filePath, file, {
           upsert: true,
-          contentType: file.type 
+          contentType: file.type,
         });
 
       if (uploadError) {
@@ -86,9 +89,9 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
       setUploadProgress(70);
 
       // Get public URL
-      const { data: { publicUrl: newAvatarUrl } } = supabase.storage
-        .from("avatars")
-        .getPublicUrl(filePath);
+      const {
+        data: { publicUrl: newAvatarUrl },
+      } = supabase.storage.from("avatars").getPublicUrl(filePath);
 
       // Append random query param to bust cache
       const cacheBustedUrl = `${newAvatarUrl}?t=${Date.now()}`;
@@ -96,9 +99,9 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
       // Update user profile table
       const { error: updateError } = await supabase
         .from("profiles")
-        .update({ 
+        .update({
           avatar_url: cacheBustedUrl,
-          updated_at: new Date().toISOString() 
+          updated_at: new Date().toISOString(),
         })
         .eq("id", user.id);
 
@@ -109,12 +112,13 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
       setUploadProgress(100);
       setAvatarUrl(cacheBustedUrl);
       showToast("Avatar updated successfully! 📷", "success");
-      
+
       // Refresh router to propagate changes to sidebar/headers
       router.refresh();
     } catch (err) {
       console.error("Avatar upload failed:", err);
-      const message = err instanceof Error ? err.message : "Failed to upload avatar.";
+      const message =
+        err instanceof Error ? err.message : "Failed to upload avatar.";
       showToast(message, "error");
     } finally {
       setIsUploading(false);
@@ -122,7 +126,7 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
     }
   };
 
-  const handleSaveProfile = async (e: React.FormEvent) => {
+  const handleSaveProfile = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     if (!displayName || displayName.trim().length === 0) {
       showToast("Display name cannot be empty.", "error");
@@ -138,7 +142,8 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
       showToast("Profile details updated! ✨", "success");
       router.refresh();
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Failed to update profile.";
+      const message =
+        err instanceof Error ? err.message : "Failed to update profile.";
       showToast(message, "error");
     } finally {
       setIsSaving(false);
@@ -148,9 +153,7 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
   return (
     <div className="space-y-6">
       <div className="border-b-2 border-border pb-4">
-        <h3 className="text-lg font-black text-foreground">
-          Profile Settings
-        </h3>
+        <h3 className="text-lg font-black text-foreground">Profile Settings</h3>
         <p className="text-xs text-muted-foreground font-semibold">
           Manage your public avatar, display name, and account details.
         </p>
@@ -182,7 +185,9 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
               {/* Upload Hover Overlay */}
               <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center text-white">
                 <Camera className="w-5 h-5 mb-0.5" />
-                <span className="text-[8px] font-black uppercase tracking-wider">Change</span>
+                <span className="text-[8px] font-black uppercase tracking-wider">
+                  Change
+                </span>
               </div>
 
               {/* Uploading Spinner */}
@@ -205,9 +210,12 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
           </div>
 
           <div className="text-center sm:text-left space-y-1">
-            <h4 className="text-sm font-black text-foreground">Profile Picture</h4>
+            <h4 className="text-sm font-black text-foreground">
+              Profile Picture
+            </h4>
             <p className="text-[11px] text-muted-foreground font-bold leading-normal max-w-xs">
-              Supports JPEG, PNG, or WebP. Maximum size 2MB. Your avatar updates across the workspace.
+              Supports JPEG, PNG, or WebP. Maximum size 2MB. Your avatar updates
+              across the workspace.
             </p>
           </div>
         </div>
@@ -225,12 +233,16 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
               className="w-full px-3.5 py-2 rounded-lg border-2 border-border bg-muted text-muted-foreground font-bold text-sm cursor-not-allowed select-all"
             />
             <span className="text-[9px] text-muted-foreground/75 font-semibold block leading-tight">
-              Email changes are managed securely through password reset or customer support.
+              Email changes are managed securely through password reset or
+              customer support.
             </span>
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="displayName" className="text-[10px] font-black uppercase tracking-wider text-foreground block">
+            <label
+              htmlFor="displayName"
+              className="text-[10px] font-black uppercase tracking-wider text-foreground block"
+            >
               Display Name
             </label>
             <input
@@ -249,13 +261,15 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
               Subscription Plan
             </label>
             <div className="flex items-center gap-2">
-              <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase border-2 border-border shadow-3xs ${
-                user.subscriptionTier.toLowerCase() === "gold"
-                  ? "bg-amber-400 text-foreground"
-                  : user.subscriptionTier.toLowerCase() === "silver"
-                  ? "bg-zinc-350 text-foreground"
-                  : "bg-muted text-muted-foreground"
-              }`}>
+              <span
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase border-2 border-border shadow-3xs ${
+                  user.subscriptionTier.toLowerCase() === "gold"
+                    ? "bg-amber-400 text-foreground"
+                    : user.subscriptionTier.toLowerCase() === "silver"
+                      ? "bg-zinc-350 text-foreground"
+                      : "bg-muted text-muted-foreground"
+                }`}
+              >
                 <Sparkles className="w-3.5 h-3.5 fill-current shrink-0" />
                 {user.subscriptionTier} Plan
               </span>

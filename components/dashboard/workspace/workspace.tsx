@@ -6,17 +6,23 @@ import Link from "next/link";
 import { initiateConversation } from "@/app/dashboard/actions";
 import { BookA, Sparkles, Blocks, CircleHelp } from "lucide-react";
 import OnboardingWelcome from "./onboarding";
-import DictionaryTab from "./dictionary-tab";
-import TemplatesTab from "./templates-tab";
+import DictionaryTab from "../tabs/dictionary-tab";
+import TemplatesTab from "../tabs/templates-tab";
 import { trackEventClient } from "@/lib/analytics/client";
-import UpgradeModal, { type UpgradeModalContext } from "./upgrade-modal";
+import UpgradeModal, {
+  type UpgradeModalContext,
+} from "../modals/upgrade-modal";
 import { type TierName } from "@/lib/config/tier-limits";
 import { TONE_PRESETS } from "@/lib/config/tones";
-import { useToast } from "./toast";
-import { type StreakData } from "./streak-badge";
+import { useToast } from "../../ui/toast";
+import { type StreakData } from "../shared/streak-badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ToneModal, SaveTemplateModal, AddDictionaryModal } from "./workspace-modals";
+import {
+  ToneModal,
+  SaveTemplateModal,
+  AddDictionaryModal,
+} from "../modals/workspace-modals";
 import { WorkspaceInputForm } from "./workspace-input-form";
 import { WorkspaceWelcome } from "./workspace-welcome";
 import { MessageThread } from "./message-thread";
@@ -45,25 +51,22 @@ interface WorkspaceProps {
 const EMPTY_MESSAGES: Message[] = [];
 
 // Helper to get selection caret coordinates in a textarea for precise tooltip positioning
-function getTextareaCaretCoordinates(textarea: HTMLTextAreaElement, position: number) {
+function getTextareaCaretCoordinates(
+  textarea: HTMLTextAreaElement,
+  position: number,
+) {
   const style = window.getComputedStyle(textarea);
 
   const div = document.createElement("div");
   document.body.appendChild(div);
 
-  const properties = [
+  const paddingLeft = parseFloat(style.paddingLeft || "0");
+  const paddingRight = parseFloat(style.paddingRight || "0");
+  const borderLeftWidth = parseFloat(style.borderLeftWidth || "0");
+  const borderTopWidth = parseFloat(style.borderTopWidth || "0");
+
+  const copyProperties = [
     "direction",
-    "box-sizing",
-    "width",
-    "height",
-    "overflow-x",
-    "overflow-y",
-    "border-width",
-    "border-style",
-    "padding-top",
-    "padding-right",
-    "padding-bottom",
-    "padding-left",
     "font-style",
     "font-variant",
     "font-weight",
@@ -82,14 +85,34 @@ function getTextareaCaretCoordinates(textarea: HTMLTextAreaElement, position: nu
     "-moz-tab-size",
   ];
 
-  properties.forEach((prop) => {
+  copyProperties.forEach((prop) => {
     div.style.setProperty(prop, style.getPropertyValue(prop));
   });
 
+  // Manually style the mirror div for layout and wrapping
   div.style.position = "absolute";
   div.style.visibility = "hidden";
   div.style.whiteSpace = "pre-wrap";
   div.style.wordBreak = "break-word";
+  div.style.overflowWrap = "break-word";
+
+  // Set padding
+  div.style.paddingTop = style.paddingTop;
+  div.style.paddingRight = style.paddingRight;
+  div.style.paddingBottom = style.paddingBottom;
+  div.style.paddingLeft = style.paddingLeft;
+
+  // Set borders to 0 so offsetLeft/offsetTop are relative to the padding boundary
+  div.style.borderWidth = "0";
+  div.style.borderStyle = "none";
+
+  // Use content-box for the mirror div, and set width to the exact content width of the textarea
+  div.style.boxSizing = "content-box";
+  const clientWidth =
+    textarea.clientWidth || textarea.getBoundingClientRect().width;
+  const contentWidth = Math.max(0, clientWidth - paddingLeft - paddingRight);
+  div.style.width = `${contentWidth}px`;
+  div.style.height = "auto";
 
   const text = textarea.value.substring(0, position);
   div.textContent = text;
@@ -102,8 +125,8 @@ function getTextareaCaretCoordinates(textarea: HTMLTextAreaElement, position: nu
   const spanOffsetTop = span.offsetTop;
   const spanOffsetLeft = span.offsetLeft;
 
-  const x = rect.left + spanOffsetLeft - textarea.scrollLeft;
-  const y = rect.top + spanOffsetTop - textarea.scrollTop;
+  const x = rect.left + borderLeftWidth + spanOffsetLeft - textarea.scrollLeft;
+  const y = rect.top + borderTopWidth + spanOffsetTop - textarea.scrollTop;
 
   document.body.removeChild(div);
 
@@ -464,15 +487,18 @@ export default function Workspace({
 
         if (text && text.length > 0 && text.length <= 60) {
           setSelectedText(text);
-          const caretCoords = getTextareaCaretCoordinates(textarea, textarea.selectionEnd);
+          const caretCoords = getTextareaCaretCoordinates(
+            textarea,
+            textarea.selectionEnd,
+          );
           const textareaRect = textarea.getBoundingClientRect();
-          
+
           setTooltipPos({
             x: Math.min(
               textareaRect.right - 80,
-              Math.max(textareaRect.left + 80, caretCoords.x)
+              Math.max(textareaRect.left + 80, caretCoords.x),
             ),
-            y: caretCoords.y + 24, // 24px below the selected text line
+            y: caretCoords.y + 28, // 28px below the selected text line to clear the selection highlight
           });
           return;
         }
@@ -943,7 +969,7 @@ export default function Workspace({
       // Step 5: Refresh server components or redirect to load the true DB state
       if (!initialConversationId) {
         // First message of a new conversation: route to the chat page
-        router.push(`/dashboard/c/${activeId}`);
+        router.push(`/dashboard/thread/${activeId}`);
       } else {
         // Subsequent message: refresh server data to sync sidebar and page history
         router.refresh();
@@ -1272,9 +1298,8 @@ export default function Workspace({
             type="button"
             onMouseDown={(e) => e.preventDefault()} // Keep selection active!
             onClick={handleQuickAddToDictionary}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-850 dark:hover:bg-zinc-700 text-white text-[11px] font-semibold tracking-wide rounded-full shadow-lg border border-zinc-800 dark:border-zinc-700 cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 select-none"
+            className="flex items-center gap-1.5 px-2.5 bg-zinc-900 dark:bg-zinc-800 text-white py-1 text-sm border border-border/70 font-medium rounded-md shadow-md cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 select-none"
           >
-            <BookA className="w-3.5 h-3.5 text-violet-400" />
             <span>Add to Dictionary</span>
           </button>
         </div>
