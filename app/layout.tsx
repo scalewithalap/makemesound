@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Bricolage_Grotesque } from "next/font/google";
+import { DM_Sans, Host_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -10,7 +10,7 @@ const sans = DM_Sans({
   variable: "--font-sans",
 });
 
-const heading = Bricolage_Grotesque({
+const heading = Host_Grotesk({
   variable: "--font-heading",
   subsets: ["latin"],
 });

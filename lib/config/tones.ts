@@ -5,12 +5,17 @@ export interface ToneOption {
 
 export interface ToneGroup {
   group: string;
+  emoji: string;
+  description: string;
   options: ToneOption[];
 }
 
 export const TONE_PRESETS: ToneGroup[] = [
   {
     group: "Angry",
+    emoji: "😡",
+    description:
+      "Express firm boundaries, cold displeasure, or urgent dissatisfaction.",
     options: [
       { value: "angry_urgent", label: "Urgent Dissatisfaction" },
       { value: "angry_boundary", label: "Firm Boundary" },
@@ -23,6 +28,9 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Apologetic",
+    emoji: "🙏",
+    description:
+      "Take accountability, express sincere regret, and extend peace offerings.",
     options: [
       { value: "apologetic_sincere", label: "Heartfelt Apology" },
       { value: "apologetic_accountable", label: "Full Accountability" },
@@ -35,6 +43,9 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Confident",
+    emoji: "💪",
+    description:
+      "Project leadership, unshakeable poise, and decisive authority.",
     options: [
       { value: "confident_leadership", label: "Leadership Presence" },
       { value: "confident_decisive", label: "Decisive Authority" },
@@ -47,6 +58,9 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Cool",
+    emoji: "😎",
+    description:
+      "Sound nonchalant, effortlessly casual, or sleek and detached.",
     options: [
       { value: "cool_casual", label: "Effortlessly Casual" },
       { value: "cool_detached", label: "Detached Calm" },
@@ -59,6 +73,9 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Empathetic",
+    emoji: "🤗",
+    description:
+      "Provide emotional validation, comfort, and supportive listening.",
     options: [
       { value: "empathetic_validating", label: "Emotional Validation" },
       { value: "empathetic_comforting", label: "Gentle Comfort" },
@@ -71,6 +88,8 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Flirty",
+    emoji: "😏",
+    description: "Add playful teasing, magnetic charm, and witty banter.",
     options: [
       { value: "flirty_banter", label: "Playful Banter" },
       { value: "flirty_tease", label: "Subtle Teasing" },
@@ -83,6 +102,8 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Humorous",
+    emoji: "😂",
+    description: "Inject sharp wit, dry deadpan comedy, or wholesome wordplay.",
     options: [
       { value: "humorous_witty", label: "Sharp Wit" },
       { value: "humorous_self_deprecating", label: "Self-Deprecating" },
@@ -95,6 +116,9 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Mysterious",
+    emoji: "🔮",
+    description:
+      "Create cryptic intrigue, enigmatic allure, or hushed secrets.",
     options: [
       { value: "mysterious_enigmatic", label: "Enigmatic Allure" },
       { value: "mysterious_cryptic", label: "Cryptic Intrigue" },
@@ -107,6 +131,9 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Persuasive",
+    emoji: "🎯",
+    description:
+      "Craft compelling arguments, urgent calls to action, and emotional appeals.",
     options: [
       { value: "persuasive_compelling", label: "Compelling Argument" },
       { value: "persuasive_urgency", label: "Urgency Driver" },
@@ -119,6 +146,9 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Polite",
+    emoji: "🤝",
+    description:
+      "Cushion requests with diplomatic grace and respectful deference.",
     options: [
       { value: "polite_positive", label: "Positive Politeness" },
       { value: "polite_negative", label: "Negative Politeness" },
@@ -131,6 +161,9 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Professional",
+    emoji: "💼",
+    description:
+      "Tailor messages for executive briefs, status updates, and communication.",
     options: [
       { value: "professional_executive", label: "Executive Brief" },
       { value: "professional_client", label: "Client-Facing" },
@@ -143,6 +176,9 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Romantic",
+    emoji: "💖",
+    description:
+      "Share deep vulnerability, poetic softness, and warm devotion.",
     options: [
       { value: "romantic_vulnerable", label: "Deep Vulnerability" },
       { value: "romantic_warmth", label: "Affectionate Warmth" },
@@ -155,6 +191,9 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Rude",
+    emoji: "💀",
+    description:
+      "Deliver brutally blunt feedback with zero filter or passive-aggressive edge.",
     options: [
       { value: "rude_honest", label: "Brutally Honest" },
       { value: "rude_blunt", label: "Completely Blunt" },
@@ -167,6 +206,9 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Warm",
+    emoji: "☀️",
+    description:
+      "Radiate friendly goodwill, open encouragement & heartfelt gratitude.",
     options: [
       { value: "warm_friendly", label: "Genuinely Friendly" },
       { value: "warm_encouraging", label: "Cheerful Encouragement" },
