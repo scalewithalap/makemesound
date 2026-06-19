@@ -48,33 +48,45 @@ export function WorkspaceWelcome({
   onSaveTemplateClick,
   error,
 }: WorkspaceWelcomeProps) {
-  const getGreeting = () => {
+  const getGreetingConfig = () => {
     const hours = new Date().getHours();
-    if (hours < 12) return "Good morning";
-    if (hours < 17) return "Good afternoon";
-    return "Good evening";
+    if (hours < 12) {
+      return {
+        greeting: "Good morning",
+        emoji: "🌅",
+      };
+    }
+    if (hours < 17) {
+      return {
+        greeting: "Good afternoon",
+        emoji: "🌞",
+      };
+    }
+    return {
+      greeting: "Good evening",
+      emoji: "🌚",
+    };
   };
+
+  const { greeting, emoji } = getGreetingConfig();
 
   return (
     <div className="max-w-4xl w-full mx-auto px-6 sm:px-8 py-0 flex-1 flex flex-col items-center justify-center">
       {/* Greeting */}
-      <div className="flex items-center gap-3 mb-6 animate-fade-in-up delay-75">
-        <svg
-          className="w-10 h-10 text-amber-500 shrink-0"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+      <div className="flex items-center gap-2 mb-6 animate-fade-in-up delay-75">
+        <span
+          className="text-3xl sm:text-4xl select-none leading-none shrink-0"
+          role="img"
+          aria-label="greeting emoji"
         >
-          <path
-            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <h2 className="text-3xl sm:text-4xl font-black text-foreground select-none">
-          {getGreeting()}, {userName}.
+          {emoji}
+        </span>
+        <h2 className="text-3xl sm:text-5xl font-bold text-foreground select-none">
+          {greeting},{" "}
+          <span className="underline underline-offset-3 decoration-primary">
+            {userName}
+          </span>
+          .
         </h2>
       </div>
 

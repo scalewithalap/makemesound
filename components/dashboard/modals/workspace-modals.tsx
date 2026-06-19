@@ -16,6 +16,11 @@ import { TONE_PRESETS } from "@/lib/config/tones";
 import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 import { cn } from "@/lib/utils";
 import { useToast } from "../../ui/toast";
+import {
+  TONE_ICONS,
+  TONE_ICON_COLORS,
+  TONE_CONTAINER_COLORS,
+} from "@/components/dashboard/common/tone-styles";
 
 interface ToneModalProps {
   isOpen: boolean;
@@ -62,9 +67,30 @@ export function ToneModal({
                     : "border-border bg-card hover:bg-muted/40 hover:border-border/80 shadow-neo-sm hover:-translate-y-0.5 hover:shadow-neo active:translate-y-0",
                 )}
               >
-                <div className="text-xl mt-0.5 p-1.5 bg-muted/60 dark:bg-muted/20 rounded-lg shrink-0 leading-none">
-                  {group.emoji}
-                </div>
+                {(() => {
+                  const iconKey = group.emoji.toLowerCase();
+                  const IconComponent = TONE_ICONS[iconKey];
+                  const iconColor =
+                    TONE_ICON_COLORS[iconKey] || "text-muted-foreground";
+                  const containerColor =
+                    TONE_CONTAINER_COLORS[iconKey] ||
+                    "bg-muted/60 dark:bg-muted/20 border-transparent";
+
+                  return (
+                    <div
+                      className={cn(
+                        "p-2 border-2 rounded-xl shrink-0 flex items-center justify-center shadow-neo-sm mt-0.5",
+                        containerColor,
+                      )}
+                    >
+                      {IconComponent ? (
+                        <IconComponent className={cn("w-5 h-5", iconColor)} />
+                      ) : (
+                        <span className="text-lg">🎨</span>
+                      )}
+                    </div>
+                  );
+                })()}
                 <div className="flex-1 min-w-0">
                   <span className="text-lg font-black text-foreground block">
                     {group.group}

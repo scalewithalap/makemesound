@@ -13,7 +13,7 @@ export interface ToneGroup {
 export const TONE_PRESETS: ToneGroup[] = [
   {
     group: "Angry",
-    emoji: "😡",
+    emoji: "Angry",
     description:
       "Express firm boundaries, cold displeasure, or urgent dissatisfaction.",
     options: [
@@ -28,7 +28,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Apologetic",
-    emoji: "🙏",
+    emoji: "HeartHandshake",
     description:
       "Take accountability, express sincere regret, and extend peace offerings.",
     options: [
@@ -43,7 +43,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Confident",
-    emoji: "💪",
+    emoji: "Crown",
     description:
       "Project leadership, unshakeable poise, and decisive authority.",
     options: [
@@ -58,7 +58,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Cool",
-    emoji: "😎",
+    emoji: "Glasses",
     description:
       "Sound nonchalant, effortlessly casual, or sleek and detached.",
     options: [
@@ -73,7 +73,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Empathetic",
-    emoji: "🤗",
+    emoji: "HandHeart",
     description:
       "Provide emotional validation, comfort, and supportive listening.",
     options: [
@@ -88,7 +88,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Flirty",
-    emoji: "😏",
+    emoji: "Flame",
     description: "Add playful teasing, magnetic charm, and witty banter.",
     options: [
       { value: "flirty_banter", label: "Playful Banter" },
@@ -102,7 +102,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Humorous",
-    emoji: "😂",
+    emoji: "Laugh",
     description: "Inject sharp wit, dry deadpan comedy, or wholesome wordplay.",
     options: [
       { value: "humorous_witty", label: "Sharp Wit" },
@@ -115,8 +115,23 @@ export const TONE_PRESETS: ToneGroup[] = [
     ],
   },
   {
+    group: "Legal",
+    emoji: "Scale",
+    description:
+      "Craft precise legal-toned language for contracts, notices, and compliance.",
+    options: [
+      { value: "legal_contractual", label: "Contractual Precision" },
+      { value: "legal_notice", label: "Formal Notice" },
+      { value: "legal_compliance", label: "Compliance Advisory" },
+      { value: "legal_dispute", label: "Dispute Resolution" },
+      { value: "legal_rights", label: "Rights Assertion" },
+      { value: "legal_liability", label: "Liability Shield" },
+      { value: "legal_diligence", label: "Due Diligence" },
+    ],
+  },
+  {
     group: "Mysterious",
-    emoji: "🔮",
+    emoji: "Eye",
     description:
       "Create cryptic intrigue, enigmatic allure, or hushed secrets.",
     options: [
@@ -131,7 +146,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Persuasive",
-    emoji: "🎯",
+    emoji: "Target",
     description:
       "Craft compelling arguments, urgent calls to action, and emotional appeals.",
     options: [
@@ -146,7 +161,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Polite",
-    emoji: "🤝",
+    emoji: "Handshake",
     description:
       "Cushion requests with diplomatic grace and respectful deference.",
     options: [
@@ -161,7 +176,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Professional",
-    emoji: "💼",
+    emoji: "Briefcase",
     description:
       "Tailor messages for executive briefs, status updates, and communication.",
     options: [
@@ -176,7 +191,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Romantic",
-    emoji: "💖",
+    emoji: "Heart",
     description:
       "Share deep vulnerability, poetic softness, and warm devotion.",
     options: [
@@ -191,7 +206,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Rude",
-    emoji: "💀",
+    emoji: "Skull",
     description:
       "Deliver brutally blunt feedback with zero filter or passive-aggressive edge.",
     options: [
@@ -206,7 +221,7 @@ export const TONE_PRESETS: ToneGroup[] = [
   },
   {
     group: "Warm",
-    emoji: "☀️",
+    emoji: "Sun",
     description:
       "Radiate friendly goodwill, open encouragement & heartfelt gratitude.",
     options: [
@@ -375,6 +390,28 @@ export const TONE_MATRIX: Record<string, string> = {
 
   humorous_wholesome:
     "Rewrite the message with wholesome, feel-good humor: warm, inclusive comedy that makes everyone smile without anyone being the butt of the joke. Use gentle situational comedy, uplifting punchlines, and a sunny optimism. Think 'dad joke meets genuine warmth.' BOUNDARY: Keep humor family-friendly and kind — no edge, no sarcasm, no punching down. Preserve all factual details and DICTIONARY terms exactly.",
+
+  // ──────────────────────────── Legal ────────────────────────────
+  legal_contractual:
+    "Rewrite the message with contractual precision: use airtight, binding-agreement language with clearly defined terms and obligations. Employ precise legal phrasing ('hereby', 'notwithstanding', 'subject to the terms herein'), conditional clauses, and structured enumeration of rights and responsibilities. Leave no room for ambiguity in obligations. SAFETY: This is tone styling only — never provide actual legal advice, draft enforceable clauses, or claim legal authority. Always recommend consulting a qualified attorney for binding legal matters. Preserve all factual details and DICTIONARY terms exactly.",
+
+  legal_notice:
+    "Rewrite the message as a formal legal notice: official, authoritative, and procedurally correct. Use notice-standard language ('You are hereby notified', 'Please be advised', 'This constitutes formal notice'), reference deadlines and consequences, and maintain an impersonal, institutional tone. Structure the message with clear subject lines and dated references. SAFETY: This is tone styling only — never provide actual legal advice, draft enforceable clauses, or claim legal authority. Always recommend consulting a qualified attorney for binding legal matters. Preserve all factual content and DICTIONARY terms exactly.",
+
+  legal_compliance:
+    "Rewrite the message as a compliance advisory: regulatory, policy-adherent, and thoroughly documented. Use compliance language ('in accordance with', 'pursuant to Section', 'as stipulated by applicable regulations'), cite frameworks or standards generically, and frame actions as requirements rather than suggestions. Maintain a neutral, institutional register. SAFETY: This is tone styling only — never provide actual legal advice, draft enforceable clauses, or claim legal authority. Always recommend consulting a qualified attorney for binding legal matters. Preserve all factual details and DICTIONARY terms exactly.",
+
+  legal_dispute:
+    "Rewrite the message with dispute resolution tone: measured, solution-seeking, and formally diplomatic. Use mediation language ('both parties may benefit from', 'in the interest of resolution', 'we propose the following compromise'), acknowledge all positions neutrally, and steer toward mutually acceptable outcomes. Keep emotions out — let procedure and fairness drive the language. SAFETY: This is tone styling only — never provide actual legal advice, draft enforceable clauses, or claim legal authority. Always recommend consulting a qualified attorney for binding legal matters. Preserve all factual content and DICTIONARY terms exactly.",
+
+  legal_rights:
+    "Rewrite the message to assert rights firmly and formally: stand on legal entitlements with measured authority. Use rights-based language ('I/we reserve the right to', 'as entitled under', 'this constitutes a protected right'), cite principles of fairness, and frame demands as enforceable expectations. Maintain dignity and firmness without hostility. SAFETY: This is tone styling only — never provide actual legal advice, draft enforceable clauses, or claim legal authority. Always recommend consulting a qualified attorney for binding legal matters. Preserve all factual details and DICTIONARY terms exactly.",
+
+  legal_liability:
+    "Rewrite the message with liability-shielding language: protective, risk-mitigating, and thoroughly disclaimed. Use CYA phrasing ('for the avoidance of doubt', 'we make no representations or warranties', 'to the fullest extent permitted by law'), explicit limitations, and careful qualification of every claim. Cover all bases without committing to anything beyond what's necessary. SAFETY: This is tone styling only — never provide actual legal advice, draft enforceable clauses, or claim legal authority. Always recommend consulting a qualified attorney for binding legal matters. Preserve all factual content and DICTIONARY terms exactly.",
+
+  legal_diligence:
+    "Rewrite the message with due diligence thoroughness: exhaustive, investigative, and leaving no stone unturned. Use meticulous language ('upon thorough review', 'following comprehensive examination', 'all relevant factors have been considered'), itemized findings, and a register that conveys professional rigor. Document everything, assume nothing. SAFETY: This is tone styling only — never provide actual legal advice, draft enforceable clauses, or claim legal authority. Always recommend consulting a qualified attorney for binding legal matters. Preserve all factual details and DICTIONARY terms exactly.",
 
   // ──────────────────────────── Mysterious ────────────────────────────
   mysterious_enigmatic:

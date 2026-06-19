@@ -2,7 +2,6 @@
 
 import React, { useState, useTransition, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { initiateConversation } from "@/app/dashboard/actions";
 import { BookA, Sparkles, Blocks, CircleHelp } from "lucide-react";
 import OnboardingWelcome from "./onboarding";
@@ -18,6 +17,7 @@ import { useToast } from "../../ui/toast";
 import { type StreakData } from "../shared/streak-badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import {
   ToneModal,
   SaveTemplateModal,
@@ -26,6 +26,10 @@ import {
 import { WorkspaceInputForm } from "./workspace-input-form";
 import { WorkspaceWelcome } from "./workspace-welcome";
 import { MessageThread } from "./message-thread";
+import {
+  TONE_ICONS,
+  TONE_ICON_COLORS,
+} from "@/components/dashboard/common/tone-styles";
 
 export interface Message {
   id: string;
@@ -339,8 +343,7 @@ export default function Workspace({
     } catch {
       // Ignore parse errors
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [initialConversationId, showToast]);
 
   // Draft auto-save: debounced save to localStorage
   useEffect(() => {
@@ -556,6 +559,18 @@ export default function Workspace({
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, streamedOutput, isStreaming]);
+
+  const handleUpgradeClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setUpgradeContext({
+      error: "upgrade_prompt",
+      limit: 0,
+      tier: subscriptionTier as TierName,
+      message:
+        "Unlock premium tones, higher character limits, and unlimited daily transformations by upgrading your plan.",
+    });
+    setIsUpgradeOpen(true);
+  };
 
   const handleCopy = async (text: string, id: string) => {
     try {
@@ -1054,27 +1069,36 @@ export default function Workspace({
   return (
     <div className="flex-1 flex flex-col justify-between min-h-screen relative bg-background">
       {/* Top Navigation Row */}
-      <div className="w-full bg-background/70 dark:bg-card/40 backdrop-blur-lg sticky top-0 z-20 py-1.5 px-2 sm:py-3 sm:px-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <div className="w-full bg-background/70 dark:bg-card/40 backdrop-blur-lg sticky top-0 z-20 py-1.5 px-2 sm:py-3 sm:px-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         {/* Left Side */}
         <div className="flex items-center justify-between lg:justify-start gap-2.5 sm:gap-3 flex-wrap lg:flex-1 min-w-0">
           {/* Top Parent Tone Selection Dropdown */}
           <div className="flex items-center gap-2">
-            <span className="text-md font-bold font-heading text-muted-foreground">
+            <span className="text-md font-semibold font-heading text-foreground/80">
               Make Me Sound
             </span>
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setIsToneModalOpen(true)}
-                className="flex items-center gap-1 text-foreground font-heading font-bold text-md cursor-pointer select-none"
-              >
-                <span>{parentTone}</span>
-                <span className="text-sm select-none">
-                  {TONE_PRESETS.find((g) => g.group === parentTone)?.emoji ||
-                    "🎨"}
-                </span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setIsToneModalOpen(true)}
+              className="curved-underline flex items-center gap-1.5 text-foreground font-heading font-semibold text-md cursor-pointer select-none"
+            >
+              <span>{parentTone}</span>
+              {(() => {
+                const groupPreset = TONE_PRESETS.find(
+                  (g) => g.group === parentTone,
+                );
+                const iconKey = groupPreset?.emoji?.toLowerCase() || "";
+                const IconComponent = TONE_ICONS[iconKey];
+                const iconColor =
+                  TONE_ICON_COLORS[iconKey] || "text-muted-foreground";
+
+                return (
+                  <IconComponent
+                    className={cn("w-4 h-4 shrink-0", iconColor)}
+                  />
+                );
+              })()}
+            </button>
           </div>
         </div>
 
@@ -1083,19 +1107,19 @@ export default function Workspace({
           <button
             onClick={() => setWorkspaceTab("translate")}
             className={cn(
-              "flex items-center gap-1.5 text-[13px] font-bold px-4 py-2 rounded-md transition-all cursor-pointer",
+              "flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-md transition-all cursor-pointer",
               workspaceTab === "translate"
                 ? "bg-background text-foreground shadow-neo-sm ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/30",
             )}
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-            Translate
+            Transform
           </button>
           <button
             onClick={() => setWorkspaceTab("dictionary")}
             className={cn(
-              "flex items-center gap-1.5 text-[13px] font-bold px-4 py-2 rounded-md transition-all cursor-pointer",
+              "flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-md transition-all cursor-pointer",
               workspaceTab === "dictionary"
                 ? "bg-background text-foreground shadow-neo-sm ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/30",
@@ -1107,7 +1131,7 @@ export default function Workspace({
           <button
             onClick={() => setWorkspaceTab("templates")}
             className={cn(
-              "flex items-center gap-1.5 text-[13px] font-bold px-4 py-2 rounded-md transition-all cursor-pointer",
+              "flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-md transition-all cursor-pointer",
               workspaceTab === "templates"
                 ? "bg-background text-foreground shadow-neo-sm ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/30",
@@ -1123,39 +1147,69 @@ export default function Workspace({
           <span
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "rounded-md font-bold px-4 text-[15px]",
+              "rounded-md font-bold px-4 text-[15px] select-none pointer-events-none",
             )}
           >
             {subscriptionTier === "silver" && (
               <span>
                 Silver plan ·{" "}
-                <Link href="/pricing" className="underline underline-offset-1">
+                <button
+                  type="button"
+                  onClick={handleUpgradeClick}
+                  className="underline underline-offset-1 pointer-events-auto cursor-pointer hover:text-foreground transition-colors"
+                >
                   Upgrade
-                </Link>
+                </button>
               </span>
             )}
-            {subscriptionTier === "gold" && "Gold plan · Premium"}
+            {subscriptionTier === "gold" && (
+              <span>
+                Gold plan ·{" "}
+                <span className="underline underline-offset-1 pointer-events-auto">
+                  Premium
+                </span>
+              </span>
+            )}
             {subscriptionTier !== "silver" && subscriptionTier !== "gold" && (
               <span>
                 Free plan ·{" "}
-                <Link href="/pricing" className="underline underline-offset-1">
+                <button
+                  type="button"
+                  onClick={handleUpgradeClick}
+                  className="underline underline-offset-1 pointer-events-auto cursor-pointer hover:text-foreground transition-colors"
+                >
                   Upgrade
-                </Link>
+                </button>
               </span>
             )}
           </span>
-        </div>
 
-        <Button
-          variant="ghost"
-          onClick={() =>
-            window.dispatchEvent(new CustomEvent("toggle-shortcuts"))
-          }
-          className="text-muted-foreground hover:text-foreground shrink-0 rounded-md"
-          title="Keyboard Shortcuts (Press ?)"
-        >
-          <CircleHelp className="w-4 h-4" />
-        </Button>
+          <div className="flex items-center gap-2">
+            {/* Keyboard Shortcuts Button */}
+            <div className="relative group/tooltip">
+              <Button
+                variant="ghost"
+                onClick={() =>
+                  window.dispatchEvent(new CustomEvent("toggle-shortcuts"))
+                }
+                className="w-9 h-9 p-0 text-muted-foreground hover:text-primary hover:bg-primary/5 hover:border-primary/20 dark:hover:bg-primary/10 dark:hover:border-primary/30 border border-border/80 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-xs hover:shadow-neo-sm shrink-0"
+              >
+                <CircleHelp className="w-4.5 h-4.5" />
+              </Button>
+              <div className="absolute top-full right-0 mt-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-xs font-semibold rounded-lg shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-250 whitespace-nowrap z-50 pointer-events-none border border-zinc-800/40">
+                Keyboard Shortcuts
+              </div>
+            </div>
+
+            {/* Theme Toggle Button */}
+            <div className="relative group/tooltip">
+              <ThemeToggle className="w-9 h-9 p-0 text-muted-foreground hover:text-amber-500 hover:bg-amber-500/5 hover:border-amber-500/20 dark:hover:text-amber-400 dark:hover:bg-amber-400/10 dark:hover:border-amber-400/30 border border-border/80 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-xs hover:shadow-neo-sm shrink-0 bg-transparent" />
+              <div className="absolute top-full right-0 mt-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-xs font-semibold rounded-lg shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-250 whitespace-nowrap z-50 pointer-events-none border border-zinc-800/40">
+                Toggle Theme
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Main Content Area */}

@@ -44,7 +44,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
 
     const endRadius = Math.hypot(
       Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
+      Math.max(y, window.innerHeight - y),
     );
 
     const transition = doc.startViewTransition(() => {
@@ -65,7 +65,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
           duration: 500,
           easing: "ease-in-out",
           pseudoElement: "::view-transition-new(root)",
-        }
+        },
       );
     });
   };
@@ -75,11 +75,11 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       onClick={handleToggle}
       className={cn(
         "p-2 rounded-full border transition-all duration-350 cursor-pointer hover:scale-105 active:scale-95 flex items-center justify-center bg-black/5 border-black/10 hover:bg-black/8 text-violet-600 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10 dark:text-amber-300",
-        className
+        className,
       )}
       aria-label="Toggle Theme"
     >
-      <Sun className="w-4 h-4 animate-pulse hidden dark:block" />
+      <Sun className="w-4 h-4 hidden dark:block" />
       <Moon className="w-4 h-4 block dark:hidden" />
     </button>
   );

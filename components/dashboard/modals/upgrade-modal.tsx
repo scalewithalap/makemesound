@@ -15,7 +15,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export interface UpgradeModalContext {
-  error: "daily_limit" | "character_limit" | "rate_limit";
+  error: "daily_limit" | "character_limit" | "rate_limit" | "upgrade_prompt";
   limit: number;
   used?: number;
   inputLength?: number;
@@ -41,28 +41,33 @@ export default function UpgradeModal({
       case "daily_limit":
         return {
           title: "Daily Limit Reached",
-          icon: <ShieldAlert className="w-8 h-8 text-amber-500" />,
+          icon: <ShieldAlert className="w-6 h-6 text-amber-500" />,
           description: `You've used all ${context.limit} daily transformations on the ${TIER_LIMITS[context.tier].label} tier today. Upgrade your plan to keep creating without interruption.`,
+          iconContainer: "bg-amber-500/10 border-amber-500/20 text-amber-500",
         };
       case "character_limit":
         return {
           title: "Message Too Long",
-          icon: <ShieldAlert className="w-8 h-8 text-primary" />,
+          icon: <ShieldAlert className="w-6 h-6 text-primary" />,
           description: `Your draft is ${context.inputLength || 0} characters. The ${TIER_LIMITS[context.tier].label} plan supports a maximum of ${context.limit} characters per message. Upgrade for longer transformations.`,
+          iconContainer: "bg-primary/10 border-primary/20 text-primary",
         };
       case "rate_limit":
         return {
           title: "Translating Too Fast",
-          icon: <ShieldAlert className="w-8 h-8 text-rose-500" />,
+          icon: <ShieldAlert className="w-6 h-6 text-rose-500" />,
           description: `You've exceeded the rate limit of ${context.limit} transformations per minute for the ${TIER_LIMITS[context.tier].label} tier. Wait a moment or upgrade to a higher tier.`,
+          iconContainer: "bg-rose-500/10 border-rose-500/20 text-rose-500",
         };
+      case "upgrade_prompt":
       default:
         return {
           title: "Upgrade Your Plan",
-          icon: <Sparkles className="w-8 h-8 text-primary" />,
+          icon: <Sparkles className="w-6 h-6 text-primary" />,
           description:
             context.message ||
             "You have reached a limit on your current plan. Upgrade to unlock higher limits.",
+          iconContainer: "bg-primary/10 border-primary/20 text-primary",
         };
     }
   };
@@ -71,25 +76,22 @@ export default function UpgradeModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-lg p-6 bg-card border-2 border-border shadow-neo-lg rounded-xl flex flex-col items-center text-center">
-        {/* Dynamic Header Icon */}
-        <div className="mb-4 p-3 bg-muted border-2 border-border rounded-xl shadow-neo w-fit">
-          {info.icon}
-        </div>
-
-        {/* Title & Description */}
+      <DialogContent className="sm:max-w-xl p-6 bg-card border-2 border-border shadow-neo-lg rounded-xl">
         <DialogHeader className="items-center text-center">
-          <DialogTitle className="text-xl sm:text-2xl font-black text-foreground">
+          <div className={cn("mb-2 p-3 border-2 rounded-xl shadow-neo w-fit", info.iconContainer)}>
+            {info.icon}
+          </div>
+          <DialogTitle className="text-xl font-black text-foreground">
             {info.title}
           </DialogTitle>
-          <DialogDescription className="text-muted-foreground text-sm leading-relaxed max-w-md font-semibold mt-1">
+          <DialogDescription className="text-xs">
             {info.description}
           </DialogDescription>
         </DialogHeader>
 
         {/* Interactive Features Matrix */}
         <div className="w-full bg-muted border-2 border-border rounded-xl p-4 my-5 text-left shadow-sm">
-          <h4 className="text-[10px] font-black text-muted-foreground mb-3">
+          <h4 className="text-[10px] font-black text-muted-foreground mb-3 uppercase tracking-wider">
             Plan Limits Comparison
           </h4>
           <div className="space-y-3.5">
@@ -121,23 +123,23 @@ export default function UpgradeModal({
         </div>
 
         {/* CTA Buttons */}
-        <div className="w-full flex flex-col gap-3.5">
+        <div className="w-full flex flex-col gap-3">
           <Link
             href="/pricing"
             onClick={onClose}
             className={cn(
               buttonVariants({ variant: "default" }),
-              "w-full text-center py-6 font-bold text-base",
+              "w-full font-bold cursor-pointer text-sm h-10",
             )}
           >
             Upgrade to Silver
           </Link>
 
-          <div className="flex items-center justify-between gap-4 w-full">
+          <div className="flex items-center justify-between gap-4 w-full mt-2">
             <Button
               variant="ghost"
               onClick={onClose}
-              className="text-xs text-muted-foreground hover:text-foreground font-bold"
+              className="text-xs text-muted-foreground hover:text-foreground font-bold cursor-pointer p-0 h-auto hover:bg-transparent"
             >
               Maybe later
             </Button>
@@ -146,7 +148,7 @@ export default function UpgradeModal({
               onClick={onClose}
               className={cn(
                 buttonVariants({ variant: "link" }),
-                "text-xs font-black text-primary hover:text-primary/95 flex items-center gap-1",
+                "text-xs font-black text-primary hover:text-primary/95 flex items-center gap-1 cursor-pointer p-0 h-auto hover:no-underline",
               )}
             >
               View Gold Plan &rarr;
