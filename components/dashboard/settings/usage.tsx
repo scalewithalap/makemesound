@@ -11,7 +11,7 @@ import {
   Award,
 } from "lucide-react";
 import { type StreakData } from "../shared/streak-badge";
-import CancelFlow from "../modals/cancel-flow";
+import CancelFlow from "../modals/cancellation";
 
 interface UsageBillingSectionProps {
   subscriptionTier: string;

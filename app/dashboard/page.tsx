@@ -1,5 +1,6 @@
 import { createServer } from "@/lib/db/supabase";
-import Workspace from "@/components/dashboard/workspace/workspace";
+import { cookies } from "next/headers";
+import Workspace from "@/components/dashboard/workspace";
 import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 import { getStreakData } from "@/lib/services/streaks";
 import { type StreakData } from "@/components/dashboard/shared/streak-badge";
@@ -10,6 +11,8 @@ export const metadata = {
 };
 
 export default async function DashboardRootPage() {
+  const cookieStore = await cookies();
+  const initialTab = cookieStore.get("mms_active_tab")?.value || "transform";
   const supabase = await createServer();
   const {
     data: { user },
@@ -97,6 +100,7 @@ export default async function DashboardRootPage() {
       dailyLimit={limits.dailyTransformations}
       maxChars={limits.maxCharsPerMessage}
       streakData={streakData}
+      initialTab={initialTab}
     />
   );
 }

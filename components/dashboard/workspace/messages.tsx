@@ -10,12 +10,13 @@ import {
   Copy,
   Plus as PlusIcon,
   AlertCircle,
+  BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { TONE_PRESETS } from "@/lib/config/tones";
 import { type TierName } from "@/lib/config/tier-limits";
-import { type Message } from "./workspace";
+import { type Message } from ".";
 
 interface GroupedMessage {
   parent: Message;
@@ -33,6 +34,7 @@ interface MessageThreadProps {
     React.SetStateAction<Record<string, string>>
   >;
   favoritedMessageIds: Set<string>;
+  libraryMessageIds: Set<string>;
   copiedId: string | null;
   isGeneratingMoreForId: string | null;
   generatingMoreStream: string;
@@ -47,6 +49,14 @@ interface MessageThreadProps {
   handleToggleShare: (msgId: string) => void;
   handleToggleFavorite: (msgId: string, isFav: boolean) => void;
   handleCopy: (text: string, id: string) => void;
+  handleAddToLibrary: (
+    rawInput: string,
+    generatedText: string,
+    parentTone: string,
+    subTone: string,
+    messageId: string,
+  ) => void;
+  addingLibraryId: string | null;
 }
 
 export function MessageThread({
@@ -58,6 +68,7 @@ export function MessageThread({
   viewedVariations,
   setViewedVariations,
   favoritedMessageIds,
+  libraryMessageIds,
   copiedId,
   isGeneratingMoreForId,
   generatingMoreStream,
@@ -72,6 +83,8 @@ export function MessageThread({
   handleToggleShare,
   handleToggleFavorite,
   handleCopy,
+  handleAddToLibrary,
+  addingLibraryId,
 }: MessageThreadProps) {
   const getToneLabel = (val: string) => {
     for (const group of TONE_PRESETS) {
@@ -79,6 +92,15 @@ export function MessageThread({
       if (option) return option.label;
     }
     return val;
+  };
+
+  const getParentTone = (val: string) => {
+    for (const group of TONE_PRESETS) {
+      if (group.options.some((o) => o.value === val.toLowerCase())) {
+        return group.group;
+      }
+    }
+    return "Professional";
   };
 
   return (
@@ -117,7 +139,7 @@ export function MessageThread({
               (variations.length > 0 ? variations[0].id : null);
 
           const activeVarIndex = deckVariations.findIndex(
-            (v) => v.id === activeVarId
+            (v) => v.id === activeVarId,
           );
 
           return (
@@ -168,7 +190,7 @@ export function MessageThread({
                         "px-3.5 py-1.5 rounded-full text-[10px] font-bold transition-all duration-300 border cursor-pointer",
                         isSelected
                           ? "bg-primary text-primary-foreground border-transparent shadow-md shadow-primary/20 scale-105"
-                          : "bg-card/50 dark:bg-card/30 backdrop-blur-sm text-muted-foreground border-border/40 hover:text-foreground hover:bg-card/85 hover:scale-[1.02]"
+                          : "bg-card/50 dark:bg-card/30 backdrop-blur-sm text-muted-foreground border-border/40 hover:text-foreground hover:bg-card/85 hover:scale-[1.02]",
                       )}
                     >
                       {isVGenerating ? (
@@ -241,7 +263,7 @@ export function MessageThread({
                           : "cursor-pointer select-none hover:shadow-xl",
                         isChosen &&
                           isActive &&
-                          "border border-emerald-500/80 shadow-[0_4px_25px_-2px_rgba(16,185,129,0.15)] bg-card/95"
+                          "border border-emerald-500/80 shadow-[0_4px_25px_-2px_rgba(16,185,129,0.15)] bg-card/95",
                       )}
                     >
                       {/* Overlay to cycle cards on click when they are in the background */}
@@ -284,22 +306,68 @@ export function MessageThread({
                       {/* Actions block only visible on active non-loading card */}
                       {isActive && !isVGenerating && (
                         <div className="flex justify-between items-center gap-2 pt-3 border-t border-border/10 mt-2 shrink-0">
-                          <Button
-                            type="button"
-                            onClick={() => handlePickVariation(parent.id, v.id)}
-                            variant={isChosen ? "secondary" : "outline"}
-                            size="sm"
-                            className="rounded-lg font-bold"
-                          >
-                            {isChosen ? (
-                              <>
-                                <Check className="w-3.5 h-3.5" />
-                                Picked
-                              </>
-                            ) : (
-                              "Pick this one"
-                            )}
-                          </Button>
+                          <div className="flex items-center gap-2">
+                            <Button
+                              type="button"
+                              onClick={() =>
+                                handlePickVariation(parent.id, v.id)
+                              }
+                              variant={isChosen ? "secondary" : "outline"}
+                              size="sm"
+                              className="rounded-lg font-bold"
+                            >
+                              {isChosen ? (
+                                <>
+                                  <Check className="w-3.5 h-3.5" />
+                                  Picked
+                                </>
+                              ) : (
+                                "Pick this one"
+                              )}
+                            </Button>
+
+                            <Button
+                              type="button"
+                              disabled={
+                                libraryMessageIds.has(v.id) ||
+                                addingLibraryId === v.id
+                              }
+                              onClick={() =>
+                                handleAddToLibrary(
+                                  parent.raw_text,
+                                  v.polite_text,
+                                  getParentTone(v.tone_setting),
+                                  v.tone_setting,
+                                  v.id,
+                                )
+                              }
+                              variant={
+                                libraryMessageIds.has(v.id)
+                                  ? "ghost"
+                                  : "outline"
+                              }
+                              size="sm"
+                              className={cn(
+                                "rounded-lg font-bold transition-all",
+                                libraryMessageIds.has(v.id) &&
+                                  "text-muted-foreground bg-muted/20 border-transparent hover:bg-muted/20",
+                              )}
+                            >
+                              {addingLibraryId === v.id ? (
+                                <Loader2 className="w-3 h-3 animate-spin" />
+                              ) : libraryMessageIds.has(v.id) ? (
+                                <>
+                                  <Check className="w-3.5 h-3.5 text-success" />
+                                  In Library
+                                </>
+                              ) : (
+                                <>
+                                  <BookOpen className="w-3.5 h-3.5" />
+                                  Add to Library
+                                </>
+                              )}
+                            </Button>
+                          </div>
 
                           <div className="flex items-center gap-1.5">
                             <Button
@@ -311,12 +379,10 @@ export function MessageThread({
                               className={cn(
                                 "rounded-lg shrink-0",
                                 isShared &&
-                                  "bg-primary text-primary-foreground border border-border shadow-neo"
+                                  "bg-primary text-primary-foreground border border-border shadow-neo",
                               )}
                               title={
-                                isShared
-                                  ? "Copy Share Link (Shared)"
-                                  : "Share"
+                                isShared ? "Copy Share Link (Shared)" : "Share"
                               }
                             >
                               {isShared ? (
@@ -334,7 +400,7 @@ export function MessageThread({
                               onClick={() =>
                                 handleToggleFavorite(
                                   v.id,
-                                  favoritedMessageIds.has(v.id)
+                                  favoritedMessageIds.has(v.id),
                                 )
                               }
                               variant={
@@ -354,7 +420,7 @@ export function MessageThread({
                                     "w-3.5 h-3.5",
                                     favoritedMessageIds.has(v.id)
                                       ? "fill-current"
-                                      : ""
+                                      : "",
                                   )}
                                 />
                               )}
@@ -369,7 +435,7 @@ export function MessageThread({
                               title="Copy Text"
                             >
                               {copiedId === v.id ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                <Check className="w-3.5 h-3.5 text-success" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
@@ -417,7 +483,7 @@ export function MessageThread({
                     "px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all duration-200 border cursor-pointer",
                     String(idx) === activeStreamId
                       ? "bg-primary text-primary-foreground border-transparent shadow-neo scale-105"
-                      : "bg-card text-muted-foreground border-border hover:text-foreground hover:scale-[1.02]"
+                      : "bg-card text-muted-foreground border-border hover:text-foreground hover:scale-[1.02]",
                   )}
                 >
                   Var {String.fromCharCode(65 + idx)}
@@ -465,7 +531,7 @@ export function MessageThread({
                     "absolute top-0 left-0 w-full h-full p-6 rounded-2xl transition-all duration-500 ease-out flex flex-col justify-between bg-card border border-border shadow-lg",
                     isActive
                       ? "pointer-events-auto"
-                      : "cursor-pointer select-none hover:shadow-xl"
+                      : "cursor-pointer select-none hover:shadow-xl",
                   )}
                 >
                   {!isActive && (

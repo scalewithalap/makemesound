@@ -5,12 +5,12 @@ import { User, Shield, Link2, Bell, Zap, Database, ArrowLeft } from "lucide-reac
 import Link from "next/link";
 import { type StreakData } from "../shared/streak-badge";
 
-import ProfileSection from "./profile-section";
-import SecuritySection from "./security-section";
-import ConnectedAccountsSection from "./connected-accounts-section";
-import NotificationsSection from "./notifications-section";
-import UsageBillingSection from "./usage-billing-section";
-import DataPrivacySection from "./data-privacy-section";
+import ProfileSection from "./profile";
+import SecuritySection from "./security";
+import ConnectedAccountsSection from "./connected-accounts";
+import NotificationsSection from "./notifications";
+import UsageBillingSection from "./usage";
+import DataPrivacySection from "./data-privacy";
 
 interface Identity {
   id: string;

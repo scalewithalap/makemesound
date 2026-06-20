@@ -9,7 +9,7 @@ export interface WeeklyDigestData {
   longestStreak: number;
   mostUsedTone: string;
   favoritesAdded: number;
-  templatesCreated: number;
+  libraryAdded: number;
   subscriptionTier: string;
   limitHits: number;
 }
@@ -144,9 +144,9 @@ function buildDigestHtml(
         <!-- Additional Stats Breakdown -->
         <table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 13px; color: #a1a1aa; line-height: 2;">
           <tr>
-            <td style="padding-bottom: 8px; border-bottom: 1px solid #1c1c21;">Templates Created:</td>
+            <td style="padding-bottom: 8px; border-bottom: 1px solid #1c1c21;">Library Added:</td>
             <td style="padding-bottom: 8px; border-bottom: 1px solid #1c1c21; text-align: right; color: white; font-weight: bold;">
-              ${data.templatesCreated}
+              ${data.libraryAdded}
             </td>
           </tr>
           <tr>

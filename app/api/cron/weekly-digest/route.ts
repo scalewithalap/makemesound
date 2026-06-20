@@ -115,9 +115,9 @@ async function handleCron(request: Request) {
         .eq("user_id", userId)
         .gte("created_at", startOfLast7DaysIso);
 
-      // Count templates created in the last 7 days
-      const { count: templatesCount } = await supabase
-        .from("templates")
+      // Count library entries created in the last 7 days
+      const { count: libraryCount } = await supabase
+        .from("library")
         .select("id", { count: "exact", head: true })
         .eq("user_id", userId)
         .gte("created_at", startOfLast7DaysIso);
@@ -139,7 +139,7 @@ async function handleCron(request: Request) {
         longestStreak: streak?.longest_streak || 0,
         mostUsedTone: mostUsedTone || "Polite",
         favoritesAdded: favsCount || 0,
-        templatesCreated: templatesCount || 0,
+        libraryAdded: libraryCount || 0,
         subscriptionTier: profile.subscription_tier || "free",
         limitHits: limitHitsCount || 0,
       };

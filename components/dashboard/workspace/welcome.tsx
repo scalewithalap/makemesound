@@ -2,20 +2,20 @@
 
 import React from "react";
 import { AlertCircle, Sparkles } from "lucide-react";
-import { WorkspaceInputForm } from "./workspace-input-form";
+import { WorkspaceInputForm } from "./input-box";
 
 const SUGGESTIONS = [
   {
     prompt:
-      "I don't care if it's Sunday. Get online right now and fix this, or don't bother coming in tomorrow.",
+      "I am sick of doing three people's jobs while getting paid for one. If I don't get a raise this week, I'm quitting. Have a good day!",
   },
   {
     prompt:
-      "Per my last email, which you apparently chose to ignore, I am asking yet again for the status update.",
+      "Fix the broken heater in my apartment today or I am withholding rent. I am not paying to freeze in this dump.",
   },
   {
     prompt:
-      "I'm not coming to your party. Your events are always incredibly boring and a total waste of my time.",
+      "Your service has been a complete disaster. Cancel my subscription immediately and refund my money before I report you.",
   },
 ];
 
@@ -30,7 +30,6 @@ interface WorkspaceWelcomeProps {
   isPending: boolean;
   currentMaxChars: number;
   onSubmit: (e: React.SyntheticEvent) => void;
-  onSaveTemplateClick: () => void;
   error: string | null;
 }
 
@@ -45,7 +44,6 @@ export function WorkspaceWelcome({
   isPending,
   currentMaxChars,
   onSubmit,
-  onSaveTemplateClick,
   error,
 }: WorkspaceWelcomeProps) {
   const getGreetingConfig = () => {
@@ -91,7 +89,7 @@ export function WorkspaceWelcome({
       </div>
 
       {/* Input Card */}
-      <div className="w-full bg-card/65 dark:bg-card/30 backdrop-blur-md border border-border/40 shadow-lg rounded-2xl p-6 transition-all duration-300 hover:shadow-xl focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20 focus-within:shadow-[0_0_24px_rgba(139,92,246,0.18)] animate-fade-in-up delay-150">
+      <div className="w-full bg-card/65 dark:bg-card/30 backdrop-blur-md border border-border/40 shadow-lg rounded-2xl p-6 transition-all duration-300 hover:shadow-xl focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20 animate-fade-in-up delay-150">
         <WorkspaceInputForm
           onSubmit={onSubmit}
           rawText={rawText}
@@ -102,12 +100,11 @@ export function WorkspaceWelcome({
           isStreaming={isStreaming}
           isPending={isPending}
           currentMaxChars={currentMaxChars}
-          onSaveTemplateClick={onSaveTemplateClick}
         />
       </div>
 
       {error && (
-        <div className="mt-4 w-full p-3 bg-red-50 border-2 border-destructive text-destructive text-xs rounded-xl flex items-center gap-2 font-semibold shadow-neo animate-fade-in-up delay-500">
+        <div className="mt-4 w-full p-3 bg-error/10 border-2 border-destructive text-destructive text-xs rounded-xl flex items-center gap-2 font-semibold shadow-neo animate-fade-in-up delay-500">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -116,16 +113,16 @@ export function WorkspaceWelcome({
       {/* Suggestion Quick Actions */}
       <div className="flex flex-col mt-6 w-full max-w-3xl mx-auto">
         {SUGGESTIONS.map((item, index) => {
-          const delayClass =
-            index === 0 ? "delay-200" : index === 1 ? "delay-300" : "delay-500";
+          const delays = ["delay-200", "delay-300", "delay-500"];
+          const delayClass = delays[index] || "delay-1000";
           return (
             <React.Fragment key={item.prompt}>
               <button
                 type="button"
                 onClick={() => setRawText(item.prompt)}
-                className={`w-full py-3 cursor-pointer transition-colors flex items-center select-none animate-fade-in-up ${delayClass}`}
+                className={`w-full py-2 cursor-pointer transition-colors flex items-center select-none animate-fade-in-up ${delayClass}`}
               >
-                <p className="text-[16px] text-muted-foreground hover:text-primary text-left leading-snug font-medium hover:font-semibold flex items-center justify-center gap-2.5">
+                <p className="text-md text-muted-foreground hover:text-primary text-left leading-tight font-medium hover:font-semibold flex items-center justify-center gap-2.5">
                   <Sparkles className="w-4.5 h-4.5" />
                   {item.prompt}
                 </p>

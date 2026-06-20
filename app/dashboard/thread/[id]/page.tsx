@@ -1,6 +1,7 @@
 import { createServer } from "@/lib/db/supabase";
 import { redirect } from "next/navigation";
-import Workspace from "@/components/dashboard/workspace/workspace";
+import { cookies } from "next/headers";
+import Workspace from "@/components/dashboard/workspace";
 import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 import { getStreakData } from "@/lib/services/streaks";
 import { type StreakData } from "@/components/dashboard/shared/streak-badge";
@@ -34,6 +35,8 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 export default async function ConversationPage({ params }: PageProps) {
+  const cookieStore = await cookies();
+  const initialTab = cookieStore.get("mms_active_tab")?.value || "transform";
   const { id } = await params;
   const supabase = await createServer();
 
@@ -154,6 +157,7 @@ export default async function ConversationPage({ params }: PageProps) {
       dailyLimit={limits.dailyTransformations}
       maxChars={limits.maxCharsPerMessage}
       streakData={streakData}
+      initialTab={initialTab}
     />
   );
 }

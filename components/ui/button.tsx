@@ -12,7 +12,7 @@ const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground shadow-neo hover:shadow-neo-lg",
         outline:
-          "border border-border bg-background text-foreground shadow-neo hover:bg-muted dark:bg-card dark:hover:bg-muted",
+          "border border-border bg-background text-foreground shadow-lg hover:bg-muted dark:bg-card dark:hover:bg-muted",
         secondary: "bg-secondary text-secondary-foreground shadow-neo",
         ghost: "bg-transparent hover:bg-muted hover:text-foreground",
         destructive:

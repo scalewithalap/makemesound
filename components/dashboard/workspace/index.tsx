@@ -3,14 +3,12 @@
 import React, { useState, useTransition, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { initiateConversation } from "@/app/dashboard/actions";
-import { BookA, Sparkles, Blocks, CircleHelp } from "lucide-react";
+import { BookOpen, Sparkles, Library, CircleHelp } from "lucide-react";
 import OnboardingWelcome from "./onboarding";
-import DictionaryTab from "../tabs/dictionary-tab";
-import TemplatesTab from "../tabs/templates-tab";
+import DictionaryTab from "../tabs/dictionary";
+import LibraryTab from "../tabs/library";
 import { trackEventClient } from "@/lib/analytics/client";
-import UpgradeModal, {
-  type UpgradeModalContext,
-} from "../modals/upgrade-modal";
+import UpgradeModal, { type UpgradeModalContext } from "../modals/upgrade";
 import { type TierName } from "@/lib/config/tier-limits";
 import { TONE_PRESETS } from "@/lib/config/tones";
 import { useToast } from "../../ui/toast";
@@ -18,18 +16,14 @@ import { type StreakData } from "../shared/streak-badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import {
-  ToneModal,
-  SaveTemplateModal,
-  AddDictionaryModal,
-} from "../modals/workspace-modals";
-import { WorkspaceInputForm } from "./workspace-input-form";
-import { WorkspaceWelcome } from "./workspace-welcome";
-import { MessageThread } from "./message-thread";
+import { ToneModal, AddDictionaryModal } from "../modals/workspace-modals";
+import { WorkspaceInputForm } from "./input-box";
+import { WorkspaceWelcome } from "./welcome";
+import { MessageThread } from "./messages";
 import {
   TONE_ICONS,
   TONE_ICON_COLORS,
-} from "@/components/dashboard/common/tone-styles";
+} from "@/components/dashboard/shared/tone-styles";
 
 export interface Message {
   id: string;
@@ -50,6 +44,7 @@ interface WorkspaceProps {
   dailyLimit: number;
   maxChars: number;
   streakData: StreakData | null;
+  initialTab?: string;
 }
 
 const EMPTY_MESSAGES: Message[] = [];
@@ -217,6 +212,7 @@ export default function Workspace({
   dailyUsed,
   dailyLimit,
   maxChars,
+  initialTab,
 }: WorkspaceProps) {
   const router = useRouter();
   const { showToast } = useToast();
@@ -224,8 +220,17 @@ export default function Workspace({
     initialConversationId,
   );
   const [workspaceTab, setWorkspaceTab] = useState<
-    "translate" | "dictionary" | "templates"
-  >("translate");
+    "transform" | "dictionary" | "library"
+  >(() => {
+    if (
+      initialTab === "transform" ||
+      initialTab === "dictionary" ||
+      initialTab === "library"
+    ) {
+      return initialTab;
+    }
+    return "transform";
+  });
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [rawText, setRawText] = useState("");
   const [parentTone, setParentTone] = useState("Professional");
@@ -249,11 +254,12 @@ export default function Workspace({
     null,
   );
 
-  // Favorites & Templates state
+  // Favorites & Library state
   const [favoritedMessageIds, setFavoritedMessageIds] = useState<Set<string>>(
     new Set(),
   );
-  const [showTemplateModal, setShowTemplateModal] = useState(false);
+  const [libraryOutputs, setLibraryOutputs] = useState<Set<string>>(new Set());
+  const [addingLibraryId, setAddingLibraryId] = useState<string | null>(null);
   const [showAddDictionaryModal, setShowAddDictionaryModal] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const [onboardingSeen, setOnboardingSeen] = useState(true);
@@ -289,6 +295,34 @@ export default function Workspace({
       window.removeEventListener("push-toast", handlePushToast);
     };
   }, [showToast]);
+
+  // Restore active workspace tab from localStorage on mount (as fallback if no initialTab cookie was read)
+  useEffect(() => {
+    if (!initialTab) {
+      try {
+        const saved = localStorage.getItem("mms_active_tab");
+        if (
+          saved === "transform" ||
+          saved === "dictionary" ||
+          saved === "library"
+        ) {
+          setWorkspaceTab(saved);
+        }
+      } catch (err) {
+        console.error("Failed to load active tab from localStorage:", err);
+      }
+    }
+  }, [initialTab]);
+
+  // Save active workspace tab to localStorage and document.cookie whenever it changes
+  useEffect(() => {
+    try {
+      localStorage.setItem("mms_active_tab", workspaceTab);
+      document.cookie = `mms_active_tab=${workspaceTab}; path=/; max-age=31536000; SameSite=Lax`;
+    } catch (err) {
+      console.error("Failed to save active tab:", err);
+    }
+  }, [workspaceTab]);
 
   // Phase 3 Growth States
   const [activeShares, setActiveShares] = useState<Record<string, string>>({}); // msg.id -> share_slug
@@ -394,7 +428,7 @@ export default function Workspace({
     trackEventClient("tone.selected", { tone: toneSetting });
   }, [toneSetting]);
 
-  // Load favorites, shares and register custom window events
+  // Load favorites, shares, library and register custom window events
   useEffect(() => {
     async function loadFavs() {
       try {
@@ -427,12 +461,32 @@ export default function Workspace({
       }
     }
 
+    async function loadLibrary() {
+      try {
+        const res = await fetch("/api/library");
+        if (res.ok) {
+          const data = await res.json();
+          const outputs = data.map(
+            (item: { generated_text: string }) => item.generated_text,
+          );
+          setLibraryOutputs(new Set(outputs));
+        }
+      } catch (err) {
+        console.error("Failed to load library on mount:", err);
+      }
+    }
+
     loadFavs();
     loadShares();
+    loadLibrary();
 
     // Event listeners
     const handleFavsRefresh = () => {
       loadFavs();
+    };
+
+    const handleLibraryStatusRefresh = () => {
+      loadLibrary();
     };
 
     const handleLoadTemplate = (e: Event) => {
@@ -456,20 +510,31 @@ export default function Workspace({
       const customEvent = e as CustomEvent<string>;
       if (customEvent.detail === "dictionary") {
         setWorkspaceTab("dictionary");
-      } else if (customEvent.detail === "templates") {
-        setWorkspaceTab("templates");
-      } else if (customEvent.detail === "translate") {
-        setWorkspaceTab("translate");
+      } else if (
+        customEvent.detail === "library" ||
+        customEvent.detail === "templates"
+      ) {
+        setWorkspaceTab("library");
+      } else if (customEvent.detail === "transform") {
+        setWorkspaceTab("transform");
       }
     };
 
     window.addEventListener("refresh-favorites", handleFavsRefresh);
+    window.addEventListener(
+      "refresh-library-status",
+      handleLibraryStatusRefresh,
+    );
     window.addEventListener("load-template", handleLoadTemplate);
     window.addEventListener("open-upgrade-modal", handleOpenUpgradeModal);
     window.addEventListener("change-sidebar-tab", handleTabChange);
 
     return () => {
       window.removeEventListener("refresh-favorites", handleFavsRefresh);
+      window.removeEventListener(
+        "refresh-library-status",
+        handleLibraryStatusRefresh,
+      );
       window.removeEventListener("load-template", handleLoadTemplate);
       window.removeEventListener("open-upgrade-modal", handleOpenUpgradeModal);
       window.removeEventListener("change-sidebar-tab", handleTabChange);
@@ -599,6 +664,46 @@ export default function Workspace({
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   };
 
+  const handleAddToLibrary = async (
+    rawInput: string,
+    generatedText: string,
+    parentTone: string,
+    subTone: string,
+    messageId: string,
+  ) => {
+    setAddingLibraryId(messageId);
+    try {
+      const res = await fetch("/api/library", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          rawInput,
+          generatedText,
+          parentTone,
+          subTone,
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to add to library");
+      }
+
+      setLibraryOutputs((prev) => {
+        const next = new Set(prev);
+        next.add(generatedText);
+        return next;
+      });
+
+      showToast("Added to Library! 📚", "success");
+      window.dispatchEvent(new CustomEvent("refresh-library"));
+    } catch (err) {
+      console.error(err);
+      showToast("Failed to add to library.", "error");
+    } finally {
+      setAddingLibraryId(null);
+    }
+  };
+
   const handleToggleFavorite = async (messageId: string, isFav: boolean) => {
     try {
       if (isFav) {
@@ -717,7 +822,7 @@ export default function Workspace({
 
     try {
       const nextIndex = variations.length;
-      const response = await fetch(`/api/translate?variation=true`, {
+      const response = await fetch(`/api/transform?variation=true`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -770,13 +875,13 @@ export default function Workspace({
     }
   };
 
-  const handleTranslate = async (e: React.SyntheticEvent) => {
+  const handleTransform = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     setError(null);
 
     const trimmedText = rawText.trim();
     if (!trimmedText) {
-      setError("Please enter some text to translate.");
+      setError("Please enter some text to transform.");
       return;
     }
 
@@ -826,7 +931,7 @@ export default function Workspace({
       }
 
       // Step 2: Request streaming transformation from the edge API route
-      const response = await fetch("/api/translate", {
+      const response = await fetch("/api/transform", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -1069,7 +1174,7 @@ export default function Workspace({
   return (
     <div className="flex-1 flex flex-col justify-between min-h-screen relative bg-background">
       {/* Top Navigation Row */}
-      <div className="w-full bg-background/70 dark:bg-card/40 backdrop-blur-lg sticky top-0 z-20 py-1.5 px-2 sm:py-3 sm:px-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <div className="w-full backdrop-blur-lg sticky top-0 z-20 py-1.5 px-2 sm:py-3 sm:px-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         {/* Left Side */}
         <div className="flex items-center justify-between lg:justify-start gap-2.5 sm:gap-3 flex-wrap lg:flex-1 min-w-0">
           {/* Top Parent Tone Selection Dropdown */}
@@ -1103,42 +1208,63 @@ export default function Workspace({
         </div>
 
         {/* Center: Tabs Switcher */}
-        <div className="flex items-center bg-muted/60 dark:bg-muted/40 p-1 rounded-lg border border-border/50 shrink-0 self-center shadow-sm">
+        <div className="flex items-center bg-muted/60 dark:bg-muted/40 p-1 rounded-lg border border-border/50 shrink-0 self-center shadow-lg">
           <button
-            onClick={() => setWorkspaceTab("translate")}
+            onClick={() => setWorkspaceTab("transform")}
             className={cn(
-              "flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-md transition-all cursor-pointer",
-              workspaceTab === "translate"
+              "group flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-md transition-all cursor-pointer",
+              workspaceTab === "transform"
                 ? "bg-background text-foreground shadow-neo-sm ring-1 ring-border"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/30",
+                : "text-muted-foreground hover:text-primary hover:bg-muted/30",
             )}
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
+            <Sparkles
+              className={cn(
+                "w-3.5 h-3.5 transition-colors",
+                workspaceTab === "transform"
+                  ? "text-warning fill-warning"
+                  : "text-muted-foreground group-hover:text-primary",
+              )}
+            />
             Transform
           </button>
           <button
             onClick={() => setWorkspaceTab("dictionary")}
             className={cn(
-              "flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-md transition-all cursor-pointer",
+              "group flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-md transition-all cursor-pointer",
               workspaceTab === "dictionary"
                 ? "bg-background text-foreground shadow-neo-sm ring-1 ring-border"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/30",
+                : "text-muted-foreground hover:text-primary hover:bg-muted/30",
             )}
           >
-            <BookA className="w-3.5 h-3.5 text-primary" />
+            <BookOpen
+              className={cn(
+                "w-3.5 h-3.5 transition-colors",
+                workspaceTab === "dictionary"
+                  ? "text-warning"
+                  : "text-muted-foreground group-hover:text-primary",
+              )}
+            />
             Dictionary
           </button>
           <button
-            onClick={() => setWorkspaceTab("templates")}
+            onClick={() => setWorkspaceTab("library")}
             className={cn(
-              "flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-md transition-all cursor-pointer",
-              workspaceTab === "templates"
+              "group flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-md transition-all cursor-pointer",
+              workspaceTab === "library"
                 ? "bg-background text-foreground shadow-neo-sm ring-1 ring-border"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/30",
+                : "text-muted-foreground hover:text-primary hover:bg-muted/30",
             )}
           >
-            <Blocks className="w-3.5 h-3.5 text-primary" />
-            Templates
+            <Library
+              className={cn(
+                "w-3.5 h-3.5 transition-colors",
+                workspaceTab === "library"
+                  ? "text-warning"
+                  : "text-muted-foreground group-hover:text-primary",
+              )}
+            />
+            Library
           </button>
         </div>
 
@@ -1146,8 +1272,8 @@ export default function Workspace({
         <div className="flex items-center justify-between lg:justify-end gap-2.5 sm:gap-4 flex-wrap lg:flex-1 min-w-0">
           <span
             className={cn(
-              buttonVariants({ variant: "outline" }),
-              "rounded-md font-bold px-4 text-[15px] select-none pointer-events-none",
+              buttonVariants({ variant: "default" }),
+              "rounded-md font-bold px-4 text-[15px] select-none pointer-events-none shadow-sm hover:shadow-sm",
             )}
           >
             {subscriptionTier === "silver" && (
@@ -1156,7 +1282,7 @@ export default function Workspace({
                 <button
                   type="button"
                   onClick={handleUpgradeClick}
-                  className="underline underline-offset-1 pointer-events-auto cursor-pointer hover:text-foreground transition-colors"
+                  className="underline underline-offset-2 pointer-events-auto cursor-pointer transition-colors"
                 >
                   Upgrade
                 </button>
@@ -1165,7 +1291,7 @@ export default function Workspace({
             {subscriptionTier === "gold" && (
               <span>
                 Gold plan ·{" "}
-                <span className="underline underline-offset-1 pointer-events-auto">
+                <span className="underline underline-offset-2 pointer-events-auto">
                   Premium
                 </span>
               </span>
@@ -1176,7 +1302,7 @@ export default function Workspace({
                 <button
                   type="button"
                   onClick={handleUpgradeClick}
-                  className="underline underline-offset-1 pointer-events-auto cursor-pointer hover:text-foreground transition-colors"
+                  className="underline underline-offset-2 pointer-events-auto cursor-pointer transition-colors"
                 >
                   Upgrade
                 </button>
@@ -1192,19 +1318,19 @@ export default function Workspace({
                 onClick={() =>
                   window.dispatchEvent(new CustomEvent("toggle-shortcuts"))
                 }
-                className="w-9 h-9 p-0 text-muted-foreground hover:text-primary hover:bg-primary/5 hover:border-primary/20 dark:hover:bg-primary/10 dark:hover:border-primary/30 border border-border/80 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-xs hover:shadow-neo-sm shrink-0"
+                className="w-9 h-9 p-0 text-muted-foreground hover:text-primary hover:bg-primary/5 hover:border-primary/20 dark:hover:bg-primary/10 dark:hover:border-primary/30 border border-border/80 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-sm hover:shadow-neo shrink-0"
               >
                 <CircleHelp className="w-4.5 h-4.5" />
               </Button>
-              <div className="absolute top-full right-0 mt-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-xs font-semibold rounded-lg shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-250 whitespace-nowrap z-50 pointer-events-none border border-zinc-800/40">
+              <div className="absolute top-full right-0 mt-2 px-2.5 py-1 bg-surface-3 text-foreground text-xs font-semibold rounded-lg shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-250 whitespace-nowrap z-50 pointer-events-none border border-border/40">
                 Keyboard Shortcuts
               </div>
             </div>
 
             {/* Theme Toggle Button */}
             <div className="relative group/tooltip">
-              <ThemeToggle className="w-9 h-9 p-0 text-muted-foreground hover:text-amber-500 hover:bg-amber-500/5 hover:border-amber-500/20 dark:hover:text-amber-400 dark:hover:bg-amber-400/10 dark:hover:border-amber-400/30 border border-border/80 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-xs hover:shadow-neo-sm shrink-0 bg-transparent" />
-              <div className="absolute top-full right-0 mt-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-xs font-semibold rounded-lg shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-250 whitespace-nowrap z-50 pointer-events-none border border-zinc-800/40">
+              <ThemeToggle className="w-9 h-9 p-0 text-muted-foreground hover:text-warning hover:bg-warning/5 hover:border-warning/20 dark:hover:text-warning dark:hover:bg-warning/10 dark:hover:border-warning/30 border border-border/80 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-sm hover:shadow-neo shrink-0 bg-transparent" />
+              <div className="absolute top-full right-0 mt-2 px-2.5 py-1 bg-surface-3 text-foreground text-xs font-semibold rounded-lg shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-250 whitespace-nowrap z-50 pointer-events-none border border-border/40">
                 Toggle Theme
               </div>
             </div>
@@ -1215,12 +1341,12 @@ export default function Workspace({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col justify-center min-h-0">
         {workspaceTab === "dictionary" ? (
-          <div className="max-w-4xl w-full mx-auto px-6 py-8 flex-1 flex flex-col min-h-0">
+          <div className="w-full px-6 py-8 flex-1 flex flex-col min-h-0">
             <DictionaryTab />
           </div>
-        ) : workspaceTab === "templates" ? (
-          <div className="max-w-4xl w-full mx-auto px-6 py-8 flex-1 flex flex-col min-h-0">
-            <TemplatesTab />
+        ) : workspaceTab === "library" ? (
+          <div className="w-full px-6 py-8 flex-1 flex flex-col min-h-0">
+            <LibraryTab />
           </div>
         ) : (
           <>
@@ -1238,8 +1364,7 @@ export default function Workspace({
                   isStreaming={isStreaming}
                   isPending={isPending}
                   currentMaxChars={currentMaxChars}
-                  onSubmit={handleTranslate}
-                  onSaveTemplateClick={() => setShowTemplateModal(true)}
+                  onSubmit={handleTransform}
                   error={error}
                 />
               )
@@ -1253,6 +1378,7 @@ export default function Workspace({
                 viewedVariations={viewedVariations}
                 setViewedVariations={setViewedVariations}
                 favoritedMessageIds={favoritedMessageIds}
+                libraryMessageIds={libraryOutputs}
                 copiedId={copiedId}
                 isGeneratingMoreForId={isGeneratingMoreForId}
                 generatingMoreStream={generatingMoreStream}
@@ -1267,6 +1393,8 @@ export default function Workspace({
                 handleToggleShare={handleToggleShare}
                 handleToggleFavorite={handleToggleFavorite}
                 handleCopy={handleCopy}
+                handleAddToLibrary={handleAddToLibrary}
+                addingLibraryId={addingLibraryId}
               />
             )}
           </>
@@ -1274,11 +1402,11 @@ export default function Workspace({
       </div>
 
       {/* Floating Interactive Input Box (Only when message logs are present) */}
-      {workspaceTab === "translate" && hasMessages && (
+      {workspaceTab === "transform" && hasMessages && (
         <div className="sticky bottom-0 left-0 w-full bg-linear-to-t from-background via-background to-transparent pt-12 pb-6 px-4">
-          <div className="max-w-3xl w-full mx-auto bg-card border border-border shadow-lg rounded-2xl p-6 transition-all duration-300 focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20 focus-within:shadow-[0_0_24px_rgba(139,92,246,0.18)]">
+          <div className="max-w-3xl w-full mx-auto bg-card border border-border shadow-lg rounded-2xl p-6 transition-all duration-300 focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20">
             <WorkspaceInputForm
-              onSubmit={handleTranslate}
+              onSubmit={handleTransform}
               rawText={rawText}
               setRawText={setRawText}
               toneSetting={toneSetting}
@@ -1287,7 +1415,6 @@ export default function Workspace({
               isStreaming={isStreaming}
               isPending={isPending}
               currentMaxChars={currentMaxChars}
-              onSaveTemplateClick={() => setShowTemplateModal(true)}
             />
           </div>
         </div>
@@ -1304,14 +1431,6 @@ export default function Workspace({
         onOpenChange={setIsToneModalOpen}
         parentTone={parentTone}
         onSelectTone={handleParentToneChange}
-      />
-
-      <SaveTemplateModal
-        isOpen={showTemplateModal}
-        onOpenChange={setShowTemplateModal}
-        rawText={rawText}
-        toneSetting={toneSetting}
-        parentTone={parentTone}
       />
 
       <AddDictionaryModal
@@ -1342,7 +1461,7 @@ export default function Workspace({
             type="button"
             onMouseDown={(e) => e.preventDefault()} // Keep selection active!
             onClick={handleQuickAddToDictionary}
-            className="flex items-center gap-1.5 px-2.5 bg-zinc-900 dark:bg-zinc-800 text-white py-1 text-sm border border-border/70 font-medium rounded-md shadow-md cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 select-none"
+            className="flex items-center gap-1.5 px-2.5 bg-surface-3 text-foreground py-1 text-sm border border-border/70 font-medium rounded-md shadow-md cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 select-none"
           >
             <span>Add to Dictionary</span>
           </button>

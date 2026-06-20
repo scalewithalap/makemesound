@@ -9,7 +9,7 @@
       "source_file": "eslint.config.mjs",
       "source_location": "L1",
       "id": "eslint_config_mjs",
-      "community": 55,
+      "community": 56,
       "norm_label": "eslint.config.mjs"
     },
     {
@@ -18,7 +18,7 @@
       "source_file": "E:\\Business Files\\Developments\\Projects\\makemepolite\\next.config.ts",
       "source_location": "L1",
       "id": "e_business_files_developments_projects_makemepolite_next_config_ts",
-      "community": 56,
+      "community": 57,
       "norm_label": "next.config.ts"
     },
     {
@@ -27,7 +27,7 @@
       "source_file": "E:\\Business Files\\Developments\\Projects\\makemepolite\\postcss.config.mjs",
       "source_location": "L1",
       "id": "e_business_files_developments_projects_makemepolite_postcss_config_mjs",
-      "community": 57,
+      "community": 58,
       "norm_label": "postcss.config.mjs"
     },
     {
@@ -54,7 +54,7 @@
       "source_file": "app\\layout.tsx",
       "source_location": "L1",
       "id": "app_layout_tsx",
-      "community": 58,
+      "community": 59,
       "norm_label": "layout.tsx"
     },
     {
@@ -63,7 +63,7 @@
       "source_file": "app\\not-found.tsx",
       "source_location": "L1",
       "id": "app_not_found_tsx",
-      "community": 33,
+      "community": 34,
       "norm_label": "not-found.tsx"
     },
     {
@@ -72,7 +72,7 @@
       "source_file": "app\\not-found.tsx",
       "source_location": "L9",
       "id": "app_not_found_notfound",
-      "community": 33,
+      "community": 34,
       "norm_label": "notfound()"
     },
     {
@@ -117,7 +117,7 @@
       "source_file": "app\\(marketing)\\about\\page.tsx",
       "source_location": "L1",
       "id": "app_marketing_about_page_tsx",
-      "community": 59,
+      "community": 60,
       "norm_label": "page.tsx"
     },
     {
@@ -126,7 +126,7 @@
       "source_file": "app\\(marketing)\\contact\\page.tsx",
       "source_location": "L1",
       "id": "app_marketing_contact_page_tsx",
-      "community": 34,
+      "community": 35,
       "norm_label": "page.tsx"
     },
     {
@@ -135,7 +135,7 @@
       "source_file": "app\\(marketing)\\contact\\page.tsx",
       "source_location": "L10",
       "id": "contact_page_contactpage",
-      "community": 34,
+      "community": 35,
       "norm_label": "contactpage()"
     },
     {
@@ -180,7 +180,7 @@
       "source_file": "app\\admin\\page.tsx",
       "source_location": "L1",
       "id": "app_admin_page_tsx",
-      "community": 60,
+      "community": 61,
       "norm_label": "page.tsx"
     },
     {
@@ -279,7 +279,7 @@
       "source_file": "app\\api\\checkout\\route.ts",
       "source_location": "L1",
       "id": "app_api_checkout_route_ts",
-      "community": 0,
+      "community": 3,
       "norm_label": "route.ts"
     },
     {
@@ -288,7 +288,7 @@
       "source_file": "app\\api\\checkout\\route.ts",
       "source_location": "L40",
       "id": "checkout_route_post",
-      "community": 0,
+      "community": 3,
       "norm_label": "post()"
     },
     {
@@ -297,7 +297,7 @@
       "source_file": "app\\api\\conversations\\[id]\\route.ts",
       "source_location": "L1",
       "id": "app_api_conversations_id_route_ts",
-      "community": 2,
+      "community": 0,
       "norm_label": "route.ts"
     },
     {
@@ -306,7 +306,7 @@
       "source_file": "app\\api\\conversations\\[id]\\route.ts",
       "source_location": "L4",
       "id": "id_route_delete",
-      "community": 2,
+      "community": 0,
       "norm_label": "delete()"
     },
     {
@@ -315,7 +315,7 @@
       "source_file": "app\\api\\conversations\\[id]\\route.ts",
       "source_location": "L56",
       "id": "id_route_patch",
-      "community": 2,
+      "community": 0,
       "norm_label": "patch()"
     },
     {
@@ -324,7 +324,7 @@
       "source_file": "app\\api\\cron\\weekly-digest\\route.ts",
       "source_location": "L1",
       "id": "app_api_cron_weekly_digest_route_ts",
-      "community": 12,
+      "community": 13,
       "norm_label": "route.ts"
     },
     {
@@ -333,7 +333,7 @@
       "source_file": "app\\api\\cron\\weekly-digest\\route.ts",
       "source_location": "L5",
       "id": "weekly_digest_route_get",
-      "community": 12,
+      "community": 13,
       "norm_label": "get()"
     },
     {
@@ -342,7 +342,7 @@
       "source_file": "app\\api\\cron\\weekly-digest\\route.ts",
       "source_location": "L9",
       "id": "weekly_digest_route_post",
-      "community": 12,
+      "community": 13,
       "norm_label": "post()"
     },
     {
@@ -351,7 +351,7 @@
       "source_file": "app\\api\\cron\\weekly-digest\\route.ts",
       "source_location": "L13",
       "id": "weekly_digest_route_handlecron",
-      "community": 12,
+      "community": 13,
       "norm_label": "handlecron()"
     },
     {
@@ -378,7 +378,7 @@
       "source_file": "app\\api\\dictionary\\route.ts",
       "source_location": "L1",
       "id": "app_api_dictionary_route_ts",
-      "community": 0,
+      "community": 3,
       "norm_label": "route.ts"
     },
     {
@@ -387,7 +387,7 @@
       "source_file": "app\\api\\dictionary\\route.ts",
       "source_location": "L6",
       "id": "dictionary_route_get",
-      "community": 0,
+      "community": 3,
       "norm_label": "get()"
     },
     {
@@ -396,7 +396,7 @@
       "source_file": "app\\api\\dictionary\\route.ts",
       "source_location": "L50",
       "id": "dictionary_route_post",
-      "community": 0,
+      "community": 3,
       "norm_label": "post()"
     },
     {
@@ -405,7 +405,7 @@
       "source_file": "app\\api\\dictionary\\route.ts",
       "source_location": "L156",
       "id": "dictionary_route_put",
-      "community": 0,
+      "community": 3,
       "norm_label": "put()"
     },
     {
@@ -414,7 +414,7 @@
       "source_file": "app\\api\\dictionary\\route.ts",
       "source_location": "L223",
       "id": "dictionary_route_delete",
-      "community": 0,
+      "community": 3,
       "norm_label": "delete()"
     },
     {
@@ -423,7 +423,7 @@
       "source_file": "app\\api\\extract-text\\route.ts",
       "source_location": "L1",
       "id": "app_api_extract_text_route_ts",
-      "community": 2,
+      "community": 5,
       "norm_label": "route.ts"
     },
     {
@@ -432,7 +432,7 @@
       "source_file": "app\\api\\extract-text\\route.ts",
       "source_location": "L28",
       "id": "extract_text_route_post",
-      "community": 2,
+      "community": 5,
       "norm_label": "post()"
     },
     {
@@ -441,7 +441,7 @@
       "source_file": "app\\api\\extract-text\\route.ts",
       "source_location": "L175",
       "id": "extract_text_route_extracttextfromimage",
-      "community": 2,
+      "community": 5,
       "norm_label": "extracttextfromimage()"
     },
     {
@@ -483,10 +483,46 @@
     {
       "label": "route.ts",
       "file_type": "code",
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L1",
+      "id": "app_api_library_route_ts",
+      "community": 3,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L5",
+      "id": "library_route_get",
+      "community": 3,
+      "norm_label": "get()"
+    },
+    {
+      "label": "POST()",
+      "file_type": "code",
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L34",
+      "id": "library_route_post",
+      "community": 3,
+      "norm_label": "post()"
+    },
+    {
+      "label": "DELETE()",
+      "file_type": "code",
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L88",
+      "id": "library_route_delete",
+      "community": 3,
+      "norm_label": "delete()"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
       "source_file": "app\\api\\share\\route.ts",
       "source_location": "L1",
       "id": "app_api_share_route_ts",
-      "community": 0,
+      "community": 6,
       "norm_label": "route.ts"
     },
     {
@@ -495,7 +531,7 @@
       "source_file": "app\\api\\share\\route.ts",
       "source_location": "L6",
       "id": "share_route_generateslug",
-      "community": 0,
+      "community": 6,
       "norm_label": "generateslug()"
     },
     {
@@ -504,7 +540,7 @@
       "source_file": "app\\api\\share\\route.ts",
       "source_location": "L17",
       "id": "share_route_get",
-      "community": 0,
+      "community": 6,
       "norm_label": "get()"
     },
     {
@@ -513,7 +549,7 @@
       "source_file": "app\\api\\share\\route.ts",
       "source_location": "L44",
       "id": "share_route_post",
-      "community": 0,
+      "community": 6,
       "norm_label": "post()"
     },
     {
@@ -522,7 +558,7 @@
       "source_file": "app\\api\\share\\route.ts",
       "source_location": "L119",
       "id": "share_route_delete",
-      "community": 0,
+      "community": 6,
       "norm_label": "delete()"
     },
     {
@@ -531,7 +567,7 @@
       "source_file": "app\\api\\streaks\\freeze\\route.ts",
       "source_location": "L1",
       "id": "app_api_streaks_freeze_route_ts",
-      "community": 4,
+      "community": 1,
       "norm_label": "route.ts"
     },
     {
@@ -540,53 +576,8 @@
       "source_file": "app\\api\\streaks\\freeze\\route.ts",
       "source_location": "L5",
       "id": "freeze_route_post",
-      "community": 4,
+      "community": 1,
       "norm_label": "post()"
-    },
-    {
-      "label": "route.ts",
-      "file_type": "code",
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L1",
-      "id": "app_api_templates_route_ts",
-      "community": 0,
-      "norm_label": "route.ts"
-    },
-    {
-      "label": "GET()",
-      "file_type": "code",
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L5",
-      "id": "templates_route_get",
-      "community": 0,
-      "norm_label": "get()"
-    },
-    {
-      "label": "POST()",
-      "file_type": "code",
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L35",
-      "id": "templates_route_post",
-      "community": 0,
-      "norm_label": "post()"
-    },
-    {
-      "label": "PUT()",
-      "file_type": "code",
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L83",
-      "id": "templates_route_put",
-      "community": 0,
-      "norm_label": "put()"
-    },
-    {
-      "label": "DELETE()",
-      "file_type": "code",
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L160",
-      "id": "templates_route_delete",
-      "community": 0,
-      "norm_label": "delete()"
     },
     {
       "label": "route.ts",
@@ -594,7 +585,7 @@
       "source_file": "app\\api\\track\\route.ts",
       "source_location": "L1",
       "id": "app_api_track_route_ts",
-      "community": 0,
+      "community": 3,
       "norm_label": "route.ts"
     },
     {
@@ -603,7 +594,7 @@
       "source_file": "app\\api\\track\\route.ts",
       "source_location": "L5",
       "id": "track_route_post",
-      "community": 0,
+      "community": 3,
       "norm_label": "post()"
     },
     {
@@ -612,7 +603,7 @@
       "source_file": "app\\api\\transcribe\\route.ts",
       "source_location": "L1",
       "id": "app_api_transcribe_route_ts",
-      "community": 2,
+      "community": 5,
       "norm_label": "route.ts"
     },
     {
@@ -621,7 +612,7 @@
       "source_file": "app\\api\\transcribe\\route.ts",
       "source_location": "L18",
       "id": "transcribe_route_post",
-      "community": 2,
+      "community": 5,
       "norm_label": "post()"
     },
     {
@@ -630,7 +621,7 @@
       "source_file": "app\\api\\translate\\route.ts",
       "source_location": "L1",
       "id": "app_api_translate_route_ts",
-      "community": 2,
+      "community": 5,
       "norm_label": "route.ts"
     },
     {
@@ -639,7 +630,7 @@
       "source_file": "app\\api\\translate\\route.ts",
       "source_location": "L13",
       "id": "translate_route_getopenrouterclient",
-      "community": 2,
+      "community": 5,
       "norm_label": "getopenrouterclient()"
     },
     {
@@ -648,7 +639,7 @@
       "source_file": "app\\api\\translate\\route.ts",
       "source_location": "L28",
       "id": "translate_route_buildsystemprompt",
-      "community": 2,
+      "community": 5,
       "norm_label": "buildsystemprompt()"
     },
     {
@@ -657,7 +648,7 @@
       "source_file": "app\\api\\translate\\route.ts",
       "source_location": "L64",
       "id": "translate_route_mergestreamssequentially",
-      "community": 2,
+      "community": 5,
       "norm_label": "mergestreamssequentially()"
     },
     {
@@ -666,7 +657,7 @@
       "source_file": "app\\api\\translate\\route.ts",
       "source_location": "L100",
       "id": "translate_route_post",
-      "community": 2,
+      "community": 5,
       "norm_label": "post()"
     },
     {
@@ -675,7 +666,7 @@
       "source_file": "app\\api\\user\\delete\\route.ts",
       "source_location": "L1",
       "id": "app_api_user_delete_route_ts",
-      "community": 0,
+      "community": 6,
       "norm_label": "route.ts"
     },
     {
@@ -684,7 +675,7 @@
       "source_file": "app\\api\\user\\delete\\route.ts",
       "source_location": "L4",
       "id": "delete_route_post",
-      "community": 0,
+      "community": 6,
       "norm_label": "post()"
     },
     {
@@ -720,7 +711,7 @@
       "source_file": "app\\api\\user\\export\\route.ts",
       "source_location": "L1",
       "id": "app_api_user_export_route_ts",
-      "community": 2,
+      "community": 0,
       "norm_label": "route.ts"
     },
     {
@@ -729,7 +720,7 @@
       "source_file": "app\\api\\user\\export\\route.ts",
       "source_location": "L4",
       "id": "export_route_get",
-      "community": 2,
+      "community": 0,
       "norm_label": "get()"
     },
     {
@@ -774,7 +765,7 @@
       "source_file": "app\\checkout\\success\\page.tsx",
       "source_location": "L1",
       "id": "app_checkout_success_page_tsx",
-      "community": 35,
+      "community": 36,
       "norm_label": "page.tsx"
     },
     {
@@ -783,7 +774,7 @@
       "source_file": "app\\checkout\\success\\page.tsx",
       "source_location": "L14",
       "id": "success_page_checkoutsuccesspage",
-      "community": 35,
+      "community": 36,
       "norm_label": "checkoutsuccesspage()"
     },
     {
@@ -819,7 +810,7 @@
       "source_file": "app\\dashboard\\error.tsx",
       "source_location": "L1",
       "id": "app_dashboard_error_tsx",
-      "community": 61,
+      "community": 62,
       "norm_label": "error.tsx"
     },
     {
@@ -828,7 +819,7 @@
       "source_file": "app\\dashboard\\layout.tsx",
       "source_location": "L1",
       "id": "app_dashboard_layout_tsx",
-      "community": 4,
+      "community": 0,
       "norm_label": "layout.tsx"
     },
     {
@@ -837,7 +828,7 @@
       "source_file": "app\\dashboard\\layout.tsx",
       "source_location": "L10",
       "id": "dashboard_layout_dashboardlayout",
-      "community": 4,
+      "community": 0,
       "norm_label": "dashboardlayout()"
     },
     {
@@ -846,7 +837,7 @@
       "source_file": "app\\dashboard\\loading.tsx",
       "source_location": "L1",
       "id": "app_dashboard_loading_tsx",
-      "community": 62,
+      "community": 63,
       "norm_label": "loading.tsx"
     },
     {
@@ -855,16 +846,16 @@
       "source_file": "app\\dashboard\\page.tsx",
       "source_location": "L1",
       "id": "app_dashboard_page_tsx",
-      "community": 4,
+      "community": 0,
       "norm_label": "page.tsx"
     },
     {
       "label": "DashboardRootPage()",
       "file_type": "code",
       "source_file": "app\\dashboard\\page.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "id": "dashboard_page_dashboardrootpage",
-      "community": 4,
+      "community": 0,
       "norm_label": "dashboardrootpage()"
     },
     {
@@ -873,7 +864,7 @@
       "source_file": "app\\dashboard\\settings\\actions.ts",
       "source_location": "L1",
       "id": "app_dashboard_settings_actions_ts",
-      "community": 5,
+      "community": 7,
       "norm_label": "actions.ts"
     },
     {
@@ -882,7 +873,7 @@
       "source_file": "app\\dashboard\\settings\\actions.ts",
       "source_location": "L15",
       "id": "settings_actions_updateprofile",
-      "community": 5,
+      "community": 7,
       "norm_label": "updateprofile()"
     },
     {
@@ -891,7 +882,7 @@
       "source_file": "app\\dashboard\\settings\\actions.ts",
       "source_location": "L57",
       "id": "settings_actions_updatepassword",
-      "community": 5,
+      "community": 7,
       "norm_label": "updatepassword()"
     },
     {
@@ -900,7 +891,7 @@
       "source_file": "app\\dashboard\\settings\\actions.ts",
       "source_location": "L102",
       "id": "settings_actions_setnewpassword",
-      "community": 5,
+      "community": 7,
       "norm_label": "setnewpassword()"
     },
     {
@@ -909,7 +900,7 @@
       "source_file": "app\\dashboard\\settings\\actions.ts",
       "source_location": "L136",
       "id": "settings_actions_exportuserdata",
-      "community": 5,
+      "community": 0,
       "norm_label": "exportuserdata()"
     },
     {
@@ -918,7 +909,7 @@
       "source_file": "app\\dashboard\\settings\\actions.ts",
       "source_location": "L234",
       "id": "settings_actions_deleteaccount",
-      "community": 0,
+      "community": 6,
       "norm_label": "deleteaccount()"
     },
     {
@@ -927,7 +918,7 @@
       "source_file": "app\\dashboard\\settings\\error.tsx",
       "source_location": "L1",
       "id": "app_dashboard_settings_error_tsx",
-      "community": 63,
+      "community": 64,
       "norm_label": "error.tsx"
     },
     {
@@ -936,7 +927,7 @@
       "source_file": "app\\dashboard\\settings\\loading.tsx",
       "source_location": "L1",
       "id": "app_dashboard_settings_loading_tsx",
-      "community": 64,
+      "community": 65,
       "norm_label": "loading.tsx"
     },
     {
@@ -945,7 +936,7 @@
       "source_file": "app\\dashboard\\settings\\page.tsx",
       "source_location": "L1",
       "id": "app_dashboard_settings_page_tsx",
-      "community": 4,
+      "community": 0,
       "norm_label": "page.tsx"
     },
     {
@@ -954,7 +945,7 @@
       "source_file": "app\\dashboard\\settings\\page.tsx",
       "source_location": "L14",
       "id": "settings_page_settingspage",
-      "community": 4,
+      "community": 0,
       "norm_label": "settingspage()"
     },
     {
@@ -963,7 +954,7 @@
       "source_file": "app\\dashboard\\thread\\[id]\\error.tsx",
       "source_location": "L1",
       "id": "app_dashboard_thread_id_error_tsx",
-      "community": 65,
+      "community": 66,
       "norm_label": "error.tsx"
     },
     {
@@ -972,7 +963,7 @@
       "source_file": "app\\dashboard\\thread\\[id]\\loading.tsx",
       "source_location": "L1",
       "id": "app_dashboard_thread_id_loading_tsx",
-      "community": 66,
+      "community": 67,
       "norm_label": "loading.tsx"
     },
     {
@@ -981,25 +972,25 @@
       "source_file": "app\\dashboard\\thread\\[id]\\page.tsx",
       "source_location": "L1",
       "id": "app_dashboard_thread_id_page_tsx",
-      "community": 4,
+      "community": 0,
       "norm_label": "page.tsx"
     },
     {
       "label": "generateMetadata()",
       "file_type": "code",
       "source_file": "app\\dashboard\\thread\\[id]\\page.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "id": "id_page_generatemetadata",
-      "community": 4,
+      "community": 0,
       "norm_label": "generatemetadata()"
     },
     {
       "label": "ConversationPage()",
       "file_type": "code",
       "source_file": "app\\dashboard\\thread\\[id]\\page.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "id": "id_page_conversationpage",
-      "community": 4,
+      "community": 0,
       "norm_label": "conversationpage()"
     },
     {
@@ -1062,7 +1053,7 @@
       "source_file": "app\\login\\page.tsx",
       "source_location": "L1",
       "id": "app_login_page_tsx",
-      "community": 15,
+      "community": 16,
       "norm_label": "page.tsx"
     },
     {
@@ -1071,7 +1062,7 @@
       "source_file": "app\\login\\page.tsx",
       "source_location": "L19",
       "id": "login_page_facebookicon",
-      "community": 15,
+      "community": 16,
       "norm_label": "facebookicon()"
     },
     {
@@ -1080,7 +1071,7 @@
       "source_file": "app\\login\\page.tsx",
       "source_location": "L57",
       "id": "login_page_handlesubmit",
-      "community": 15,
+      "community": 16,
       "norm_label": "handlesubmit()"
     },
     {
@@ -1089,7 +1080,7 @@
       "source_file": "app\\login\\page.tsx",
       "source_location": "L97",
       "id": "login_page_handleoauth",
-      "community": 15,
+      "community": 16,
       "norm_label": "handleoauth()"
     },
     {
@@ -1098,7 +1089,7 @@
       "source_file": "app\\reset-password\\page.tsx",
       "source_location": "L1",
       "id": "app_reset_password_page_tsx",
-      "community": 36,
+      "community": 37,
       "norm_label": "page.tsx"
     },
     {
@@ -1107,7 +1098,7 @@
       "source_file": "app\\reset-password\\page.tsx",
       "source_location": "L49",
       "id": "reset_password_page_handlesubmit",
-      "community": 36,
+      "community": 37,
       "norm_label": "handlesubmit()"
     },
     {
@@ -1116,7 +1107,7 @@
       "source_file": "app\\shared\\[slug]\\opengraph-image.tsx",
       "source_location": "L1",
       "id": "app_shared_slug_opengraph_image_tsx",
-      "community": 37,
+      "community": 38,
       "norm_label": "opengraph-image.tsx"
     },
     {
@@ -1125,7 +1116,7 @@
       "source_file": "app\\shared\\[slug]\\opengraph-image.tsx",
       "source_location": "L55",
       "id": "slug_opengraph_image_truncate",
-      "community": 37,
+      "community": 38,
       "norm_label": "truncate()"
     },
     {
@@ -1197,7 +1188,7 @@
       "source_file": "components\\theme-provider.tsx",
       "source_location": "L1",
       "id": "components_theme_provider_tsx",
-      "community": 38,
+      "community": 39,
       "norm_label": "theme-provider.tsx"
     },
     {
@@ -1206,7 +1197,7 @@
       "source_file": "components\\theme-provider.tsx",
       "source_location": "L6",
       "id": "components_theme_provider_themeprovider",
-      "community": 38,
+      "community": 39,
       "norm_label": "themeprovider()"
     },
     {
@@ -1242,7 +1233,7 @@
       "source_file": "components\\admin\\users\\index.tsx",
       "source_location": "L1",
       "id": "components_admin_users_index_tsx",
-      "community": 16,
+      "community": 17,
       "norm_label": "index.tsx"
     },
     {
@@ -1251,7 +1242,7 @@
       "source_file": "components\\admin\\users\\index.tsx",
       "source_location": "L87",
       "id": "users_index_handleopenedit",
-      "community": 16,
+      "community": 17,
       "norm_label": "handleopenedit()"
     },
     {
@@ -1260,7 +1251,7 @@
       "source_file": "components\\admin\\users\\index.tsx",
       "source_location": "L93",
       "id": "users_index_handlesavetier",
-      "community": 16,
+      "community": 17,
       "norm_label": "handlesavetier()"
     },
     {
@@ -1269,7 +1260,7 @@
       "source_file": "components\\admin\\users\\index.tsx",
       "source_location": "L116",
       "id": "users_index_formatdate",
-      "community": 16,
+      "community": 17,
       "norm_label": "formatdate()"
     },
     {
@@ -1278,7 +1269,7 @@
       "source_file": "components\\dashboard\\layout\\billing-link.tsx",
       "source_location": "L1",
       "id": "components_dashboard_layout_billing_link_tsx",
-      "community": 39,
+      "community": 40,
       "norm_label": "billing-link.tsx"
     },
     {
@@ -1287,7 +1278,7 @@
       "source_file": "components\\dashboard\\layout\\billing-link.tsx",
       "source_location": "L10",
       "id": "layout_billing_link_billinglink",
-      "community": 39,
+      "community": 40,
       "norm_label": "billinglink()"
     },
     {
@@ -1296,7 +1287,7 @@
       "source_file": "components\\dashboard\\layout\\layout-client.tsx",
       "source_location": "L1",
       "id": "components_dashboard_layout_layout_client_tsx",
-      "community": 17,
+      "community": 18,
       "norm_label": "layout-client.tsx"
     },
     {
@@ -1305,7 +1296,7 @@
       "source_file": "components\\dashboard\\layout\\layout-client.tsx",
       "source_location": "L70",
       "id": "layout_layout_client_handleincrement",
-      "community": 17,
+      "community": 18,
       "norm_label": "handleincrement()"
     },
     {
@@ -1314,7 +1305,7 @@
       "source_file": "components\\dashboard\\layout\\layout-client.tsx",
       "source_location": "L84",
       "id": "layout_layout_client_handlekeydown",
-      "community": 17,
+      "community": 18,
       "norm_label": "handlekeydown()"
     },
     {
@@ -1323,7 +1314,7 @@
       "source_file": "components\\dashboard\\layout\\layout-client.tsx",
       "source_location": "L95",
       "id": "layout_layout_client_handletriggersearch",
-      "community": 17,
+      "community": 18,
       "norm_label": "handletriggersearch()"
     },
     {
@@ -1332,7 +1323,7 @@
       "source_file": "components\\dashboard\\layout\\notification-bell.tsx",
       "source_location": "L1",
       "id": "components_dashboard_layout_notification_bell_tsx",
-      "community": 10,
+      "community": 11,
       "norm_label": "notification-bell.tsx"
     },
     {
@@ -1341,7 +1332,7 @@
       "source_file": "components\\dashboard\\layout\\notification-bell.tsx",
       "source_location": "L27",
       "id": "layout_notification_bell_loadnotifications",
-      "community": 10,
+      "community": 11,
       "norm_label": "loadnotifications()"
     },
     {
@@ -1350,7 +1341,7 @@
       "source_file": "components\\dashboard\\layout\\notification-bell.tsx",
       "source_location": "L41",
       "id": "layout_notification_bell_handlenewnotification",
-      "community": 10,
+      "community": 11,
       "norm_label": "handlenewnotification()"
     },
     {
@@ -1359,7 +1350,7 @@
       "source_file": "components\\dashboard\\layout\\notification-bell.tsx",
       "source_location": "L64",
       "id": "layout_notification_bell_handleclickoutside",
-      "community": 10,
+      "community": 11,
       "norm_label": "handleclickoutside()"
     },
     {
@@ -1368,7 +1359,7 @@
       "source_file": "components\\dashboard\\layout\\notification-bell.tsx",
       "source_location": "L86",
       "id": "layout_notification_bell_markallasread",
-      "community": 10,
+      "community": 11,
       "norm_label": "markallasread()"
     },
     {
@@ -1377,7 +1368,7 @@
       "source_file": "components\\dashboard\\layout\\notification-bell.tsx",
       "source_location": "L92",
       "id": "layout_notification_bell_deletenotification",
-      "community": 10,
+      "community": 11,
       "norm_label": "deletenotification()"
     },
     {
@@ -1386,7 +1377,7 @@
       "source_file": "components\\dashboard\\layout\\notification-bell.tsx",
       "source_location": "L99",
       "id": "layout_notification_bell_formattime",
-      "community": 10,
+      "community": 11,
       "norm_label": "formattime()"
     },
     {
@@ -1395,7 +1386,7 @@
       "source_file": "components\\dashboard\\layout\\notification-bell.tsx",
       "source_location": "L113",
       "id": "layout_notification_bell_geticon",
-      "community": 10,
+      "community": 11,
       "norm_label": "geticon()"
     },
     {
@@ -1404,7 +1395,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L1",
       "id": "components_dashboard_layout_sidebar_panel_tsx",
-      "community": 6,
+      "community": 4,
       "norm_label": "sidebar-panel.tsx"
     },
     {
@@ -1413,7 +1404,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L68",
       "id": "layout_sidebar_panel_handleglobalclick",
-      "community": 6,
+      "community": 4,
       "norm_label": "handleglobalclick()"
     },
     {
@@ -1422,7 +1413,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L75",
       "id": "layout_sidebar_panel_fetchcounts",
-      "community": 6,
+      "community": 4,
       "norm_label": "fetchcounts()"
     },
     {
@@ -1431,7 +1422,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L90",
       "id": "layout_sidebar_panel_handlefavsrefresh",
-      "community": 6,
+      "community": 4,
       "norm_label": "handlefavsrefresh()"
     },
     {
@@ -1440,7 +1431,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L102",
       "id": "layout_sidebar_panel_handledelete",
-      "community": 6,
+      "community": 4,
       "norm_label": "handledelete()"
     },
     {
@@ -1449,7 +1440,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L162",
       "id": "layout_sidebar_panel_handleundo",
-      "community": 6,
+      "community": 4,
       "norm_label": "handleundo()"
     },
     {
@@ -1458,7 +1449,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L184",
       "id": "layout_sidebar_panel_startrename",
-      "community": 6,
+      "community": 4,
       "norm_label": "startrename()"
     },
     {
@@ -1467,7 +1458,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L190",
       "id": "layout_sidebar_panel_handlesaverename",
-      "community": 6,
+      "community": 4,
       "norm_label": "handlesaverename()"
     },
     {
@@ -1476,7 +1467,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L233",
       "id": "layout_sidebar_panel_handletouchstart",
-      "community": 6,
+      "community": 4,
       "norm_label": "handletouchstart()"
     },
     {
@@ -1485,7 +1476,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L245",
       "id": "layout_sidebar_panel_handletouchmove",
-      "community": 6,
+      "community": 4,
       "norm_label": "handletouchmove()"
     },
     {
@@ -1494,7 +1485,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L257",
       "id": "layout_sidebar_panel_handletouchend",
-      "community": 6,
+      "community": 4,
       "norm_label": "handletouchend()"
     },
     {
@@ -1503,7 +1494,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-panel.tsx",
       "source_location": "L296",
       "id": "layout_sidebar_panel_cn",
-      "community": 6,
+      "community": 4,
       "norm_label": "cn()"
     },
     {
@@ -1512,7 +1503,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-settings.tsx",
       "source_location": "L1",
       "id": "components_dashboard_layout_sidebar_settings_tsx",
-      "community": 40,
+      "community": 41,
       "norm_label": "sidebar-settings.tsx"
     },
     {
@@ -1521,7 +1512,7 @@
       "source_file": "components\\dashboard\\layout\\sidebar-settings.tsx",
       "source_location": "L7",
       "id": "layout_sidebar_settings_sidebarsettings",
-      "community": 40,
+      "community": 41,
       "norm_label": "sidebarsettings()"
     },
     {
@@ -1530,70 +1521,70 @@
       "source_file": "components\\dashboard\\layout\\usage-bar.tsx",
       "source_location": "L1",
       "id": "components_dashboard_layout_usage_bar_tsx",
-      "community": 67,
+      "community": 68,
       "norm_label": "usage-bar.tsx"
     },
     {
-      "label": "cancel-flow.tsx",
+      "label": "cancellation.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_modals_cancel_flow_tsx",
-      "community": 9,
-      "norm_label": "cancel-flow.tsx"
+      "id": "components_dashboard_modals_cancellation_tsx",
+      "community": 10,
+      "norm_label": "cancellation.tsx"
     },
     {
       "label": "handleClose()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L48",
-      "id": "modals_cancel_flow_handleclose",
-      "community": 9,
+      "id": "modals_cancellation_handleclose",
+      "community": 10,
       "norm_label": "handleclose()"
     },
     {
       "label": "handleReasonContinue()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L55",
-      "id": "modals_cancel_flow_handlereasoncontinue",
-      "community": 9,
+      "id": "modals_cancellation_handlereasoncontinue",
+      "community": 10,
       "norm_label": "handlereasoncontinue()"
     },
     {
       "label": "getCounterOffer()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L60",
-      "id": "modals_cancel_flow_getcounteroffer",
-      "community": 9,
+      "id": "modals_cancellation_getcounteroffer",
+      "community": 10,
       "norm_label": "getcounteroffer()"
     },
     {
       "label": "handleAcceptOffer()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L87",
-      "id": "modals_cancel_flow_handleacceptoffer",
-      "community": 9,
+      "id": "modals_cancellation_handleacceptoffer",
+      "community": 10,
       "norm_label": "handleacceptoffer()"
     },
     {
       "label": "handleFinalCancel()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L117",
-      "id": "modals_cancel_flow_handlefinalcancel",
-      "community": 9,
+      "id": "modals_cancellation_handlefinalcancel",
+      "community": 10,
       "norm_label": "handlefinalcancel()"
     },
     {
       "label": "getTierBenefits()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L146",
-      "id": "modals_cancel_flow_gettierbenefits",
-      "community": 9,
+      "id": "modals_cancellation_gettierbenefits",
+      "community": 10,
       "norm_label": "gettierbenefits()"
     },
     {
@@ -1602,7 +1593,7 @@
       "source_file": "components\\dashboard\\modals\\email-preferences.tsx",
       "source_location": "L1",
       "id": "components_dashboard_modals_email_preferences_tsx",
-      "community": 18,
+      "community": 19,
       "norm_label": "email-preferences.tsx"
     },
     {
@@ -1611,7 +1602,7 @@
       "source_file": "components\\dashboard\\modals\\email-preferences.tsx",
       "source_location": "L47",
       "id": "modals_email_preferences_handletoggleweekly",
-      "community": 18,
+      "community": 19,
       "norm_label": "handletoggleweekly()"
     },
     {
@@ -1620,7 +1611,7 @@
       "source_file": "components\\dashboard\\modals\\email-preferences.tsx",
       "source_location": "L53",
       "id": "modals_email_preferences_handletogglemarketing",
-      "community": 18,
+      "community": 19,
       "norm_label": "handletogglemarketing()"
     },
     {
@@ -1629,70 +1620,61 @@
       "source_file": "components\\dashboard\\modals\\email-preferences.tsx",
       "source_location": "L59",
       "id": "modals_email_preferences_savepreferences",
-      "community": 18,
+      "community": 19,
       "norm_label": "savepreferences()"
     },
     {
-      "label": "search-modal.tsx",
+      "label": "search.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\search-modal.tsx",
+      "source_file": "components\\dashboard\\modals\\search.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_modals_search_modal_tsx",
-      "community": 68,
-      "norm_label": "search-modal.tsx"
+      "id": "components_dashboard_modals_search_tsx",
+      "community": 69,
+      "norm_label": "search.tsx"
     },
     {
-      "label": "shortcuts-modal.tsx",
+      "label": "shortcuts.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\shortcuts-modal.tsx",
+      "source_file": "components\\dashboard\\modals\\shortcuts.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_modals_shortcuts_modal_tsx",
-      "community": 19,
-      "norm_label": "shortcuts-modal.tsx"
+      "id": "components_dashboard_modals_shortcuts_tsx",
+      "community": 28,
+      "norm_label": "shortcuts.tsx"
     },
     {
       "label": "handleToggle()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\shortcuts-modal.tsx",
-      "source_location": "L10",
-      "id": "modals_shortcuts_modal_handletoggle",
-      "community": 19,
+      "source_file": "components\\dashboard\\modals\\shortcuts.tsx",
+      "source_location": "L17",
+      "id": "modals_shortcuts_handletoggle",
+      "community": 28,
       "norm_label": "handletoggle()"
     },
     {
       "label": "handleClose()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\shortcuts-modal.tsx",
-      "source_location": "L14",
-      "id": "modals_shortcuts_modal_handleclose",
-      "community": 19,
+      "source_file": "components\\dashboard\\modals\\shortcuts.tsx",
+      "source_location": "L21",
+      "id": "modals_shortcuts_handleclose",
+      "community": 28,
       "norm_label": "handleclose()"
     },
     {
-      "label": "handleKeyDown()",
+      "label": "upgrade.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\shortcuts-modal.tsx",
-      "source_location": "L31",
-      "id": "modals_shortcuts_modal_handlekeydown",
-      "community": 19,
-      "norm_label": "handlekeydown()"
-    },
-    {
-      "label": "upgrade-modal.tsx",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\upgrade-modal.tsx",
+      "source_file": "components\\dashboard\\modals\\upgrade.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_modals_upgrade_modal_tsx",
-      "community": 41,
-      "norm_label": "upgrade-modal.tsx"
+      "id": "components_dashboard_modals_upgrade_tsx",
+      "community": 42,
+      "norm_label": "upgrade.tsx"
     },
     {
       "label": "UpgradeModal()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\upgrade-modal.tsx",
+      "source_file": "components\\dashboard\\modals\\upgrade.tsx",
       "source_location": "L32",
-      "id": "modals_upgrade_modal_upgrademodal",
-      "community": 41,
+      "id": "modals_upgrade_upgrademodal",
+      "community": 42,
       "norm_label": "upgrademodal()"
     },
     {
@@ -1701,88 +1683,70 @@
       "source_file": "components\\dashboard\\modals\\workspace-modals.tsx",
       "source_location": "L1",
       "id": "components_dashboard_modals_workspace_modals_tsx",
-      "community": 20,
+      "community": 43,
       "norm_label": "workspace-modals.tsx"
-    },
-    {
-      "label": "getToneLabel()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\workspace-modals.tsx",
-      "source_location": "L105",
-      "id": "modals_workspace_modals_gettonelabel",
-      "community": 20,
-      "norm_label": "gettonelabel()"
-    },
-    {
-      "label": "handleSaveTemplate()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\modals\\workspace-modals.tsx",
-      "source_location": "L113",
-      "id": "modals_workspace_modals_handlesavetemplate",
-      "community": 20,
-      "norm_label": "handlesavetemplate()"
     },
     {
       "label": "handleSubmit()",
       "file_type": "code",
       "source_file": "components\\dashboard\\modals\\workspace-modals.tsx",
-      "source_location": "L284",
+      "source_location": "L143",
       "id": "modals_workspace_modals_handlesubmit",
-      "community": 20,
+      "community": 43,
       "norm_label": "handlesubmit()"
     },
     {
-      "label": "connected-accounts-section.tsx",
+      "label": "connected-accounts.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\connected-accounts-section.tsx",
+      "source_file": "components\\dashboard\\settings\\connected-accounts.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_settings_connected_accounts_section_tsx",
-      "community": 28,
-      "norm_label": "connected-accounts-section.tsx"
+      "id": "components_dashboard_settings_connected_accounts_tsx",
+      "community": 29,
+      "norm_label": "connected-accounts.tsx"
     },
     {
       "label": "handleLink()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\connected-accounts-section.tsx",
+      "source_file": "components\\dashboard\\settings\\connected-accounts.tsx",
       "source_location": "L90",
-      "id": "settings_connected_accounts_section_handlelink",
-      "community": 28,
+      "id": "settings_connected_accounts_handlelink",
+      "community": 29,
       "norm_label": "handlelink()"
     },
     {
       "label": "handleUnlink()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\connected-accounts-section.tsx",
+      "source_file": "components\\dashboard\\settings\\connected-accounts.tsx",
       "source_location": "L109",
-      "id": "settings_connected_accounts_section_handleunlink",
-      "community": 28,
+      "id": "settings_connected_accounts_handleunlink",
+      "community": 29,
       "norm_label": "handleunlink()"
     },
     {
-      "label": "data-privacy-section.tsx",
+      "label": "data-privacy.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\data-privacy-section.tsx",
+      "source_file": "components\\dashboard\\settings\\data-privacy.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_settings_data_privacy_section_tsx",
-      "community": 5,
-      "norm_label": "data-privacy-section.tsx"
+      "id": "components_dashboard_settings_data_privacy_tsx",
+      "community": 6,
+      "norm_label": "data-privacy.tsx"
     },
     {
       "label": "handleExport()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\data-privacy-section.tsx",
+      "source_file": "components\\dashboard\\settings\\data-privacy.tsx",
       "source_location": "L27",
-      "id": "settings_data_privacy_section_handleexport",
-      "community": 5,
+      "id": "settings_data_privacy_handleexport",
+      "community": 6,
       "norm_label": "handleexport()"
     },
     {
       "label": "handleDeleteAccount()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\data-privacy-section.tsx",
+      "source_file": "components\\dashboard\\settings\\data-privacy.tsx",
       "source_location": "L59",
-      "id": "settings_data_privacy_section_handledeleteaccount",
-      "community": 0,
+      "id": "settings_data_privacy_handledeleteaccount",
+      "community": 6,
       "norm_label": "handledeleteaccount()"
     },
     {
@@ -1791,7 +1755,7 @@
       "source_file": "components\\dashboard\\settings\\index.tsx",
       "source_location": "L1",
       "id": "components_dashboard_settings_index_tsx",
-      "community": 42,
+      "community": 44,
       "norm_label": "index.tsx"
     },
     {
@@ -1800,116 +1764,116 @@
       "source_file": "components\\dashboard\\settings\\index.tsx",
       "source_location": "L41",
       "id": "settings_index_settingsclient",
-      "community": 42,
+      "community": 44,
       "norm_label": "settingsclient()"
     },
     {
-      "label": "notifications-section.tsx",
+      "label": "notifications.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\notifications-section.tsx",
+      "source_file": "components\\dashboard\\settings\\notifications.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_settings_notifications_section_tsx",
-      "community": 21,
-      "norm_label": "notifications-section.tsx"
+      "id": "components_dashboard_settings_notifications_tsx",
+      "community": 20,
+      "norm_label": "notifications.tsx"
     },
     {
       "label": "savePreferences()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\notifications-section.tsx",
+      "source_file": "components\\dashboard\\settings\\notifications.tsx",
       "source_location": "L23",
-      "id": "settings_notifications_section_savepreferences",
-      "community": 21,
+      "id": "settings_notifications_savepreferences",
+      "community": 20,
       "norm_label": "savepreferences()"
     },
     {
       "label": "handleToggleWeekly()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\notifications-section.tsx",
+      "source_file": "components\\dashboard\\settings\\notifications.tsx",
       "source_location": "L49",
-      "id": "settings_notifications_section_handletoggleweekly",
-      "community": 21,
+      "id": "settings_notifications_handletoggleweekly",
+      "community": 20,
       "norm_label": "handletoggleweekly()"
     },
     {
       "label": "handleToggleMarketing()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\notifications-section.tsx",
+      "source_file": "components\\dashboard\\settings\\notifications.tsx",
       "source_location": "L56",
-      "id": "settings_notifications_section_handletogglemarketing",
-      "community": 21,
+      "id": "settings_notifications_handletogglemarketing",
+      "community": 20,
       "norm_label": "handletogglemarketing()"
     },
     {
-      "label": "profile-section.tsx",
+      "label": "profile.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\profile-section.tsx",
+      "source_file": "components\\dashboard\\settings\\profile.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_settings_profile_section_tsx",
-      "community": 5,
-      "norm_label": "profile-section.tsx"
+      "id": "components_dashboard_settings_profile_tsx",
+      "community": 7,
+      "norm_label": "profile.tsx"
     },
     {
       "label": "getInitials()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\profile-section.tsx",
+      "source_file": "components\\dashboard\\settings\\profile.tsx",
       "source_location": "L37",
-      "id": "settings_profile_section_getinitials",
-      "community": 5,
+      "id": "settings_profile_getinitials",
+      "community": 7,
       "norm_label": "getinitials()"
     },
     {
       "label": "handleAvatarClick()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\profile-section.tsx",
+      "source_file": "components\\dashboard\\settings\\profile.tsx",
       "source_location": "L43",
-      "id": "settings_profile_section_handleavatarclick",
-      "community": 5,
+      "id": "settings_profile_handleavatarclick",
+      "community": 7,
       "norm_label": "handleavatarclick()"
     },
     {
       "label": "handleFileChange()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\profile-section.tsx",
+      "source_file": "components\\dashboard\\settings\\profile.tsx",
       "source_location": "L47",
-      "id": "settings_profile_section_handlefilechange",
-      "community": 5,
+      "id": "settings_profile_handlefilechange",
+      "community": 7,
       "norm_label": "handlefilechange()"
     },
     {
       "label": "handleSaveProfile()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\profile-section.tsx",
+      "source_file": "components\\dashboard\\settings\\profile.tsx",
       "source_location": "L129",
-      "id": "settings_profile_section_handlesaveprofile",
-      "community": 5,
+      "id": "settings_profile_handlesaveprofile",
+      "community": 7,
       "norm_label": "handlesaveprofile()"
     },
     {
-      "label": "security-section.tsx",
+      "label": "security.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\security-section.tsx",
+      "source_file": "components\\dashboard\\settings\\security.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_settings_security_section_tsx",
-      "community": 5,
-      "norm_label": "security-section.tsx"
+      "id": "components_dashboard_settings_security_tsx",
+      "community": 7,
+      "norm_label": "security.tsx"
     },
     {
       "label": "handleUpdatePassword()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\security-section.tsx",
+      "source_file": "components\\dashboard\\settings\\security.tsx",
       "source_location": "L30",
-      "id": "settings_security_section_handleupdatepassword",
-      "community": 5,
+      "id": "settings_security_handleupdatepassword",
+      "community": 7,
       "norm_label": "handleupdatepassword()"
     },
     {
-      "label": "usage-billing-section.tsx",
+      "label": "usage.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\settings\\usage-billing-section.tsx",
+      "source_file": "components\\dashboard\\settings\\usage.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_settings_usage_billing_section_tsx",
-      "community": 69,
-      "norm_label": "usage-billing-section.tsx"
+      "id": "components_dashboard_settings_usage_tsx",
+      "community": 70,
+      "norm_label": "usage.tsx"
     },
     {
       "label": "keyboard-shortcuts.tsx",
@@ -1917,7 +1881,7 @@
       "source_file": "components\\dashboard\\shared\\keyboard-shortcuts.tsx",
       "source_location": "L1",
       "id": "components_dashboard_shared_keyboard_shortcuts_tsx",
-      "community": 43,
+      "community": 45,
       "norm_label": "keyboard-shortcuts.tsx"
     },
     {
@@ -1926,7 +1890,7 @@
       "source_file": "components\\dashboard\\shared\\keyboard-shortcuts.tsx",
       "source_location": "L6",
       "id": "shared_keyboard_shortcuts_keyboardshortcuts",
-      "community": 43,
+      "community": 45,
       "norm_label": "keyboardshortcuts()"
     },
     {
@@ -1935,7 +1899,7 @@
       "source_file": "components\\dashboard\\shared\\streak-badge.tsx",
       "source_location": "L1",
       "id": "components_dashboard_shared_streak_badge_tsx",
-      "community": 22,
+      "community": 21,
       "norm_label": "streak-badge.tsx"
     },
     {
@@ -1944,7 +1908,7 @@
       "source_file": "components\\dashboard\\shared\\streak-badge.tsx",
       "source_location": "L37",
       "id": "shared_streak_badge_handleclickoutside",
-      "community": 22,
+      "community": 21,
       "norm_label": "handleclickoutside()"
     },
     {
@@ -1953,7 +1917,7 @@
       "source_file": "components\\dashboard\\shared\\streak-badge.tsx",
       "source_location": "L64",
       "id": "shared_streak_badge_handleusefreeze",
-      "community": 22,
+      "community": 21,
       "norm_label": "handleusefreeze()"
     },
     {
@@ -1962,242 +1926,593 @@
       "source_file": "components\\dashboard\\shared\\streak-badge.tsx",
       "source_location": "L95",
       "id": "shared_streak_badge_getmilestoneprogress",
-      "community": 22,
+      "community": 21,
       "norm_label": "getmilestoneprogress()"
     },
     {
-      "label": "dictionary-tab.tsx",
+      "label": "tone-styles.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
+      "source_file": "components\\dashboard\\shared\\tone-styles.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_tabs_dictionary_tab_tsx",
+      "id": "components_dashboard_shared_tone_styles_tsx",
+      "community": 71,
+      "norm_label": "tone-styles.tsx"
+    },
+    {
+      "label": "dictionary.tsx",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L1",
+      "id": "components_dashboard_tabs_dictionary_tsx",
       "community": 8,
-      "norm_label": "dictionary-tab.tsx"
+      "norm_label": "dictionary.tsx"
     },
     {
       "label": "handleRefresh()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L102",
-      "id": "tabs_dictionary_tab_handlerefresh",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L118",
+      "id": "tabs_dictionary_handlerefresh",
       "community": 8,
       "norm_label": "handlerefresh()"
     },
     {
       "label": "fetchUserTier()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L114",
-      "id": "tabs_dictionary_tab_fetchusertier",
-      "community": 2,
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L129",
+      "id": "tabs_dictionary_fetchusertier",
+      "community": 8,
       "norm_label": "fetchusertier()"
     },
     {
       "label": "handleOpenForm()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L136",
-      "id": "tabs_dictionary_tab_handleopenform",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L147",
+      "id": "tabs_dictionary_handleopenform",
       "community": 8,
       "norm_label": "handleopenform()"
     },
     {
       "label": "handleCloseForm()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L178",
-      "id": "tabs_dictionary_tab_handlecloseform",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L188",
+      "id": "tabs_dictionary_handlecloseform",
       "community": 8,
       "norm_label": "handlecloseform()"
     },
     {
       "label": "handleSubmit()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L188",
-      "id": "tabs_dictionary_tab_handlesubmit",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L198",
+      "id": "tabs_dictionary_handlesubmit",
       "community": 8,
       "norm_label": "handlesubmit()"
     },
     {
       "label": "handleDelete()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L271",
-      "id": "tabs_dictionary_tab_handledelete",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L279",
+      "id": "tabs_dictionary_handledelete",
       "community": 8,
       "norm_label": "handledelete()"
     },
     {
       "label": "handleToggleStar()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L301",
-      "id": "tabs_dictionary_tab_handletogglestar",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L308",
+      "id": "tabs_dictionary_handletogglestar",
       "community": 8,
       "norm_label": "handletogglestar()"
     },
     {
       "label": "handleQuickAdd()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L340",
-      "id": "tabs_dictionary_tab_handlequickadd",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L344",
+      "id": "tabs_dictionary_handlequickadd",
       "community": 8,
       "norm_label": "handlequickadd()"
     },
     {
-      "label": "triggerUpgrade()",
+      "label": "cn()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L417",
-      "id": "tabs_dictionary_tab_triggerupgrade",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L494",
+      "id": "tabs_dictionary_cn",
       "community": 8,
-      "norm_label": "triggerupgrade()"
+      "norm_label": "cn()"
     },
     {
-      "label": "favorites-tab.tsx",
+      "label": "favorites.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\favorites-tab.tsx",
+      "source_file": "components\\dashboard\\tabs\\favorites.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_tabs_favorites_tab_tsx",
-      "community": 13,
-      "norm_label": "favorites-tab.tsx"
+      "id": "components_dashboard_tabs_favorites_tsx",
+      "community": 14,
+      "norm_label": "favorites.tsx"
     },
     {
       "label": "loadFavorites()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\favorites-tab.tsx",
-      "source_location": "L41",
-      "id": "tabs_favorites_tab_loadfavorites",
-      "community": 13,
+      "source_file": "components\\dashboard\\tabs\\favorites.tsx",
+      "source_location": "L51",
+      "id": "tabs_favorites_loadfavorites",
+      "community": 14,
       "norm_label": "loadfavorites()"
     },
     {
       "label": "handleCopy()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\favorites-tab.tsx",
-      "source_location": "L59",
-      "id": "tabs_favorites_tab_handlecopy",
-      "community": 13,
+      "source_file": "components\\dashboard\\tabs\\favorites.tsx",
+      "source_location": "L68",
+      "id": "tabs_favorites_handlecopy",
+      "community": 14,
       "norm_label": "handlecopy()"
     },
     {
       "label": "handleRemove()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\favorites-tab.tsx",
-      "source_location": "L71",
-      "id": "tabs_favorites_tab_handleremove",
-      "community": 13,
+      "source_file": "components\\dashboard\\tabs\\favorites.tsx",
+      "source_location": "L80",
+      "id": "tabs_favorites_handleremove",
+      "community": 14,
       "norm_label": "handleremove()"
     },
     {
       "label": "toggleExpand()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\favorites-tab.tsx",
-      "source_location": "L90",
-      "id": "tabs_favorites_tab_toggleexpand",
-      "community": 13,
+      "source_file": "components\\dashboard\\tabs\\favorites.tsx",
+      "source_location": "L99",
+      "id": "tabs_favorites_toggleexpand",
+      "community": 14,
       "norm_label": "toggleexpand()"
     },
     {
       "label": "formatToneLabel()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\favorites-tab.tsx",
-      "source_location": "L94",
-      "id": "tabs_favorites_tab_formattonelabel",
-      "community": 13,
+      "source_file": "components\\dashboard\\tabs\\favorites.tsx",
+      "source_location": "L103",
+      "id": "tabs_favorites_formattonelabel",
+      "community": 14,
       "norm_label": "formattonelabel()"
     },
     {
-      "label": "templates-tab.tsx",
+      "label": "library.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_tabs_templates_tab_tsx",
-      "community": 11,
-      "norm_label": "templates-tab.tsx"
-    },
-    {
-      "label": "loadTemplates()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L63",
-      "id": "tabs_templates_tab_loadtemplates",
-      "community": 11,
-      "norm_label": "loadtemplates()"
+      "id": "components_dashboard_tabs_library_tsx",
+      "community": 12,
+      "norm_label": "library.tsx"
     },
     {
       "label": "handleRefresh()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L80",
-      "id": "tabs_templates_tab_handlerefresh",
-      "community": 11,
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L71",
+      "id": "tabs_library_handlerefresh",
+      "community": 2,
       "norm_label": "handlerefresh()"
     },
     {
-      "label": "handleUse()",
+      "label": "toggleExpand()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L89",
-      "id": "tabs_templates_tab_handleuse",
-      "community": 11,
-      "norm_label": "handleuse()"
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L84",
+      "id": "tabs_library_toggleexpand",
+      "community": 12,
+      "norm_label": "toggleexpand()"
+    },
+    {
+      "label": "handleCopyText()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L96",
+      "id": "tabs_library_handlecopytext",
+      "community": 12,
+      "norm_label": "handlecopytext()"
     },
     {
       "label": "handleDelete()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L122",
-      "id": "tabs_templates_tab_handledelete",
-      "community": 11,
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L114",
+      "id": "tabs_library_handledelete",
+      "community": 12,
       "norm_label": "handledelete()"
     },
     {
-      "label": "handleCreate()",
+      "label": "handleReTransform()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L138",
-      "id": "tabs_templates_tab_handlecreate",
-      "community": 11,
-      "norm_label": "handlecreate()"
-    },
-    {
-      "label": "handleToneChange()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L181",
-      "id": "tabs_templates_tab_handletonechange",
-      "community": 11,
-      "norm_label": "handletonechange()"
-    },
-    {
-      "label": "formatToneLabel()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L189",
-      "id": "tabs_templates_tab_formattonelabel",
-      "community": 11,
-      "norm_label": "formattonelabel()"
-    },
-    {
-      "label": "message-thread.tsx",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\message-thread.tsx",
-      "source_location": "L1",
-      "id": "components_dashboard_workspace_message_thread_tsx",
-      "community": 44,
-      "norm_label": "message-thread.tsx"
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L133",
+      "id": "tabs_library_handleretransform",
+      "community": 12,
+      "norm_label": "handleretransform()"
     },
     {
       "label": "getToneLabel()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\message-thread.tsx",
-      "source_location": "L76",
-      "id": "workspace_message_thread_gettonelabel",
-      "community": 44,
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L152",
+      "id": "tabs_library_gettonelabel",
+      "community": 12,
       "norm_label": "gettonelabel()"
+    },
+    {
+      "label": "formatTimestamp()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L170",
+      "id": "tabs_library_formattimestamp",
+      "community": 12,
+      "norm_label": "formattimestamp()"
+    },
+    {
+      "label": "cn()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L282",
+      "id": "tabs_library_cn",
+      "community": 12,
+      "norm_label": "cn()"
+    },
+    {
+      "label": "index.tsx",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L1",
+      "id": "components_dashboard_workspace_index_tsx",
+      "community": 2,
+      "norm_label": "index.tsx"
+    },
+    {
+      "label": "getTextareaCaretCoordinates()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L53",
+      "id": "workspace_index_gettextareacaretcoordinates",
+      "community": 2,
+      "norm_label": "gettextareacaretcoordinates()"
+    },
+    {
+      "label": "handleOnboardingDismissed()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L273",
+      "id": "workspace_index_handleonboardingdismissed",
+      "community": 2,
+      "norm_label": "handleonboardingdismissed()"
+    },
+    {
+      "label": "handlePushToast()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L277",
+      "id": "workspace_index_handlepushtoast",
+      "community": 2,
+      "norm_label": "handlepushtoast()"
+    },
+    {
+      "label": "loadFavs()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L433",
+      "id": "workspace_index_loadfavs",
+      "community": 2,
+      "norm_label": "loadfavs()"
+    },
+    {
+      "label": "loadShares()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L448",
+      "id": "workspace_index_loadshares",
+      "community": 2,
+      "norm_label": "loadshares()"
+    },
+    {
+      "label": "loadLibrary()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L464",
+      "id": "workspace_index_loadlibrary",
+      "community": 2,
+      "norm_label": "loadlibrary()"
+    },
+    {
+      "label": "handleFavsRefresh()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L484",
+      "id": "workspace_index_handlefavsrefresh",
+      "community": 2,
+      "norm_label": "handlefavsrefresh()"
+    },
+    {
+      "label": "handleLibraryStatusRefresh()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L488",
+      "id": "workspace_index_handlelibrarystatusrefresh",
+      "community": 2,
+      "norm_label": "handlelibrarystatusrefresh()"
+    },
+    {
+      "label": "handleLoadTemplate()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L492",
+      "id": "workspace_index_handleloadtemplate",
+      "community": 2,
+      "norm_label": "handleloadtemplate()"
+    },
+    {
+      "label": "handleOpenUpgradeModal()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L501",
+      "id": "workspace_index_handleopenupgrademodal",
+      "community": 2,
+      "norm_label": "handleopenupgrademodal()"
+    },
+    {
+      "label": "handleTabChange()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L509",
+      "id": "workspace_index_handletabchange",
+      "community": 2,
+      "norm_label": "handletabchange()"
+    },
+    {
+      "label": "handleSelection()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L546",
+      "id": "workspace_index_handleselection",
+      "community": 2,
+      "norm_label": "handleselection()"
+    },
+    {
+      "label": "handleQuickAddToDictionary()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L584",
+      "id": "workspace_index_handlequickaddtodictionary",
+      "community": 2,
+      "norm_label": "handlequickaddtodictionary()"
+    },
+    {
+      "label": "handleParentToneChange()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L592",
+      "id": "workspace_index_handleparenttonechange",
+      "community": 2,
+      "norm_label": "handleparenttonechange()"
+    },
+    {
+      "label": "handleUpgradeClick()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L628",
+      "id": "workspace_index_handleupgradeclick",
+      "community": 2,
+      "norm_label": "handleupgradeclick()"
+    },
+    {
+      "label": "handleCopy()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L640",
+      "id": "workspace_index_handlecopy",
+      "community": 2,
+      "norm_label": "handlecopy()"
+    },
+    {
+      "label": "handleRegenerate()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L650",
+      "id": "workspace_index_handleregenerate",
+      "community": 2,
+      "norm_label": "handleregenerate()"
+    },
+    {
+      "label": "handleAddToLibrary()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L667",
+      "id": "workspace_index_handleaddtolibrary",
+      "community": 2,
+      "norm_label": "handleaddtolibrary()"
+    },
+    {
+      "label": "handleToggleFavorite()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L707",
+      "id": "workspace_index_handletogglefavorite",
+      "community": 2,
+      "norm_label": "handletogglefavorite()"
+    },
+    {
+      "label": "handlePickVariation()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L752",
+      "id": "workspace_index_handlepickvariation",
+      "community": 2,
+      "norm_label": "handlepickvariation()"
+    },
+    {
+      "label": "handleToggleShare()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L763",
+      "id": "workspace_index_handletoggleshare",
+      "community": 2,
+      "norm_label": "handletoggleshare()"
+    },
+    {
+      "label": "handleGenerateMore()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L817",
+      "id": "workspace_index_handlegeneratemore",
+      "community": 2,
+      "norm_label": "handlegeneratemore()"
+    },
+    {
+      "label": "handleTransform()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L878",
+      "id": "workspace_index_handletransform",
+      "community": 2,
+      "norm_label": "handletransform()"
+    },
+    {
+      "label": "cn()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L1233",
+      "id": "workspace_index_cn",
+      "community": 2,
+      "norm_label": "cn()"
+    },
+    {
+      "label": "input-box.tsx",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L1",
+      "id": "components_dashboard_workspace_input_box_tsx",
+      "community": 9,
+      "norm_label": "input-box.tsx"
+    },
+    {
+      "label": "setMode()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L63",
+      "id": "workspace_input_box_setmode",
+      "community": 9,
+      "norm_label": "setmode()"
+    },
+    {
+      "label": "handleClickOutside()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L119",
+      "id": "workspace_input_box_handleclickoutside",
+      "community": 9,
+      "norm_label": "handleclickoutside()"
+    },
+    {
+      "label": "handleUploadClick()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L136",
+      "id": "workspace_input_box_handleuploadclick",
+      "community": 9,
+      "norm_label": "handleuploadclick()"
+    },
+    {
+      "label": "handleFileChange()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L140",
+      "id": "workspace_input_box_handlefilechange",
+      "community": 9,
+      "norm_label": "handlefilechange()"
+    },
+    {
+      "label": "handlePointerDown()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L230",
+      "id": "workspace_input_box_handlepointerdown",
+      "community": 9,
+      "norm_label": "handlepointerdown()"
+    },
+    {
+      "label": "handlePointerUp()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L253",
+      "id": "workspace_input_box_handlepointerup",
+      "community": 9,
+      "norm_label": "handlepointerup()"
+    },
+    {
+      "label": "handlePointerLeave()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L285",
+      "id": "workspace_input_box_handlepointerleave",
+      "community": 9,
+      "norm_label": "handlepointerleave()"
+    },
+    {
+      "label": "formatTime()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L298",
+      "id": "workspace_input_box_formattime",
+      "community": 9,
+      "norm_label": "formattime()"
+    },
+    {
+      "label": "cn()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L424",
+      "id": "workspace_input_box_cn",
+      "community": 9,
+      "norm_label": "cn()"
+    },
+    {
+      "label": "messages.tsx",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\messages.tsx",
+      "source_location": "L1",
+      "id": "components_dashboard_workspace_messages_tsx",
+      "community": 22,
+      "norm_label": "messages.tsx"
+    },
+    {
+      "label": "getToneLabel()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\messages.tsx",
+      "source_location": "L89",
+      "id": "workspace_messages_gettonelabel",
+      "community": 22,
+      "norm_label": "gettonelabel()"
+    },
+    {
+      "label": "getParentTone()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\messages.tsx",
+      "source_location": "L97",
+      "id": "workspace_messages_getparenttone",
+      "community": 22,
+      "norm_label": "getparenttone()"
+    },
+    {
+      "label": "cn()",
+      "file_type": "code",
+      "source_file": "components\\dashboard\\workspace\\messages.tsx",
+      "source_location": "L189",
+      "id": "workspace_messages_cn",
+      "community": 22,
+      "norm_label": "cn()"
     },
     {
       "label": "onboarding.tsx",
@@ -2205,296 +2520,26 @@
       "source_file": "components\\dashboard\\workspace\\onboarding.tsx",
       "source_location": "L1",
       "id": "components_dashboard_workspace_onboarding_tsx",
-      "community": 70,
+      "community": 72,
       "norm_label": "onboarding.tsx"
     },
     {
-      "label": "workspace-input-form.tsx",
+      "label": "welcome.tsx",
       "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
+      "source_file": "components\\dashboard\\workspace\\welcome.tsx",
       "source_location": "L1",
-      "id": "components_dashboard_workspace_workspace_input_form_tsx",
-      "community": 7,
-      "norm_label": "workspace-input-form.tsx"
+      "id": "components_dashboard_workspace_welcome_tsx",
+      "community": 46,
+      "norm_label": "welcome.tsx"
     },
     {
-      "label": "setMode()",
+      "label": "getGreetingConfig()",
       "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L71",
-      "id": "workspace_workspace_input_form_setmode",
-      "community": 7,
-      "norm_label": "setmode()"
-    },
-    {
-      "label": "handleClickOutside()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L127",
-      "id": "workspace_workspace_input_form_handleclickoutside",
-      "community": 7,
-      "norm_label": "handleclickoutside()"
-    },
-    {
-      "label": "handleUploadClick()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L144",
-      "id": "workspace_workspace_input_form_handleuploadclick",
-      "community": 7,
-      "norm_label": "handleuploadclick()"
-    },
-    {
-      "label": "handleFileChange()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L148",
-      "id": "workspace_workspace_input_form_handlefilechange",
-      "community": 7,
-      "norm_label": "handlefilechange()"
-    },
-    {
-      "label": "handlePointerDown()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L238",
-      "id": "workspace_workspace_input_form_handlepointerdown",
-      "community": 7,
-      "norm_label": "handlepointerdown()"
-    },
-    {
-      "label": "handlePointerUp()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L261",
-      "id": "workspace_workspace_input_form_handlepointerup",
-      "community": 7,
-      "norm_label": "handlepointerup()"
-    },
-    {
-      "label": "handlePointerLeave()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L293",
-      "id": "workspace_workspace_input_form_handlepointerleave",
-      "community": 7,
-      "norm_label": "handlepointerleave()"
-    },
-    {
-      "label": "formatTime()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L306",
-      "id": "workspace_workspace_input_form_formattime",
-      "community": 7,
-      "norm_label": "formattime()"
-    },
-    {
-      "label": "cn()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L432",
-      "id": "workspace_workspace_input_form_cn",
-      "community": 7,
-      "norm_label": "cn()"
-    },
-    {
-      "label": "workspace-welcome.tsx",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-welcome.tsx",
-      "source_location": "L1",
-      "id": "components_dashboard_workspace_workspace_welcome_tsx",
-      "community": 45,
-      "norm_label": "workspace-welcome.tsx"
-    },
-    {
-      "label": "getGreeting()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace-welcome.tsx",
-      "source_location": "L51",
-      "id": "workspace_workspace_welcome_getgreeting",
-      "community": 45,
-      "norm_label": "getgreeting()"
-    },
-    {
-      "label": "workspace.tsx",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L1",
-      "id": "components_dashboard_workspace_workspace_tsx",
-      "community": 3,
-      "norm_label": "workspace.tsx"
-    },
-    {
-      "label": "getTextareaCaretCoordinates()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L54",
-      "id": "workspace_workspace_gettextareacaretcoordinates",
-      "community": 3,
-      "norm_label": "gettextareacaretcoordinates()"
-    },
-    {
-      "label": "handleOnboardingDismissed()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L263",
-      "id": "workspace_workspace_handleonboardingdismissed",
-      "community": 3,
-      "norm_label": "handleonboardingdismissed()"
-    },
-    {
-      "label": "handlePushToast()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L267",
-      "id": "workspace_workspace_handlepushtoast",
-      "community": 3,
-      "norm_label": "handlepushtoast()"
-    },
-    {
-      "label": "loadFavs()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L396",
-      "id": "workspace_workspace_loadfavs",
-      "community": 3,
-      "norm_label": "loadfavs()"
-    },
-    {
-      "label": "loadShares()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L411",
-      "id": "workspace_workspace_loadshares",
-      "community": 3,
-      "norm_label": "loadshares()"
-    },
-    {
-      "label": "handleFavsRefresh()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L431",
-      "id": "workspace_workspace_handlefavsrefresh",
-      "community": 3,
-      "norm_label": "handlefavsrefresh()"
-    },
-    {
-      "label": "handleLoadTemplate()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L435",
-      "id": "workspace_workspace_handleloadtemplate",
-      "community": 3,
-      "norm_label": "handleloadtemplate()"
-    },
-    {
-      "label": "handleOpenUpgradeModal()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L444",
-      "id": "workspace_workspace_handleopenupgrademodal",
-      "community": 3,
-      "norm_label": "handleopenupgrademodal()"
-    },
-    {
-      "label": "handleTabChange()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L452",
-      "id": "workspace_workspace_handletabchange",
-      "community": 3,
-      "norm_label": "handletabchange()"
-    },
-    {
-      "label": "handleSelection()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L478",
-      "id": "workspace_workspace_handleselection",
-      "community": 3,
-      "norm_label": "handleselection()"
-    },
-    {
-      "label": "handleQuickAddToDictionary()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L516",
-      "id": "workspace_workspace_handlequickaddtodictionary",
-      "community": 3,
-      "norm_label": "handlequickaddtodictionary()"
-    },
-    {
-      "label": "handleParentToneChange()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L524",
-      "id": "workspace_workspace_handleparenttonechange",
-      "community": 3,
-      "norm_label": "handleparenttonechange()"
-    },
-    {
-      "label": "handleCopy()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L560",
-      "id": "workspace_workspace_handlecopy",
-      "community": 3,
-      "norm_label": "handlecopy()"
-    },
-    {
-      "label": "handleRegenerate()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L570",
-      "id": "workspace_workspace_handleregenerate",
-      "community": 3,
-      "norm_label": "handleregenerate()"
-    },
-    {
-      "label": "handleToggleFavorite()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L587",
-      "id": "workspace_workspace_handletogglefavorite",
-      "community": 3,
-      "norm_label": "handletogglefavorite()"
-    },
-    {
-      "label": "handlePickVariation()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L632",
-      "id": "workspace_workspace_handlepickvariation",
-      "community": 3,
-      "norm_label": "handlepickvariation()"
-    },
-    {
-      "label": "handleToggleShare()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L643",
-      "id": "workspace_workspace_handletoggleshare",
-      "community": 3,
-      "norm_label": "handletoggleshare()"
-    },
-    {
-      "label": "handleGenerateMore()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L697",
-      "id": "workspace_workspace_handlegeneratemore",
-      "community": 3,
-      "norm_label": "handlegeneratemore()"
-    },
-    {
-      "label": "handleTranslate()",
-      "file_type": "code",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L758",
-      "id": "workspace_workspace_handletranslate",
-      "community": 2,
-      "norm_label": "handletranslate()"
+      "source_file": "components\\dashboard\\workspace\\welcome.tsx",
+      "source_location": "L49",
+      "id": "workspace_welcome_getgreetingconfig",
+      "community": 46,
+      "norm_label": "getgreetingconfig()"
     },
     {
       "label": "faqs.tsx",
@@ -2502,7 +2547,7 @@
       "source_file": "components\\landing\\faqs.tsx",
       "source_location": "L1",
       "id": "components_landing_faqs_tsx",
-      "community": 46,
+      "community": 47,
       "norm_label": "faqs.tsx"
     },
     {
@@ -2511,7 +2556,7 @@
       "source_file": "components\\landing\\faqs.tsx",
       "source_location": "L49",
       "id": "landing_faqs_togglefaq",
-      "community": 46,
+      "community": 47,
       "norm_label": "togglefaq()"
     },
     {
@@ -2520,7 +2565,7 @@
       "source_file": "components\\landing\\features.tsx",
       "source_location": "L1",
       "id": "components_landing_features_tsx",
-      "community": 71,
+      "community": 73,
       "norm_label": "features.tsx"
     },
     {
@@ -2529,7 +2574,7 @@
       "source_file": "components\\landing\\hero.tsx",
       "source_location": "L1",
       "id": "components_landing_hero_tsx",
-      "community": 47,
+      "community": 48,
       "norm_label": "hero.tsx"
     },
     {
@@ -2538,7 +2583,7 @@
       "source_file": "components\\landing\\hero.tsx",
       "source_location": "L12",
       "id": "landing_hero_herosection",
-      "community": 47,
+      "community": 48,
       "norm_label": "herosection()"
     },
     {
@@ -2547,7 +2592,7 @@
       "source_file": "components\\landing\\how-it-works.tsx",
       "source_location": "L1",
       "id": "components_landing_how_it_works_tsx",
-      "community": 48,
+      "community": 49,
       "norm_label": "how-it-works.tsx"
     },
     {
@@ -2556,7 +2601,7 @@
       "source_file": "components\\landing\\how-it-works.tsx",
       "source_location": "L4",
       "id": "landing_how_it_works_howitworks",
-      "community": 48,
+      "community": 49,
       "norm_label": "howitworks()"
     },
     {
@@ -2565,7 +2610,7 @@
       "source_file": "components\\landing\\interactive-preview.tsx",
       "source_location": "L1",
       "id": "components_landing_interactive_preview_tsx",
-      "community": 29,
+      "community": 30,
       "norm_label": "interactive-preview.tsx"
     },
     {
@@ -2574,7 +2619,7 @@
       "source_file": "components\\landing\\interactive-preview.tsx",
       "source_location": "L52",
       "id": "landing_interactive_preview_handlecopy",
-      "community": 29,
+      "community": 30,
       "norm_label": "handlecopy()"
     },
     {
@@ -2583,7 +2628,7 @@
       "source_file": "components\\landing\\interactive-preview.tsx",
       "source_location": "L70",
       "id": "landing_interactive_preview_cn",
-      "community": 29,
+      "community": 30,
       "norm_label": "cn()"
     },
     {
@@ -2592,7 +2637,7 @@
       "source_file": "components\\landing\\pricing.tsx",
       "source_location": "L1",
       "id": "components_landing_pricing_tsx",
-      "community": 72,
+      "community": 74,
       "norm_label": "pricing.tsx"
     },
     {
@@ -2601,7 +2646,7 @@
       "source_file": "components\\landing\\social-proof.tsx",
       "source_location": "L1",
       "id": "components_landing_social_proof_tsx",
-      "community": 73,
+      "community": 75,
       "norm_label": "social-proof.tsx"
     },
     {
@@ -2610,7 +2655,7 @@
       "source_file": "components\\marketing\\footer.tsx",
       "source_location": "L1",
       "id": "components_marketing_footer_tsx",
-      "community": 74,
+      "community": 76,
       "norm_label": "footer.tsx"
     },
     {
@@ -2619,7 +2664,7 @@
       "source_file": "components\\marketing\\header.tsx",
       "source_location": "L1",
       "id": "components_marketing_header_tsx",
-      "community": 75,
+      "community": 77,
       "norm_label": "header.tsx"
     },
     {
@@ -2628,7 +2673,7 @@
       "source_file": "components\\pricing\\checkout-button.tsx",
       "source_location": "L1",
       "id": "components_pricing_checkout_button_tsx",
-      "community": 49,
+      "community": 50,
       "norm_label": "checkout-button.tsx"
     },
     {
@@ -2637,7 +2682,7 @@
       "source_file": "components\\pricing\\checkout-button.tsx",
       "source_location": "L35",
       "id": "pricing_checkout_button_checkoutbutton",
-      "community": 49,
+      "community": 50,
       "norm_label": "checkoutbutton()"
     },
     {
@@ -2646,7 +2691,7 @@
       "source_file": "components\\pricing\\index.tsx",
       "source_location": "L1",
       "id": "components_pricing_index_tsx",
-      "community": 30,
+      "community": 31,
       "norm_label": "index.tsx"
     },
     {
@@ -2655,7 +2700,7 @@
       "source_file": "components\\pricing\\index.tsx",
       "source_location": "L38",
       "id": "pricing_index_getsilvervariantid",
-      "community": 30,
+      "community": 31,
       "norm_label": "getsilvervariantid()"
     },
     {
@@ -2664,7 +2709,7 @@
       "source_file": "components\\pricing\\index.tsx",
       "source_location": "L44",
       "id": "pricing_index_getgoldvariantid",
-      "community": 30,
+      "community": 31,
       "norm_label": "getgoldvariantid()"
     },
     {
@@ -2673,7 +2718,7 @@
       "source_file": "components\\share\\import-button.tsx",
       "source_location": "L1",
       "id": "components_share_import_button_tsx",
-      "community": 31,
+      "community": 32,
       "norm_label": "import-button.tsx"
     },
     {
@@ -2682,7 +2727,7 @@
       "source_file": "components\\share\\import-button.tsx",
       "source_location": "L19",
       "id": "share_import_button_handlecopy",
-      "community": 31,
+      "community": 32,
       "norm_label": "handlecopy()"
     },
     {
@@ -2691,7 +2736,7 @@
       "source_file": "components\\share\\import-button.tsx",
       "source_location": "L29",
       "id": "share_import_button_handleimport",
-      "community": 31,
+      "community": 32,
       "norm_label": "handleimport()"
     },
     {
@@ -2700,7 +2745,7 @@
       "source_file": "components\\ui\\accordion.tsx",
       "source_location": "L1",
       "id": "components_ui_accordion_tsx",
-      "community": 14,
+      "community": 15,
       "norm_label": "accordion.tsx"
     },
     {
@@ -2709,7 +2754,7 @@
       "source_file": "components\\ui\\accordion.tsx",
       "source_location": "L6",
       "id": "ui_accordion_accordion",
-      "community": 14,
+      "community": 15,
       "norm_label": "accordion()"
     },
     {
@@ -2718,7 +2763,7 @@
       "source_file": "components\\ui\\accordion.tsx",
       "source_location": "L16",
       "id": "ui_accordion_accordionitem",
-      "community": 14,
+      "community": 15,
       "norm_label": "accordionitem()"
     },
     {
@@ -2727,7 +2772,7 @@
       "source_file": "components\\ui\\accordion.tsx",
       "source_location": "L26",
       "id": "ui_accordion_accordiontrigger",
-      "community": 14,
+      "community": 15,
       "norm_label": "accordiontrigger()"
     },
     {
@@ -2736,7 +2781,7 @@
       "source_file": "components\\ui\\accordion.tsx",
       "source_location": "L49",
       "id": "ui_accordion_accordioncontent",
-      "community": 14,
+      "community": 15,
       "norm_label": "accordioncontent()"
     },
     {
@@ -2745,7 +2790,7 @@
       "source_file": "components\\ui\\button.tsx",
       "source_location": "L1",
       "id": "components_ui_button_tsx",
-      "community": 76,
+      "community": 78,
       "norm_label": "button.tsx"
     },
     {
@@ -2754,7 +2799,7 @@
       "source_file": "components\\ui\\card.tsx",
       "source_location": "L1",
       "id": "components_ui_card_tsx",
-      "community": 32,
+      "community": 33,
       "norm_label": "card.tsx"
     },
     {
@@ -2763,7 +2808,7 @@
       "source_file": "components\\ui\\card.tsx",
       "source_location": "L14",
       "id": "ui_card_cn",
-      "community": 32,
+      "community": 33,
       "norm_label": "cn()"
     },
     {
@@ -2772,7 +2817,7 @@
       "source_file": "components\\ui\\card.tsx",
       "source_location": "L59",
       "id": "ui_card_cardaction",
-      "community": 32,
+      "community": 33,
       "norm_label": "cardaction()"
     },
     {
@@ -2781,7 +2826,7 @@
       "source_file": "components\\ui\\dialog.tsx",
       "source_location": "L1",
       "id": "components_ui_dialog_tsx",
-      "community": 50,
+      "community": 51,
       "norm_label": "dialog.tsx"
     },
     {
@@ -2790,7 +2835,7 @@
       "source_file": "components\\ui\\dialog.tsx",
       "source_location": "L55",
       "id": "ui_dialog_cn",
-      "community": 50,
+      "community": 51,
       "norm_label": "cn()"
     },
     {
@@ -2799,7 +2844,7 @@
       "source_file": "components\\ui\\input.tsx",
       "source_location": "L1",
       "id": "components_ui_input_tsx",
-      "community": 51,
+      "community": 52,
       "norm_label": "input.tsx"
     },
     {
@@ -2808,7 +2853,7 @@
       "source_file": "components\\ui\\input.tsx",
       "source_location": "L13",
       "id": "ui_input_cn",
-      "community": 51,
+      "community": 52,
       "norm_label": "cn()"
     },
     {
@@ -2853,7 +2898,7 @@
       "source_file": "components\\ui\\textarea.tsx",
       "source_location": "L1",
       "id": "components_ui_textarea_tsx",
-      "community": 77,
+      "community": 79,
       "norm_label": "textarea.tsx"
     },
     {
@@ -2862,7 +2907,7 @@
       "source_file": "components\\ui\\theme-toggle.tsx",
       "source_location": "L1",
       "id": "components_ui_theme_toggle_tsx",
-      "community": 52,
+      "community": 53,
       "norm_label": "theme-toggle.tsx"
     },
     {
@@ -2871,7 +2916,7 @@
       "source_file": "components\\ui\\theme-toggle.tsx",
       "source_location": "L18",
       "id": "ui_theme_toggle_themetoggle",
-      "community": 52,
+      "community": 53,
       "norm_label": "themetoggle()"
     },
     {
@@ -2916,7 +2961,7 @@
       "source_file": "hooks\\use-speech-to-text.ts",
       "source_location": "L1",
       "id": "hooks_use_speech_to_text_ts",
-      "community": 53,
+      "community": 54,
       "norm_label": "use-speech-to-text.ts"
     },
     {
@@ -2925,7 +2970,7 @@
       "source_file": "hooks\\use-speech-to-text.ts",
       "source_location": "L53",
       "id": "hooks_use_speech_to_text_usespeechtotext",
-      "community": 53,
+      "community": 54,
       "norm_label": "usespeechtotext()"
     },
     {
@@ -2934,7 +2979,7 @@
       "source_file": "lib\\analytics\\client.ts",
       "source_location": "L1",
       "id": "lib_analytics_client_ts",
-      "community": 9,
+      "community": 10,
       "norm_label": "client.ts"
     },
     {
@@ -2943,7 +2988,7 @@
       "source_file": "lib\\analytics\\client.ts",
       "source_location": "L5",
       "id": "analytics_client_trackeventclient",
-      "community": 9,
+      "community": 10,
       "norm_label": "trackeventclient()"
     },
     {
@@ -2952,7 +2997,7 @@
       "source_file": "lib\\analytics\\index.ts",
       "source_location": "L1",
       "id": "lib_analytics_index_ts",
-      "community": 0,
+      "community": 3,
       "norm_label": "index.ts"
     },
     {
@@ -2961,7 +3006,7 @@
       "source_file": "lib\\analytics\\index.ts",
       "source_location": "L3",
       "id": "analytics_index_trackevent",
-      "community": 0,
+      "community": 3,
       "norm_label": "trackevent()"
     },
     {
@@ -2970,7 +3015,7 @@
       "source_file": "lib\\config\\tier-limits.ts",
       "source_location": "L1",
       "id": "lib_config_tier_limits_ts",
-      "community": 78,
+      "community": 80,
       "norm_label": "tier-limits.ts"
     },
     {
@@ -2979,7 +3024,7 @@
       "source_file": "lib\\config\\tones.ts",
       "source_location": "L1",
       "id": "lib_config_tones_ts",
-      "community": 79,
+      "community": 81,
       "norm_label": "tones.ts"
     },
     {
@@ -3033,7 +3078,7 @@
       "source_file": "lib\\security\\rate-limiter.ts",
       "source_location": "L1",
       "id": "lib_security_rate_limiter_ts",
-      "community": 2,
+      "community": 5,
       "norm_label": "rate-limiter.ts"
     },
     {
@@ -3042,7 +3087,7 @@
       "source_file": "lib\\security\\rate-limiter.ts",
       "source_location": "L62",
       "id": "security_rate_limiter_checkratelimit",
-      "community": 2,
+      "community": 5,
       "norm_label": "checkratelimit()"
     },
     {
@@ -3051,7 +3096,7 @@
       "source_file": "lib\\services\\email.ts",
       "source_location": "L1",
       "id": "lib_services_email_ts",
-      "community": 12,
+      "community": 13,
       "norm_label": "email.ts"
     },
     {
@@ -3060,7 +3105,7 @@
       "source_file": "lib\\services\\email.ts",
       "source_location": "L17",
       "id": "services_email_sendweeklydigest",
-      "community": 12,
+      "community": 13,
       "norm_label": "sendweeklydigest()"
     },
     {
@@ -3069,7 +3114,7 @@
       "source_file": "lib\\services\\email.ts",
       "source_location": "L39",
       "id": "services_email_builddigesthtml",
-      "community": 12,
+      "community": 13,
       "norm_label": "builddigesthtml()"
     },
     {
@@ -3078,7 +3123,7 @@
       "source_file": "lib\\services\\streaks.ts",
       "source_location": "L1",
       "id": "lib_services_streaks_ts",
-      "community": 4,
+      "community": 1,
       "norm_label": "streaks.ts"
     },
     {
@@ -3087,7 +3132,7 @@
       "source_file": "lib\\services\\streaks.ts",
       "source_location": "L15",
       "id": "services_streaks_getisoweek",
-      "community": 4,
+      "community": 1,
       "norm_label": "getisoweek()"
     },
     {
@@ -3096,7 +3141,7 @@
       "source_file": "lib\\services\\streaks.ts",
       "source_location": "L23",
       "id": "services_streaks_getlocaldatestring",
-      "community": 4,
+      "community": 1,
       "norm_label": "getlocaldatestring()"
     },
     {
@@ -3105,7 +3150,7 @@
       "source_file": "lib\\services\\streaks.ts",
       "source_location": "L28",
       "id": "services_streaks_recordactivity",
-      "community": 4,
+      "community": 1,
       "norm_label": "recordactivity()"
     },
     {
@@ -3114,7 +3159,7 @@
       "source_file": "lib\\services\\streaks.ts",
       "source_location": "L223",
       "id": "services_streaks_getstreakdata",
-      "community": 4,
+      "community": 0,
       "norm_label": "getstreakdata()"
     },
     {
@@ -3123,7 +3168,7 @@
       "source_file": "lib\\services\\streaks.ts",
       "source_location": "L245",
       "id": "services_streaks_consumestreakfreeze",
-      "community": 4,
+      "community": 1,
       "norm_label": "consumestreakfreeze()"
     },
     {
@@ -3132,7 +3177,7 @@
       "source_file": "lib\\utils\\index.ts",
       "source_location": "L1",
       "id": "lib_utils_index_ts",
-      "community": 54,
+      "community": 55,
       "norm_label": "index.ts"
     },
     {
@@ -3141,7 +3186,7 @@
       "source_file": "lib\\utils\\index.ts",
       "source_location": "L4",
       "id": "utils_index_cn",
-      "community": 54,
+      "community": 55,
       "norm_label": "cn()"
     }
   ],
@@ -3941,6 +3986,114 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_src": "app_api_library_route_ts",
+      "_tgt": "library_route_get",
+      "source": "app_api_library_route_ts",
+      "target": "library_route_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_src": "app_api_library_route_ts",
+      "_tgt": "library_route_post",
+      "source": "app_api_library_route_ts",
+      "target": "library_route_post",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_src": "app_api_library_route_ts",
+      "_tgt": "library_route_delete",
+      "source": "app_api_library_route_ts",
+      "target": "library_route_delete",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_src": "library_route_delete",
+      "_tgt": "library_route_get",
+      "source": "library_route_get",
+      "target": "library_route_delete",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_src": "library_route_get",
+      "_tgt": "db_supabase_createserver",
+      "source": "library_route_get",
+      "target": "db_supabase_createserver"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_src": "library_route_post",
+      "_tgt": "db_supabase_createserver",
+      "source": "library_route_post",
+      "target": "db_supabase_createserver"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_src": "library_route_post",
+      "_tgt": "analytics_index_trackevent",
+      "source": "library_route_post",
+      "target": "analytics_index_trackevent"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_src": "library_route_delete",
+      "_tgt": "db_supabase_createserver",
+      "source": "library_route_delete",
+      "target": "db_supabase_createserver"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app\\api\\library\\route.ts",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_src": "library_route_delete",
+      "_tgt": "analytics_index_trackevent",
+      "source": "library_route_delete",
+      "target": "analytics_index_trackevent"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "app\\api\\share\\route.ts",
       "source_location": "L6",
       "weight": 1.0,
@@ -4047,6 +4200,18 @@
       "target": "db_supabase_createserver"
     },
     {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app\\dashboard\\settings\\actions.ts",
+      "source_location": "L255",
+      "weight": 1.0,
+      "_src": "share_route_delete",
+      "_tgt": "settings_actions_deleteaccount",
+      "source": "share_route_delete",
+      "target": "settings_actions_deleteaccount"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app\\api\\streaks\\freeze\\route.ts",
@@ -4081,186 +4246,6 @@
       "_tgt": "services_streaks_consumestreakfreeze",
       "source": "freeze_route_post",
       "target": "services_streaks_consumestreakfreeze"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_src": "app_api_templates_route_ts",
-      "_tgt": "templates_route_get",
-      "source": "app_api_templates_route_ts",
-      "target": "templates_route_get",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L35",
-      "weight": 1.0,
-      "_src": "app_api_templates_route_ts",
-      "_tgt": "templates_route_post",
-      "source": "app_api_templates_route_ts",
-      "target": "templates_route_post",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L83",
-      "weight": 1.0,
-      "_src": "app_api_templates_route_ts",
-      "_tgt": "templates_route_put",
-      "source": "app_api_templates_route_ts",
-      "target": "templates_route_put",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L160",
-      "weight": 1.0,
-      "_src": "app_api_templates_route_ts",
-      "_tgt": "templates_route_delete",
-      "source": "app_api_templates_route_ts",
-      "target": "templates_route_delete",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L172",
-      "weight": 1.0,
-      "_src": "templates_route_delete",
-      "_tgt": "templates_route_get",
-      "source": "templates_route_get",
-      "target": "templates_route_delete",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_src": "templates_route_get",
-      "_tgt": "db_supabase_createserver",
-      "source": "templates_route_get",
-      "target": "db_supabase_createserver"
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "E:\\Business Files\\Developments\\Projects\\makemepolite\\app\\login\\actions.ts",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_src": "templates_route_get",
-      "_tgt": "login_actions_loginwithemail",
-      "source": "templates_route_get",
-      "target": "login_actions_loginwithemail"
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "E:\\Business Files\\Developments\\Projects\\makemepolite\\app\\login\\actions.ts",
-      "source_location": "L31",
-      "weight": 1.0,
-      "_src": "templates_route_get",
-      "_tgt": "login_actions_signupwithemail",
-      "source": "templates_route_get",
-      "target": "login_actions_signupwithemail"
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "E:\\Business Files\\Developments\\Projects\\makemepolite\\app\\login\\actions.ts",
-      "source_location": "L59",
-      "weight": 1.0,
-      "_src": "templates_route_get",
-      "_tgt": "login_actions_loginwithprovider",
-      "source": "templates_route_get",
-      "target": "login_actions_loginwithprovider"
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L37",
-      "weight": 1.0,
-      "_src": "templates_route_post",
-      "_tgt": "db_supabase_createserver",
-      "source": "templates_route_post",
-      "target": "db_supabase_createserver"
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L74",
-      "weight": 1.0,
-      "_src": "templates_route_post",
-      "_tgt": "analytics_index_trackevent",
-      "source": "templates_route_post",
-      "target": "analytics_index_trackevent"
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L85",
-      "weight": 1.0,
-      "_src": "templates_route_put",
-      "_tgt": "db_supabase_createserver",
-      "source": "templates_route_put",
-      "target": "db_supabase_createserver"
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L150",
-      "weight": 1.0,
-      "_src": "templates_route_put",
-      "_tgt": "analytics_index_trackevent",
-      "source": "templates_route_put",
-      "target": "analytics_index_trackevent"
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "app\\api\\templates\\route.ts",
-      "source_location": "L162",
-      "weight": 1.0,
-      "_src": "templates_route_delete",
-      "_tgt": "db_supabase_createserver",
-      "source": "templates_route_delete",
-      "target": "db_supabase_createserver"
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "app\\dashboard\\settings\\actions.ts",
-      "source_location": "L255",
-      "weight": 1.0,
-      "_src": "templates_route_delete",
-      "_tgt": "settings_actions_deleteaccount",
-      "source": "templates_route_delete",
-      "target": "settings_actions_deleteaccount"
     },
     {
       "relation": "contains",
@@ -4662,6 +4647,30 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
+      "source_file": "app\\dashboard\\page.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_src": "dashboard_page_dashboardrootpage",
+      "_tgt": "export_route_get",
+      "source": "export_route_get",
+      "target": "dashboard_page_dashboardrootpage"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app\\dashboard\\thread\\[id]\\page.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_src": "id_page_conversationpage",
+      "_tgt": "export_route_get",
+      "source": "export_route_get",
+      "target": "id_page_conversationpage"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
       "source_file": "app\\login\\actions.ts",
       "source_location": "L9",
       "weight": 1.0,
@@ -4710,25 +4719,25 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L122",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L133",
       "weight": 1.0,
-      "_src": "export_route_get",
-      "_tgt": "tabs_dictionary_tab_fetchusertier",
+      "_src": "tabs_dictionary_fetchusertier",
+      "_tgt": "export_route_get",
       "source": "export_route_get",
-      "target": "tabs_dictionary_tab_fetchusertier"
+      "target": "tabs_dictionary_fetchusertier"
     },
     {
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L874",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L994",
       "weight": 1.0,
-      "_src": "export_route_get",
-      "_tgt": "workspace_workspace_handletranslate",
+      "_src": "workspace_index_handletransform",
+      "_tgt": "export_route_get",
       "source": "export_route_get",
-      "target": "workspace_workspace_handletranslate"
+      "target": "workspace_index_handletransform"
     },
     {
       "relation": "contains",
@@ -4926,7 +4935,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app\\dashboard\\page.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_src": "app_dashboard_page_tsx",
       "_tgt": "dashboard_page_dashboardrootpage",
@@ -5034,13 +5043,13 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "components\\dashboard\\settings\\profile-section.tsx",
-      "source_location": "L134",
+      "source_file": "components\\dashboard\\settings\\profile.tsx",
+      "source_location": "L138",
       "weight": 1.0,
-      "_src": "settings_actions_updateprofile",
-      "_tgt": "settings_profile_section_handlesaveprofile",
+      "_src": "settings_profile_handlesaveprofile",
+      "_tgt": "settings_actions_updateprofile",
       "source": "settings_actions_updateprofile",
-      "target": "settings_profile_section_handlesaveprofile"
+      "target": "settings_profile_handlesaveprofile"
     },
     {
       "relation": "calls",
@@ -5058,13 +5067,13 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "components\\dashboard\\settings\\security-section.tsx",
-      "source_location": "L53",
+      "source_file": "components\\dashboard\\settings\\security.tsx",
+      "source_location": "L61",
       "weight": 1.0,
-      "_src": "settings_actions_updatepassword",
-      "_tgt": "settings_security_section_handleupdatepassword",
+      "_src": "settings_security_handleupdatepassword",
+      "_tgt": "settings_actions_updatepassword",
       "source": "settings_actions_updatepassword",
-      "target": "settings_security_section_handleupdatepassword"
+      "target": "settings_security_handleupdatepassword"
     },
     {
       "relation": "calls",
@@ -5082,13 +5091,13 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "components\\dashboard\\settings\\security-section.tsx",
-      "source_location": "L55",
+      "source_file": "components\\dashboard\\settings\\security.tsx",
+      "source_location": "L63",
       "weight": 1.0,
-      "_src": "settings_actions_setnewpassword",
-      "_tgt": "settings_security_section_handleupdatepassword",
+      "_src": "settings_security_handleupdatepassword",
+      "_tgt": "settings_actions_setnewpassword",
       "source": "settings_actions_setnewpassword",
-      "target": "settings_security_section_handleupdatepassword"
+      "target": "settings_security_handleupdatepassword"
     },
     {
       "relation": "calls",
@@ -5106,13 +5115,13 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "components\\dashboard\\settings\\data-privacy-section.tsx",
-      "source_location": "L27",
+      "source_file": "components\\dashboard\\settings\\data-privacy.tsx",
+      "source_location": "L30",
       "weight": 1.0,
-      "_src": "settings_actions_exportuserdata",
-      "_tgt": "settings_data_privacy_section_handleexport",
+      "_src": "settings_data_privacy_handleexport",
+      "_tgt": "settings_actions_exportuserdata",
       "source": "settings_actions_exportuserdata",
-      "target": "settings_data_privacy_section_handleexport"
+      "target": "settings_data_privacy_handleexport"
     },
     {
       "relation": "calls",
@@ -5142,13 +5151,13 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "components\\dashboard\\settings\\data-privacy-section.tsx",
-      "source_location": "L64",
+      "source_file": "components\\dashboard\\settings\\data-privacy.tsx",
+      "source_location": "L68",
       "weight": 1.0,
-      "_src": "settings_actions_deleteaccount",
-      "_tgt": "settings_data_privacy_section_handledeleteaccount",
+      "_src": "settings_data_privacy_handledeleteaccount",
+      "_tgt": "settings_actions_deleteaccount",
       "source": "settings_actions_deleteaccount",
-      "target": "settings_data_privacy_section_handledeleteaccount"
+      "target": "settings_data_privacy_handledeleteaccount"
     },
     {
       "relation": "contains",
@@ -5190,7 +5199,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app\\dashboard\\thread\\[id]\\page.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_src": "app_dashboard_thread_id_page_tsx",
       "_tgt": "id_page_generatemetadata",
@@ -5202,7 +5211,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app\\dashboard\\thread\\[id]\\page.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_src": "app_dashboard_thread_id_page_tsx",
       "_tgt": "id_page_conversationpage",
@@ -5358,13 +5367,13 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "components\\dashboard\\settings\\data-privacy-section.tsx",
-      "source_location": "L72",
+      "source_file": "components\\dashboard\\settings\\data-privacy.tsx",
+      "source_location": "L76",
       "weight": 1.0,
-      "_src": "login_actions_signout",
-      "_tgt": "settings_data_privacy_section_handledeleteaccount",
+      "_src": "settings_data_privacy_handledeleteaccount",
+      "_tgt": "login_actions_signout",
       "source": "login_actions_signout",
-      "target": "settings_data_privacy_section_handledeleteaccount"
+      "target": "settings_data_privacy_handledeleteaccount"
     },
     {
       "relation": "calls",
@@ -5921,121 +5930,121 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L48",
       "weight": 1.0,
-      "_src": "components_dashboard_modals_cancel_flow_tsx",
-      "_tgt": "modals_cancel_flow_handleclose",
-      "source": "components_dashboard_modals_cancel_flow_tsx",
-      "target": "modals_cancel_flow_handleclose",
+      "_src": "components_dashboard_modals_cancellation_tsx",
+      "_tgt": "modals_cancellation_handleclose",
+      "source": "components_dashboard_modals_cancellation_tsx",
+      "target": "modals_cancellation_handleclose",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L55",
       "weight": 1.0,
-      "_src": "components_dashboard_modals_cancel_flow_tsx",
-      "_tgt": "modals_cancel_flow_handlereasoncontinue",
-      "source": "components_dashboard_modals_cancel_flow_tsx",
-      "target": "modals_cancel_flow_handlereasoncontinue",
+      "_src": "components_dashboard_modals_cancellation_tsx",
+      "_tgt": "modals_cancellation_handlereasoncontinue",
+      "source": "components_dashboard_modals_cancellation_tsx",
+      "target": "modals_cancellation_handlereasoncontinue",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L60",
       "weight": 1.0,
-      "_src": "components_dashboard_modals_cancel_flow_tsx",
-      "_tgt": "modals_cancel_flow_getcounteroffer",
-      "source": "components_dashboard_modals_cancel_flow_tsx",
-      "target": "modals_cancel_flow_getcounteroffer",
+      "_src": "components_dashboard_modals_cancellation_tsx",
+      "_tgt": "modals_cancellation_getcounteroffer",
+      "source": "components_dashboard_modals_cancellation_tsx",
+      "target": "modals_cancellation_getcounteroffer",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L87",
       "weight": 1.0,
-      "_src": "components_dashboard_modals_cancel_flow_tsx",
-      "_tgt": "modals_cancel_flow_handleacceptoffer",
-      "source": "components_dashboard_modals_cancel_flow_tsx",
-      "target": "modals_cancel_flow_handleacceptoffer",
+      "_src": "components_dashboard_modals_cancellation_tsx",
+      "_tgt": "modals_cancellation_handleacceptoffer",
+      "source": "components_dashboard_modals_cancellation_tsx",
+      "target": "modals_cancellation_handleacceptoffer",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L117",
       "weight": 1.0,
-      "_src": "components_dashboard_modals_cancel_flow_tsx",
-      "_tgt": "modals_cancel_flow_handlefinalcancel",
-      "source": "components_dashboard_modals_cancel_flow_tsx",
-      "target": "modals_cancel_flow_handlefinalcancel",
+      "_src": "components_dashboard_modals_cancellation_tsx",
+      "_tgt": "modals_cancellation_handlefinalcancel",
+      "source": "components_dashboard_modals_cancellation_tsx",
+      "target": "modals_cancellation_handlefinalcancel",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L146",
       "weight": 1.0,
-      "_src": "components_dashboard_modals_cancel_flow_tsx",
-      "_tgt": "modals_cancel_flow_gettierbenefits",
-      "source": "components_dashboard_modals_cancel_flow_tsx",
-      "target": "modals_cancel_flow_gettierbenefits",
+      "_src": "components_dashboard_modals_cancellation_tsx",
+      "_tgt": "modals_cancellation_gettierbenefits",
+      "source": "components_dashboard_modals_cancellation_tsx",
+      "target": "modals_cancellation_gettierbenefits",
       "confidence_score": 1.0
     },
     {
       "relation": "calls",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L107",
       "weight": 1.0,
-      "_src": "modals_cancel_flow_handleacceptoffer",
-      "_tgt": "modals_cancel_flow_handleclose",
-      "source": "modals_cancel_flow_handleclose",
-      "target": "modals_cancel_flow_handleacceptoffer",
+      "_src": "modals_cancellation_handleacceptoffer",
+      "_tgt": "modals_cancellation_handleclose",
+      "source": "modals_cancellation_handleclose",
+      "target": "modals_cancellation_handleacceptoffer",
       "confidence_score": 1.0
     },
     {
       "relation": "calls",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L136",
       "weight": 1.0,
-      "_src": "modals_cancel_flow_handlefinalcancel",
-      "_tgt": "modals_cancel_flow_handleclose",
-      "source": "modals_cancel_flow_handleclose",
-      "target": "modals_cancel_flow_handlefinalcancel",
+      "_src": "modals_cancellation_handlefinalcancel",
+      "_tgt": "modals_cancellation_handleclose",
+      "source": "modals_cancellation_handleclose",
+      "target": "modals_cancellation_handlefinalcancel",
       "confidence_score": 1.0
     },
     {
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L56",
       "weight": 1.0,
-      "_src": "modals_cancel_flow_handlereasoncontinue",
+      "_src": "modals_cancellation_handlereasoncontinue",
       "_tgt": "analytics_client_trackeventclient",
-      "source": "modals_cancel_flow_handlereasoncontinue",
+      "source": "modals_cancellation_handlereasoncontinue",
       "target": "analytics_client_trackeventclient"
     },
     {
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "components\\dashboard\\modals\\cancel-flow.tsx",
+      "source_file": "components\\dashboard\\modals\\cancellation.tsx",
       "source_location": "L102",
       "weight": 1.0,
-      "_src": "modals_cancel_flow_handleacceptoffer",
+      "_src": "modals_cancellation_handleacceptoffer",
       "_tgt": "analytics_client_trackeventclient",
-      "source": "modals_cancel_flow_handleacceptoffer",
+      "source": "modals_cancellation_handleacceptoffer",
       "target": "analytics_client_trackeventclient"
     },
     {
@@ -6101,80 +6110,44 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\shortcuts-modal.tsx",
-      "source_location": "L10",
+      "source_file": "components\\dashboard\\modals\\shortcuts.tsx",
+      "source_location": "L17",
       "weight": 1.0,
-      "_src": "components_dashboard_modals_shortcuts_modal_tsx",
-      "_tgt": "modals_shortcuts_modal_handletoggle",
-      "source": "components_dashboard_modals_shortcuts_modal_tsx",
-      "target": "modals_shortcuts_modal_handletoggle",
+      "_src": "components_dashboard_modals_shortcuts_tsx",
+      "_tgt": "modals_shortcuts_handletoggle",
+      "source": "components_dashboard_modals_shortcuts_tsx",
+      "target": "modals_shortcuts_handletoggle",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\shortcuts-modal.tsx",
-      "source_location": "L14",
+      "source_file": "components\\dashboard\\modals\\shortcuts.tsx",
+      "source_location": "L21",
       "weight": 1.0,
-      "_src": "components_dashboard_modals_shortcuts_modal_tsx",
-      "_tgt": "modals_shortcuts_modal_handleclose",
-      "source": "components_dashboard_modals_shortcuts_modal_tsx",
-      "target": "modals_shortcuts_modal_handleclose",
+      "_src": "components_dashboard_modals_shortcuts_tsx",
+      "_tgt": "modals_shortcuts_handleclose",
+      "source": "components_dashboard_modals_shortcuts_tsx",
+      "target": "modals_shortcuts_handleclose",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\shortcuts-modal.tsx",
-      "source_location": "L31",
-      "weight": 1.0,
-      "_src": "components_dashboard_modals_shortcuts_modal_tsx",
-      "_tgt": "modals_shortcuts_modal_handlekeydown",
-      "source": "components_dashboard_modals_shortcuts_modal_tsx",
-      "target": "modals_shortcuts_modal_handlekeydown",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\upgrade-modal.tsx",
+      "source_file": "components\\dashboard\\modals\\upgrade.tsx",
       "source_location": "L32",
       "weight": 1.0,
-      "_src": "components_dashboard_modals_upgrade_modal_tsx",
-      "_tgt": "modals_upgrade_modal_upgrademodal",
-      "source": "components_dashboard_modals_upgrade_modal_tsx",
-      "target": "modals_upgrade_modal_upgrademodal",
+      "_src": "components_dashboard_modals_upgrade_tsx",
+      "_tgt": "modals_upgrade_upgrademodal",
+      "source": "components_dashboard_modals_upgrade_tsx",
+      "target": "modals_upgrade_upgrademodal",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components\\dashboard\\modals\\workspace-modals.tsx",
-      "source_location": "L105",
-      "weight": 1.0,
-      "_src": "components_dashboard_modals_workspace_modals_tsx",
-      "_tgt": "modals_workspace_modals_gettonelabel",
-      "source": "components_dashboard_modals_workspace_modals_tsx",
-      "target": "modals_workspace_modals_gettonelabel",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\workspace-modals.tsx",
-      "source_location": "L113",
-      "weight": 1.0,
-      "_src": "components_dashboard_modals_workspace_modals_tsx",
-      "_tgt": "modals_workspace_modals_handlesavetemplate",
-      "source": "components_dashboard_modals_workspace_modals_tsx",
-      "target": "modals_workspace_modals_handlesavetemplate",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\modals\\workspace-modals.tsx",
-      "source_location": "L284",
+      "source_location": "L143",
       "weight": 1.0,
       "_src": "components_dashboard_modals_workspace_modals_tsx",
       "_tgt": "modals_workspace_modals_handlesubmit",
@@ -6185,49 +6158,49 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\connected-accounts-section.tsx",
+      "source_file": "components\\dashboard\\settings\\connected-accounts.tsx",
       "source_location": "L90",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_connected_accounts_section_tsx",
-      "_tgt": "settings_connected_accounts_section_handlelink",
-      "source": "components_dashboard_settings_connected_accounts_section_tsx",
-      "target": "settings_connected_accounts_section_handlelink",
+      "_src": "components_dashboard_settings_connected_accounts_tsx",
+      "_tgt": "settings_connected_accounts_handlelink",
+      "source": "components_dashboard_settings_connected_accounts_tsx",
+      "target": "settings_connected_accounts_handlelink",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\connected-accounts-section.tsx",
+      "source_file": "components\\dashboard\\settings\\connected-accounts.tsx",
       "source_location": "L109",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_connected_accounts_section_tsx",
-      "_tgt": "settings_connected_accounts_section_handleunlink",
-      "source": "components_dashboard_settings_connected_accounts_section_tsx",
-      "target": "settings_connected_accounts_section_handleunlink",
+      "_src": "components_dashboard_settings_connected_accounts_tsx",
+      "_tgt": "settings_connected_accounts_handleunlink",
+      "source": "components_dashboard_settings_connected_accounts_tsx",
+      "target": "settings_connected_accounts_handleunlink",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\data-privacy-section.tsx",
+      "source_file": "components\\dashboard\\settings\\data-privacy.tsx",
       "source_location": "L27",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_data_privacy_section_tsx",
-      "_tgt": "settings_data_privacy_section_handleexport",
-      "source": "components_dashboard_settings_data_privacy_section_tsx",
-      "target": "settings_data_privacy_section_handleexport",
+      "_src": "components_dashboard_settings_data_privacy_tsx",
+      "_tgt": "settings_data_privacy_handleexport",
+      "source": "components_dashboard_settings_data_privacy_tsx",
+      "target": "settings_data_privacy_handleexport",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\data-privacy-section.tsx",
+      "source_file": "components\\dashboard\\settings\\data-privacy.tsx",
       "source_location": "L59",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_data_privacy_section_tsx",
-      "_tgt": "settings_data_privacy_section_handledeleteaccount",
-      "source": "components_dashboard_settings_data_privacy_section_tsx",
-      "target": "settings_data_privacy_section_handledeleteaccount",
+      "_src": "components_dashboard_settings_data_privacy_tsx",
+      "_tgt": "settings_data_privacy_handledeleteaccount",
+      "source": "components_dashboard_settings_data_privacy_tsx",
+      "target": "settings_data_privacy_handledeleteaccount",
       "confidence_score": 1.0
     },
     {
@@ -6245,121 +6218,121 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\notifications-section.tsx",
+      "source_file": "components\\dashboard\\settings\\notifications.tsx",
       "source_location": "L23",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_notifications_section_tsx",
-      "_tgt": "settings_notifications_section_savepreferences",
-      "source": "components_dashboard_settings_notifications_section_tsx",
-      "target": "settings_notifications_section_savepreferences",
+      "_src": "components_dashboard_settings_notifications_tsx",
+      "_tgt": "settings_notifications_savepreferences",
+      "source": "components_dashboard_settings_notifications_tsx",
+      "target": "settings_notifications_savepreferences",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\notifications-section.tsx",
+      "source_file": "components\\dashboard\\settings\\notifications.tsx",
       "source_location": "L49",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_notifications_section_tsx",
-      "_tgt": "settings_notifications_section_handletoggleweekly",
-      "source": "components_dashboard_settings_notifications_section_tsx",
-      "target": "settings_notifications_section_handletoggleweekly",
+      "_src": "components_dashboard_settings_notifications_tsx",
+      "_tgt": "settings_notifications_handletoggleweekly",
+      "source": "components_dashboard_settings_notifications_tsx",
+      "target": "settings_notifications_handletoggleweekly",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\notifications-section.tsx",
+      "source_file": "components\\dashboard\\settings\\notifications.tsx",
       "source_location": "L56",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_notifications_section_tsx",
-      "_tgt": "settings_notifications_section_handletogglemarketing",
-      "source": "components_dashboard_settings_notifications_section_tsx",
-      "target": "settings_notifications_section_handletogglemarketing",
+      "_src": "components_dashboard_settings_notifications_tsx",
+      "_tgt": "settings_notifications_handletogglemarketing",
+      "source": "components_dashboard_settings_notifications_tsx",
+      "target": "settings_notifications_handletogglemarketing",
       "confidence_score": 1.0
     },
     {
       "relation": "calls",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\notifications-section.tsx",
+      "source_file": "components\\dashboard\\settings\\notifications.tsx",
       "source_location": "L53",
       "weight": 1.0,
-      "_src": "settings_notifications_section_handletoggleweekly",
-      "_tgt": "settings_notifications_section_savepreferences",
-      "source": "settings_notifications_section_savepreferences",
-      "target": "settings_notifications_section_handletoggleweekly",
+      "_src": "settings_notifications_handletoggleweekly",
+      "_tgt": "settings_notifications_savepreferences",
+      "source": "settings_notifications_savepreferences",
+      "target": "settings_notifications_handletoggleweekly",
       "confidence_score": 1.0
     },
     {
       "relation": "calls",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\notifications-section.tsx",
+      "source_file": "components\\dashboard\\settings\\notifications.tsx",
       "source_location": "L60",
       "weight": 1.0,
-      "_src": "settings_notifications_section_handletogglemarketing",
-      "_tgt": "settings_notifications_section_savepreferences",
-      "source": "settings_notifications_section_savepreferences",
-      "target": "settings_notifications_section_handletogglemarketing",
+      "_src": "settings_notifications_handletogglemarketing",
+      "_tgt": "settings_notifications_savepreferences",
+      "source": "settings_notifications_savepreferences",
+      "target": "settings_notifications_handletogglemarketing",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\profile-section.tsx",
+      "source_file": "components\\dashboard\\settings\\profile.tsx",
       "source_location": "L37",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_profile_section_tsx",
-      "_tgt": "settings_profile_section_getinitials",
-      "source": "components_dashboard_settings_profile_section_tsx",
-      "target": "settings_profile_section_getinitials",
+      "_src": "components_dashboard_settings_profile_tsx",
+      "_tgt": "settings_profile_getinitials",
+      "source": "components_dashboard_settings_profile_tsx",
+      "target": "settings_profile_getinitials",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\profile-section.tsx",
+      "source_file": "components\\dashboard\\settings\\profile.tsx",
       "source_location": "L43",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_profile_section_tsx",
-      "_tgt": "settings_profile_section_handleavatarclick",
-      "source": "components_dashboard_settings_profile_section_tsx",
-      "target": "settings_profile_section_handleavatarclick",
+      "_src": "components_dashboard_settings_profile_tsx",
+      "_tgt": "settings_profile_handleavatarclick",
+      "source": "components_dashboard_settings_profile_tsx",
+      "target": "settings_profile_handleavatarclick",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\profile-section.tsx",
+      "source_file": "components\\dashboard\\settings\\profile.tsx",
       "source_location": "L47",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_profile_section_tsx",
-      "_tgt": "settings_profile_section_handlefilechange",
-      "source": "components_dashboard_settings_profile_section_tsx",
-      "target": "settings_profile_section_handlefilechange",
+      "_src": "components_dashboard_settings_profile_tsx",
+      "_tgt": "settings_profile_handlefilechange",
+      "source": "components_dashboard_settings_profile_tsx",
+      "target": "settings_profile_handlefilechange",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\profile-section.tsx",
+      "source_file": "components\\dashboard\\settings\\profile.tsx",
       "source_location": "L129",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_profile_section_tsx",
-      "_tgt": "settings_profile_section_handlesaveprofile",
-      "source": "components_dashboard_settings_profile_section_tsx",
-      "target": "settings_profile_section_handlesaveprofile",
+      "_src": "components_dashboard_settings_profile_tsx",
+      "_tgt": "settings_profile_handlesaveprofile",
+      "source": "components_dashboard_settings_profile_tsx",
+      "target": "settings_profile_handlesaveprofile",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\settings\\security-section.tsx",
+      "source_file": "components\\dashboard\\settings\\security.tsx",
       "source_location": "L30",
       "weight": 1.0,
-      "_src": "components_dashboard_settings_security_section_tsx",
-      "_tgt": "settings_security_section_handleupdatepassword",
-      "source": "components_dashboard_settings_security_section_tsx",
-      "target": "settings_security_section_handleupdatepassword",
+      "_src": "components_dashboard_settings_security_tsx",
+      "_tgt": "settings_security_handleupdatepassword",
+      "source": "components_dashboard_settings_security_tsx",
+      "target": "settings_security_handleupdatepassword",
       "confidence_score": 1.0
     },
     {
@@ -6413,673 +6386,781 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L102",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L118",
       "weight": 1.0,
-      "_src": "components_dashboard_tabs_dictionary_tab_tsx",
-      "_tgt": "tabs_dictionary_tab_handlerefresh",
-      "source": "components_dashboard_tabs_dictionary_tab_tsx",
-      "target": "tabs_dictionary_tab_handlerefresh",
+      "_src": "components_dashboard_tabs_dictionary_tsx",
+      "_tgt": "tabs_dictionary_handlerefresh",
+      "source": "components_dashboard_tabs_dictionary_tsx",
+      "target": "tabs_dictionary_handlerefresh",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L114",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L129",
       "weight": 1.0,
-      "_src": "components_dashboard_tabs_dictionary_tab_tsx",
-      "_tgt": "tabs_dictionary_tab_fetchusertier",
-      "source": "components_dashboard_tabs_dictionary_tab_tsx",
-      "target": "tabs_dictionary_tab_fetchusertier",
+      "_src": "components_dashboard_tabs_dictionary_tsx",
+      "_tgt": "tabs_dictionary_fetchusertier",
+      "source": "components_dashboard_tabs_dictionary_tsx",
+      "target": "tabs_dictionary_fetchusertier",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L136",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L147",
       "weight": 1.0,
-      "_src": "components_dashboard_tabs_dictionary_tab_tsx",
-      "_tgt": "tabs_dictionary_tab_handleopenform",
-      "source": "components_dashboard_tabs_dictionary_tab_tsx",
-      "target": "tabs_dictionary_tab_handleopenform",
+      "_src": "components_dashboard_tabs_dictionary_tsx",
+      "_tgt": "tabs_dictionary_handleopenform",
+      "source": "components_dashboard_tabs_dictionary_tsx",
+      "target": "tabs_dictionary_handleopenform",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L178",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_dictionary_tab_tsx",
-      "_tgt": "tabs_dictionary_tab_handlecloseform",
-      "source": "components_dashboard_tabs_dictionary_tab_tsx",
-      "target": "tabs_dictionary_tab_handlecloseform",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
       "source_location": "L188",
       "weight": 1.0,
-      "_src": "components_dashboard_tabs_dictionary_tab_tsx",
-      "_tgt": "tabs_dictionary_tab_handlesubmit",
-      "source": "components_dashboard_tabs_dictionary_tab_tsx",
-      "target": "tabs_dictionary_tab_handlesubmit",
+      "_src": "components_dashboard_tabs_dictionary_tsx",
+      "_tgt": "tabs_dictionary_handlecloseform",
+      "source": "components_dashboard_tabs_dictionary_tsx",
+      "target": "tabs_dictionary_handlecloseform",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L271",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L198",
       "weight": 1.0,
-      "_src": "components_dashboard_tabs_dictionary_tab_tsx",
-      "_tgt": "tabs_dictionary_tab_handledelete",
-      "source": "components_dashboard_tabs_dictionary_tab_tsx",
-      "target": "tabs_dictionary_tab_handledelete",
+      "_src": "components_dashboard_tabs_dictionary_tsx",
+      "_tgt": "tabs_dictionary_handlesubmit",
+      "source": "components_dashboard_tabs_dictionary_tsx",
+      "target": "tabs_dictionary_handlesubmit",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L301",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_dictionary_tab_tsx",
-      "_tgt": "tabs_dictionary_tab_handletogglestar",
-      "source": "components_dashboard_tabs_dictionary_tab_tsx",
-      "target": "tabs_dictionary_tab_handletogglestar",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L340",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_dictionary_tab_tsx",
-      "_tgt": "tabs_dictionary_tab_handlequickadd",
-      "source": "components_dashboard_tabs_dictionary_tab_tsx",
-      "target": "tabs_dictionary_tab_handlequickadd",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L417",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_dictionary_tab_tsx",
-      "_tgt": "tabs_dictionary_tab_triggerupgrade",
-      "source": "components_dashboard_tabs_dictionary_tab_tsx",
-      "target": "tabs_dictionary_tab_triggerupgrade",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\dictionary-tab.tsx",
-      "source_location": "L261",
-      "weight": 1.0,
-      "_src": "tabs_dictionary_tab_handlesubmit",
-      "_tgt": "tabs_dictionary_tab_handlecloseform",
-      "source": "tabs_dictionary_tab_handlecloseform",
-      "target": "tabs_dictionary_tab_handlesubmit",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\favorites-tab.tsx",
-      "source_location": "L41",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_favorites_tab_tsx",
-      "_tgt": "tabs_favorites_tab_loadfavorites",
-      "source": "components_dashboard_tabs_favorites_tab_tsx",
-      "target": "tabs_favorites_tab_loadfavorites",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\favorites-tab.tsx",
-      "source_location": "L59",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_favorites_tab_tsx",
-      "_tgt": "tabs_favorites_tab_handlecopy",
-      "source": "components_dashboard_tabs_favorites_tab_tsx",
-      "target": "tabs_favorites_tab_handlecopy",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\favorites-tab.tsx",
-      "source_location": "L71",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_favorites_tab_tsx",
-      "_tgt": "tabs_favorites_tab_handleremove",
-      "source": "components_dashboard_tabs_favorites_tab_tsx",
-      "target": "tabs_favorites_tab_handleremove",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\favorites-tab.tsx",
-      "source_location": "L90",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_favorites_tab_tsx",
-      "_tgt": "tabs_favorites_tab_toggleexpand",
-      "source": "components_dashboard_tabs_favorites_tab_tsx",
-      "target": "tabs_favorites_tab_toggleexpand",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\favorites-tab.tsx",
-      "source_location": "L94",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_favorites_tab_tsx",
-      "_tgt": "tabs_favorites_tab_formattonelabel",
-      "source": "components_dashboard_tabs_favorites_tab_tsx",
-      "target": "tabs_favorites_tab_formattonelabel",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L63",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_templates_tab_tsx",
-      "_tgt": "tabs_templates_tab_loadtemplates",
-      "source": "components_dashboard_tabs_templates_tab_tsx",
-      "target": "tabs_templates_tab_loadtemplates",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L80",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_templates_tab_tsx",
-      "_tgt": "tabs_templates_tab_handlerefresh",
-      "source": "components_dashboard_tabs_templates_tab_tsx",
-      "target": "tabs_templates_tab_handlerefresh",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L89",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_templates_tab_tsx",
-      "_tgt": "tabs_templates_tab_handleuse",
-      "source": "components_dashboard_tabs_templates_tab_tsx",
-      "target": "tabs_templates_tab_handleuse",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L122",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_templates_tab_tsx",
-      "_tgt": "tabs_templates_tab_handledelete",
-      "source": "components_dashboard_tabs_templates_tab_tsx",
-      "target": "tabs_templates_tab_handledelete",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L138",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_templates_tab_tsx",
-      "_tgt": "tabs_templates_tab_handlecreate",
-      "source": "components_dashboard_tabs_templates_tab_tsx",
-      "target": "tabs_templates_tab_handlecreate",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L181",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_templates_tab_tsx",
-      "_tgt": "tabs_templates_tab_handletonechange",
-      "source": "components_dashboard_tabs_templates_tab_tsx",
-      "target": "tabs_templates_tab_handletonechange",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L189",
-      "weight": 1.0,
-      "_src": "components_dashboard_tabs_templates_tab_tsx",
-      "_tgt": "tabs_templates_tab_formattonelabel",
-      "source": "components_dashboard_tabs_templates_tab_tsx",
-      "target": "tabs_templates_tab_formattonelabel",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\tabs\\templates-tab.tsx",
-      "source_location": "L81",
-      "weight": 1.0,
-      "_src": "tabs_templates_tab_handlerefresh",
-      "_tgt": "tabs_templates_tab_loadtemplates",
-      "source": "tabs_templates_tab_loadtemplates",
-      "target": "tabs_templates_tab_handlerefresh",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\message-thread.tsx",
-      "source_location": "L76",
-      "weight": 1.0,
-      "_src": "components_dashboard_workspace_message_thread_tsx",
-      "_tgt": "workspace_message_thread_gettonelabel",
-      "source": "components_dashboard_workspace_message_thread_tsx",
-      "target": "workspace_message_thread_gettonelabel",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L71",
-      "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_input_form_tsx",
-      "_tgt": "workspace_workspace_input_form_setmode",
-      "source": "components_dashboard_workspace_workspace_input_form_tsx",
-      "target": "workspace_workspace_input_form_setmode",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L127",
-      "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_input_form_tsx",
-      "_tgt": "workspace_workspace_input_form_handleclickoutside",
-      "source": "components_dashboard_workspace_workspace_input_form_tsx",
-      "target": "workspace_workspace_input_form_handleclickoutside",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L144",
-      "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_input_form_tsx",
-      "_tgt": "workspace_workspace_input_form_handleuploadclick",
-      "source": "components_dashboard_workspace_workspace_input_form_tsx",
-      "target": "workspace_workspace_input_form_handleuploadclick",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L148",
-      "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_input_form_tsx",
-      "_tgt": "workspace_workspace_input_form_handlefilechange",
-      "source": "components_dashboard_workspace_workspace_input_form_tsx",
-      "target": "workspace_workspace_input_form_handlefilechange",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L238",
-      "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_input_form_tsx",
-      "_tgt": "workspace_workspace_input_form_handlepointerdown",
-      "source": "components_dashboard_workspace_workspace_input_form_tsx",
-      "target": "workspace_workspace_input_form_handlepointerdown",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L261",
-      "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_input_form_tsx",
-      "_tgt": "workspace_workspace_input_form_handlepointerup",
-      "source": "components_dashboard_workspace_workspace_input_form_tsx",
-      "target": "workspace_workspace_input_form_handlepointerup",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L293",
-      "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_input_form_tsx",
-      "_tgt": "workspace_workspace_input_form_handlepointerleave",
-      "source": "components_dashboard_workspace_workspace_input_form_tsx",
-      "target": "workspace_workspace_input_form_handlepointerleave",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L306",
-      "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_input_form_tsx",
-      "_tgt": "workspace_workspace_input_form_formattime",
-      "source": "components_dashboard_workspace_workspace_input_form_tsx",
-      "target": "workspace_workspace_input_form_formattime",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
-      "source_location": "L543",
-      "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_input_form_tsx",
-      "_tgt": "workspace_workspace_input_form_cn",
-      "source": "components_dashboard_workspace_workspace_input_form_tsx",
-      "target": "workspace_workspace_input_form_cn",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace-input-form.tsx",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
       "source_location": "L279",
       "weight": 1.0,
-      "_src": "workspace_workspace_input_form_handlepointerup",
-      "_tgt": "workspace_workspace_input_form_setmode",
-      "source": "workspace_workspace_input_form_setmode",
-      "target": "workspace_workspace_input_form_handlepointerup",
+      "_src": "components_dashboard_tabs_dictionary_tsx",
+      "_tgt": "tabs_dictionary_handledelete",
+      "source": "components_dashboard_tabs_dictionary_tsx",
+      "target": "tabs_dictionary_handledelete",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace-welcome.tsx",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L308",
+      "weight": 1.0,
+      "_src": "components_dashboard_tabs_dictionary_tsx",
+      "_tgt": "tabs_dictionary_handletogglestar",
+      "source": "components_dashboard_tabs_dictionary_tsx",
+      "target": "tabs_dictionary_handletogglestar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L344",
+      "weight": 1.0,
+      "_src": "components_dashboard_tabs_dictionary_tsx",
+      "_tgt": "tabs_dictionary_handlequickadd",
+      "source": "components_dashboard_tabs_dictionary_tsx",
+      "target": "tabs_dictionary_handlequickadd",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L821",
+      "weight": 1.0,
+      "_src": "components_dashboard_tabs_dictionary_tsx",
+      "_tgt": "tabs_dictionary_cn",
+      "source": "components_dashboard_tabs_dictionary_tsx",
+      "target": "tabs_dictionary_cn",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\tabs\\dictionary.tsx",
+      "source_location": "L269",
+      "weight": 1.0,
+      "_src": "tabs_dictionary_handlesubmit",
+      "_tgt": "tabs_dictionary_handlecloseform",
+      "source": "tabs_dictionary_handlecloseform",
+      "target": "tabs_dictionary_handlesubmit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\tabs\\favorites.tsx",
       "source_location": "L51",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_welcome_tsx",
-      "_tgt": "workspace_workspace_welcome_getgreeting",
-      "source": "components_dashboard_workspace_workspace_welcome_tsx",
-      "target": "workspace_workspace_welcome_getgreeting",
+      "_src": "components_dashboard_tabs_favorites_tsx",
+      "_tgt": "tabs_favorites_loadfavorites",
+      "source": "components_dashboard_tabs_favorites_tsx",
+      "target": "tabs_favorites_loadfavorites",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L54",
+      "source_file": "components\\dashboard\\tabs\\favorites.tsx",
+      "source_location": "L68",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_gettextareacaretcoordinates",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_gettextareacaretcoordinates",
+      "_src": "components_dashboard_tabs_favorites_tsx",
+      "_tgt": "tabs_favorites_handlecopy",
+      "source": "components_dashboard_tabs_favorites_tsx",
+      "target": "tabs_favorites_handlecopy",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L263",
+      "source_file": "components\\dashboard\\tabs\\favorites.tsx",
+      "source_location": "L80",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handleonboardingdismissed",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handleonboardingdismissed",
+      "_src": "components_dashboard_tabs_favorites_tsx",
+      "_tgt": "tabs_favorites_handleremove",
+      "source": "components_dashboard_tabs_favorites_tsx",
+      "target": "tabs_favorites_handleremove",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L267",
+      "source_file": "components\\dashboard\\tabs\\favorites.tsx",
+      "source_location": "L99",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handlepushtoast",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handlepushtoast",
+      "_src": "components_dashboard_tabs_favorites_tsx",
+      "_tgt": "tabs_favorites_toggleexpand",
+      "source": "components_dashboard_tabs_favorites_tsx",
+      "target": "tabs_favorites_toggleexpand",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L396",
+      "source_file": "components\\dashboard\\tabs\\favorites.tsx",
+      "source_location": "L103",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_loadfavs",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_loadfavs",
+      "_src": "components_dashboard_tabs_favorites_tsx",
+      "_tgt": "tabs_favorites_formattonelabel",
+      "source": "components_dashboard_tabs_favorites_tsx",
+      "target": "tabs_favorites_formattonelabel",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L411",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L71",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_loadshares",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_loadshares",
+      "_src": "components_dashboard_tabs_library_tsx",
+      "_tgt": "tabs_library_handlerefresh",
+      "source": "components_dashboard_tabs_library_tsx",
+      "target": "tabs_library_handlerefresh",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L431",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L84",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handlefavsrefresh",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handlefavsrefresh",
+      "_src": "components_dashboard_tabs_library_tsx",
+      "_tgt": "tabs_library_toggleexpand",
+      "source": "components_dashboard_tabs_library_tsx",
+      "target": "tabs_library_toggleexpand",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L435",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L96",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handleloadtemplate",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handleloadtemplate",
+      "_src": "components_dashboard_tabs_library_tsx",
+      "_tgt": "tabs_library_handlecopytext",
+      "source": "components_dashboard_tabs_library_tsx",
+      "target": "tabs_library_handlecopytext",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L444",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L114",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handleopenupgrademodal",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handleopenupgrademodal",
+      "_src": "components_dashboard_tabs_library_tsx",
+      "_tgt": "tabs_library_handledelete",
+      "source": "components_dashboard_tabs_library_tsx",
+      "target": "tabs_library_handledelete",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L452",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L133",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handletabchange",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handletabchange",
+      "_src": "components_dashboard_tabs_library_tsx",
+      "_tgt": "tabs_library_handleretransform",
+      "source": "components_dashboard_tabs_library_tsx",
+      "target": "tabs_library_handleretransform",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L478",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L152",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handleselection",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handleselection",
+      "_src": "components_dashboard_tabs_library_tsx",
+      "_tgt": "tabs_library_gettonelabel",
+      "source": "components_dashboard_tabs_library_tsx",
+      "target": "tabs_library_gettonelabel",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L516",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L170",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handlequickaddtodictionary",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handlequickaddtodictionary",
+      "_src": "components_dashboard_tabs_library_tsx",
+      "_tgt": "tabs_library_formattimestamp",
+      "source": "components_dashboard_tabs_library_tsx",
+      "target": "tabs_library_formattimestamp",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L524",
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L441",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handleparenttonechange",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handleparenttonechange",
+      "_src": "components_dashboard_tabs_library_tsx",
+      "_tgt": "tabs_library_cn",
+      "source": "components_dashboard_tabs_library_tsx",
+      "target": "tabs_library_cn",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "components\\dashboard\\tabs\\library.tsx",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_src": "tabs_library_handlerefresh",
+      "_tgt": "workspace_index_loadlibrary",
+      "source": "tabs_library_handlerefresh",
+      "target": "workspace_index_loadlibrary"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_gettextareacaretcoordinates",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_gettextareacaretcoordinates",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L560",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L273",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handlecopy",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handlecopy",
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handleonboardingdismissed",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handleonboardingdismissed",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L570",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L277",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handleregenerate",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handleregenerate",
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handlepushtoast",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handlepushtoast",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L587",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L433",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handletogglefavorite",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handletogglefavorite",
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_loadfavs",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_loadfavs",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L632",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L448",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handlepickvariation",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handlepickvariation",
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_loadshares",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_loadshares",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L643",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L464",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handletoggleshare",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handletoggleshare",
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_loadlibrary",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_loadlibrary",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L697",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L484",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handlegeneratemore",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handlegeneratemore",
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handlefavsrefresh",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handlefavsrefresh",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L758",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L488",
       "weight": 1.0,
-      "_src": "components_dashboard_workspace_workspace_tsx",
-      "_tgt": "workspace_workspace_handletranslate",
-      "source": "components_dashboard_workspace_workspace_tsx",
-      "target": "workspace_workspace_handletranslate",
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handlelibrarystatusrefresh",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handlelibrarystatusrefresh",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L492",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handleloadtemplate",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handleloadtemplate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L501",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handleopenupgrademodal",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handleopenupgrademodal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L509",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handletabchange",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handletabchange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L546",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handleselection",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handleselection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L584",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handlequickaddtodictionary",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handlequickaddtodictionary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L592",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handleparenttonechange",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handleparenttonechange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L628",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handleupgradeclick",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handleupgradeclick",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L640",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handlecopy",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handlecopy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L650",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handleregenerate",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handleregenerate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L667",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handleaddtolibrary",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handleaddtolibrary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L707",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handletogglefavorite",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handletogglefavorite",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L752",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handlepickvariation",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handlepickvariation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L763",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handletoggleshare",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handletoggleshare",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L817",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handlegeneratemore",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handlegeneratemore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L878",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_handletransform",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_handletransform",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L1252",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_index_tsx",
+      "_tgt": "workspace_index_cn",
+      "source": "components_dashboard_workspace_index_tsx",
+      "target": "workspace_index_cn",
       "confidence_score": 1.0
     },
     {
       "relation": "calls",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L490",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L558",
       "weight": 1.0,
-      "_src": "workspace_workspace_handleselection",
-      "_tgt": "workspace_workspace_gettextareacaretcoordinates",
-      "source": "workspace_workspace_gettextareacaretcoordinates",
-      "target": "workspace_workspace_handleselection",
+      "_src": "workspace_index_handleselection",
+      "_tgt": "workspace_index_gettextareacaretcoordinates",
+      "source": "workspace_index_gettextareacaretcoordinates",
+      "target": "workspace_index_handleselection",
       "confidence_score": 1.0
     },
     {
       "relation": "calls",
       "confidence": "EXTRACTED",
-      "source_file": "components\\dashboard\\workspace\\workspace.tsx",
-      "source_location": "L432",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L485",
       "weight": 1.0,
-      "_src": "workspace_workspace_handlefavsrefresh",
-      "_tgt": "workspace_workspace_loadfavs",
-      "source": "workspace_workspace_loadfavs",
-      "target": "workspace_workspace_handlefavsrefresh",
+      "_src": "workspace_index_handlefavsrefresh",
+      "_tgt": "workspace_index_loadfavs",
+      "source": "workspace_index_loadfavs",
+      "target": "workspace_index_handlefavsrefresh",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\index.tsx",
+      "source_location": "L489",
+      "weight": 1.0,
+      "_src": "workspace_index_handlelibrarystatusrefresh",
+      "_tgt": "workspace_index_loadlibrary",
+      "source": "workspace_index_loadlibrary",
+      "target": "workspace_index_handlelibrarystatusrefresh",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_input_box_tsx",
+      "_tgt": "workspace_input_box_setmode",
+      "source": "components_dashboard_workspace_input_box_tsx",
+      "target": "workspace_input_box_setmode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L119",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_input_box_tsx",
+      "_tgt": "workspace_input_box_handleclickoutside",
+      "source": "components_dashboard_workspace_input_box_tsx",
+      "target": "workspace_input_box_handleclickoutside",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_input_box_tsx",
+      "_tgt": "workspace_input_box_handleuploadclick",
+      "source": "components_dashboard_workspace_input_box_tsx",
+      "target": "workspace_input_box_handleuploadclick",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L140",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_input_box_tsx",
+      "_tgt": "workspace_input_box_handlefilechange",
+      "source": "components_dashboard_workspace_input_box_tsx",
+      "target": "workspace_input_box_handlefilechange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L230",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_input_box_tsx",
+      "_tgt": "workspace_input_box_handlepointerdown",
+      "source": "components_dashboard_workspace_input_box_tsx",
+      "target": "workspace_input_box_handlepointerdown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L253",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_input_box_tsx",
+      "_tgt": "workspace_input_box_handlepointerup",
+      "source": "components_dashboard_workspace_input_box_tsx",
+      "target": "workspace_input_box_handlepointerup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L285",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_input_box_tsx",
+      "_tgt": "workspace_input_box_handlepointerleave",
+      "source": "components_dashboard_workspace_input_box_tsx",
+      "target": "workspace_input_box_handlepointerleave",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L298",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_input_box_tsx",
+      "_tgt": "workspace_input_box_formattime",
+      "source": "components_dashboard_workspace_input_box_tsx",
+      "target": "workspace_input_box_formattime",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L518",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_input_box_tsx",
+      "_tgt": "workspace_input_box_cn",
+      "source": "components_dashboard_workspace_input_box_tsx",
+      "target": "workspace_input_box_cn",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\input-box.tsx",
+      "source_location": "L271",
+      "weight": 1.0,
+      "_src": "workspace_input_box_handlepointerup",
+      "_tgt": "workspace_input_box_setmode",
+      "source": "workspace_input_box_setmode",
+      "target": "workspace_input_box_handlepointerup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\messages.tsx",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_messages_tsx",
+      "_tgt": "workspace_messages_gettonelabel",
+      "source": "components_dashboard_workspace_messages_tsx",
+      "target": "workspace_messages_gettonelabel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\messages.tsx",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_messages_tsx",
+      "_tgt": "workspace_messages_getparenttone",
+      "source": "components_dashboard_workspace_messages_tsx",
+      "target": "workspace_messages_getparenttone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\messages.tsx",
+      "source_location": "L482",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_messages_tsx",
+      "_tgt": "workspace_messages_cn",
+      "source": "components_dashboard_workspace_messages_tsx",
+      "target": "workspace_messages_cn",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components\\dashboard\\workspace\\welcome.tsx",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_src": "components_dashboard_workspace_welcome_tsx",
+      "_tgt": "workspace_welcome_getgreetingconfig",
+      "source": "components_dashboard_workspace_welcome_tsx",
+      "target": "workspace_welcome_getgreetingconfig",
       "confidence_score": 1.0
     },
     {

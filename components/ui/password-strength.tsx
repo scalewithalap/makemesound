@@ -32,10 +32,10 @@ function getStrength(requirements: Requirement[]): {
   if (metCount <= 1)
     return { score: 25, label: "Weak", color: "bg-destructive" };
   if (metCount <= 2)
-    return { score: 50, label: "Fair", color: "bg-amber-500" };
+    return { score: 50, label: "Fair", color: "bg-warning" };
   if (metCount <= 3)
     return { score: 75, label: "Good", color: "bg-primary" };
-  return { score: 100, label: "Strong", color: "bg-emerald-500" };
+  return { score: 100, label: "Strong", color: "bg-success" };
 }
 
 export function isPasswordValid(password: string): boolean {
@@ -60,9 +60,9 @@ export default function PasswordStrength({ password }: PasswordStrengthProps) {
             className={cn(
               "text-[10px] font-black uppercase tracking-wider",
               strength.score <= 25 && "text-destructive",
-              strength.score === 50 && "text-amber-500",
+              strength.score === 50 && "text-warning",
               strength.score === 75 && "text-primary",
-              strength.score === 100 && "text-emerald-500"
+              strength.score === 100 && "text-success"
             )}
           >
             {strength.label}
@@ -86,7 +86,7 @@ export default function PasswordStrength({ password }: PasswordStrengthProps) {
             key={req.label}
             className={cn(
               "flex items-center gap-1.5 text-[10px] font-semibold transition-colors duration-200",
-              req.met ? "text-emerald-600" : "text-muted-foreground"
+              req.met ? "text-success" : "text-muted-foreground"
             )}
           >
             {req.met ? (

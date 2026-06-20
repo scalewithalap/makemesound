@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { ToastProvider } from "@/components/ui/toast";
 import DashboardLayoutClient from "@/components/dashboard/layout/layout-client";
 import KeyboardShortcuts from "@/components/dashboard/shared/keyboard-shortcuts";
-import ShortcutsModal from "@/components/dashboard/modals/shortcuts-modal";
+import ShortcutsModal from "@/components/dashboard/modals/shortcuts";
 import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 import { getStreakData } from "@/lib/services/streaks";
 

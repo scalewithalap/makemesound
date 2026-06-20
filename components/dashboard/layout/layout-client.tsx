@@ -16,7 +16,7 @@ import { signOut } from "@/app/login/actions";
 import SidebarPanel from "./sidebar-panel";
 import BillingLink from "./billing-link";
 import SidebarSettings from "./sidebar-settings";
-import SearchModal from "../modals/search-modal";
+import SearchModal from "../modals/search";
 import UsageBar from "./usage-bar";
 import NotificationBell from "./notification-bell";
 import { type StreakData } from "../shared/streak-badge";

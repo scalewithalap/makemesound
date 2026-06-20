@@ -74,7 +74,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     <button
       onClick={handleToggle}
       className={cn(
-        "p-2 rounded-full border transition-all duration-350 cursor-pointer hover:scale-105 active:scale-95 flex items-center justify-center bg-black/5 border-black/10 hover:bg-black/8 text-violet-600 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10 dark:text-amber-300",
+        "p-2 rounded-full border transition-all duration-350 cursor-pointer hover:scale-105 active:scale-95 flex items-center justify-center bg-black/5 border-black/10 hover:bg-black/8 text-violet-600 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10 dark:text-warning",
         className,
       )}
       aria-label="Toggle Theme"

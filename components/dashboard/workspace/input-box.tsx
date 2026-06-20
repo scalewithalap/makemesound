@@ -3,12 +3,12 @@
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import {
   Plus as PlusIcon,
-  Save,
   Mic,
   Loader2,
   ChevronDown,
   Check,
   SendHorizonal,
+  AudioWaveform,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -16,13 +16,7 @@ import { TONE_PRESETS } from "@/lib/config/tones";
 import { cn } from "@/lib/utils";
 import { useSpeechToText } from "@/hooks/use-speech-to-text";
 import { useToast } from "@/components/ui/toast";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
+import { InsertTextConfirmModal } from "../modals/workspace-modals";
 
 interface WorkspaceInputFormProps {
   onSubmit: (e: React.SyntheticEvent) => void;
@@ -34,7 +28,6 @@ interface WorkspaceInputFormProps {
   isStreaming: boolean;
   isPending: boolean;
   currentMaxChars: number;
-  onSaveTemplateClick: () => void;
   textareaClassName?: string;
 }
 
@@ -48,7 +41,6 @@ export function WorkspaceInputForm({
   isStreaming,
   isPending,
   currentMaxChars,
-  onSaveTemplateClick,
   textareaClassName,
 }: WorkspaceInputFormProps) {
   const { showToast } = useToast();
@@ -341,7 +333,7 @@ export function WorkspaceInputForm({
             }
           }}
           className={cn(
-            "w-full text-base md:text-lg border-0 bg-transparent p-0 focus-visible:ring-0 focus-visible:border-transparent leading-tight text-foreground min-h-[75px] max-h-[200px] resize-none",
+            "w-full text-base md:text-lg bg-transparent dark:bg-transparent border-0 p-0 focus-visible:ring-0 focus-visible:border-transparent leading-tight text-foreground min-h-[75px] max-h-[200px] resize-none",
             textareaClassName,
           )}
         />
@@ -366,7 +358,7 @@ export function WorkspaceInputForm({
                 <PlusIcon className="w-4 h-4" />
               )}
             </Button>
-            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
+            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-surface-3 text-foreground text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
               Upload File
             </div>
           </div>
@@ -378,7 +370,7 @@ export function WorkspaceInputForm({
                 rawText.length > currentMaxChars
                   ? "text-rose-500 font-extrabold animate-pulse"
                   : rawText.length > currentMaxChars * 0.8
-                    ? "text-amber-500"
+                    ? "text-warning"
                     : "text-muted-foreground",
               )}
             >
@@ -414,7 +406,7 @@ export function WorkspaceInputForm({
             </button>
 
             {isOpen && (
-              <div className="absolute bottom-full mb-2 right-0 min-w-[220px] bg-background backdrop-blur-xl border border-border shadow-2xl rounded-lg p-1.5 pt-2.5 z-50 animate-in fade-in zoom-in-95 duration-200 select-none">
+              <div className="absolute bottom-full mb-2 right-0 min-w-[220px] bg-background backdrop-blur-xl border border-border shadow-lg shadow-primary/5 rounded-lg p-1.5 pt-2.5 z-50 animate-in fade-in zoom-in-95 duration-200 select-none">
                 <div className="text-xs text-muted-foreground/80 font-medium px-2.5 pb-1">
                   Select Tone Style
                 </div>
@@ -448,24 +440,7 @@ export function WorkspaceInputForm({
             )}
           </div>
 
-          {/* Save Template Button */}
-          {rawText.trim().length > 0 && !isRecording && !isTranscribing && (
-            <div className="relative group/tooltip">
-              <Button
-                type="button"
-                onClick={onSaveTemplateClick}
-                variant="ghost"
-                size="icon-sm"
-                className="cursor-pointer text-muted-foreground hover:text-foreground rounded-lg hover:scale-105 active:scale-95 transition-all duration-200"
-                title="Save as Template"
-              >
-                <Save className="w-4 h-4" />
-              </Button>
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
-                Save as Template
-              </div>
-            </div>
-          )}
+
 
           {/* Press to Record Button (only when Send button is showing, i.e., rawText.trim() is true) */}
           {rawText.trim().length > 0 && (
@@ -511,7 +486,7 @@ export function WorkspaceInputForm({
                     <Mic className="w-4 h-4" />
                   )}
                 </Button>
-                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
+                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-surface-3 text-foreground text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
                   {isRecording && recordingMode === "append"
                     ? "Stop Recording"
                     : "Press or hold to record"}
@@ -575,10 +550,10 @@ export function WorkspaceInputForm({
                 ) : rawText.trim() ? (
                   <SendHorizonal className="w-3.5 h-3.5" />
                 ) : (
-                  <Mic className="w-4 h-4" />
+                  <AudioWaveform className="w-4 h-4" />
                 )}
               </Button>
-              <div className="absolute bottom-full right-0 mb-2 px-2.5 py-1 bg-zinc-900 dark:bg-zinc-800 text-white text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
+              <div className="absolute bottom-full right-0 mb-2 px-2.5 py-1 bg-surface-3 text-foreground text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
                 {rawText.trim()
                   ? "Send (Ctrl + Enter)"
                   : isRecording && recordingMode === "dictate"
@@ -591,77 +566,15 @@ export function WorkspaceInputForm({
       </div>
 
       {/* Confirmation Modal for replace/append */}
-      <Dialog open={showConfirmModal} onOpenChange={setShowConfirmModal}>
-        <DialogContent className="sm:max-w-md p-6 bg-card border-2 border-border shadow-neo-lg rounded-xl">
-          <DialogHeader className="items-center text-center">
-            <DialogTitle className="text-xl font-black">
-              Insert Extracted Text?
-            </DialogTitle>
-            <DialogDescription className="text-xs">
-              You already have text in the workspace. Would you like to append
-              the new text or replace your current content?
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="mt-6 flex flex-col gap-3">
-            <Button
-              type="button"
-              onClick={() => {
-                if (pendingText) {
-                  setRawText(pendingText);
-                  showToast("Content replaced with extracted text.", "success");
-                }
-                setShowConfirmModal(false);
-                setPendingText(null);
-              }}
-              variant="default"
-              className="w-full font-bold"
-            >
-              Replace Current Text
-            </Button>
-            <Button
-              type="button"
-              onClick={() => {
-                if (pendingText) {
-                  const space = rawText.trim() ? "\n\n" : "";
-                  const combined = rawText + space + pendingText;
-
-                  if (combined.length > currentMaxChars) {
-                    setRawText(combined.substring(0, currentMaxChars));
-                    showToast(
-                      "Combined text exceeded character limit and was truncated.",
-                      "warning",
-                    );
-                  } else {
-                    setRawText(combined);
-                    showToast(
-                      "Extracted text appended to current content.",
-                      "success",
-                    );
-                  }
-                }
-                setShowConfirmModal(false);
-                setPendingText(null);
-              }}
-              variant="secondary"
-              className="w-full font-bold"
-            >
-              Append below
-            </Button>
-            <Button
-              type="button"
-              onClick={() => {
-                setShowConfirmModal(false);
-                setPendingText(null);
-              }}
-              variant="outline"
-              className="w-full font-bold"
-            >
-              Cancel
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <InsertTextConfirmModal
+        isOpen={showConfirmModal}
+        onOpenChange={setShowConfirmModal}
+        pendingText={pendingText}
+        setPendingText={setPendingText}
+        rawText={rawText}
+        setRawText={setRawText}
+        currentMaxChars={currentMaxChars}
+      />
     </form>
   );
 }

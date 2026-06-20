@@ -7,12 +7,11 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Loader2,
   Sparkles,
 } from "lucide-react";
 import { useToast } from "../../ui/toast";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface MessageDetails {
   id: string;
@@ -30,6 +29,17 @@ interface Favorite {
   messages: MessageDetails;
 }
 
+const DELAY_CLASSES = [
+  "delay-75",
+  "delay-100",
+  "delay-150",
+  "delay-200",
+  "delay-300",
+  "delay-400",
+  "delay-500",
+  "delay-600",
+];
+
 export default function FavoritesTab() {
   const { showToast } = useToast();
   const [favorites, setFavorites] = useState<Favorite[]>([]);
@@ -43,7 +53,6 @@ export default function FavoritesTab() {
         const res = await fetch("/api/favorites");
         if (!res.ok) throw new Error("Failed to load favorites");
         const data = await res.json();
-        // filter out favorites where messages was deleted or null
         const validFavorites = data.filter((f: Favorite) => f.messages);
         setFavorites(validFavorites);
       } catch (err) {
@@ -97,26 +106,41 @@ export default function FavoritesTab() {
 
   if (loading) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-8 text-muted-foreground bg-background">
-        <Loader2 className="w-6 h-6 animate-spin text-foreground mb-2" />
-        <span className="text-xs font-bold uppercase tracking-wider">
-          Loading saved...
-        </span>
+      <div className="flex-1 overflow-hidden px-4 py-3 space-y-4 bg-background">
+        {[1, 2, 3].map((i) => (
+          <div
+            key={i}
+            className="bg-card/90 dark:bg-card/65 border border-border/30 rounded-2xl p-4 flex flex-col gap-3.5 animate-pulse"
+          >
+            <div className="flex justify-between items-center border-b border-border/10 pb-2">
+              <div className="h-4 w-28 bg-muted/60 dark:bg-muted/30 rounded-full" />
+              <div className="h-4 w-4 bg-muted/60 dark:bg-muted/30 rounded" />
+            </div>
+            <div className="space-y-2">
+              <div className="h-3.5 w-full bg-muted/60 dark:bg-muted/30 rounded" />
+              <div className="h-3.5 w-5/6 bg-muted/60 dark:bg-muted/30 rounded" />
+            </div>
+            <div className="h-10 w-full bg-muted/20 dark:bg-muted/10 rounded-xl" />
+            <div className="flex justify-end pt-1">
+              <div className="h-8 w-16 bg-muted/60 dark:bg-muted/30 rounded-lg" />
+            </div>
+          </div>
+        ))}
       </div>
     );
   }
 
   if (favorites.length === 0) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-8 text-center select-none bg-background">
-        <div className="p-3 bg-card border-2 border-border rounded-xl mb-4 text-muted-foreground shadow-neo w-fit">
-          <Heart className="w-6 h-6" />
+      <div className="h-full flex flex-col items-center justify-center py-12 px-4 text-center select-none bg-background">
+        <div className="p-4 bg-card/90 dark:bg-card/85 border border-border/85 dark:border-border/50 rounded-full mb-3 text-rose-600 shadow-md shadow-rose-500/5">
+          <Heart className="w-8 h-8 fill-rose-600" />
         </div>
-        <h3 className="text-sm font-black text-foreground mb-1">
-          No favorites saved
+        <h3 className="text-lg font-semibold text-foreground">
+          No favorites yet!
         </h3>
-        <p className="text-[10px] text-muted-foreground max-w-[200px] leading-relaxed font-semibold">
-          Heart ❤️ any transformation output in the workspace to save it here.
+        <p className="text-sm text-muted-foreground max-w-[250px] leading-snug font-semibold tracking-tight">
+          Click ❤️ to save threads here.
         </p>
       </div>
     );
@@ -124,17 +148,21 @@ export default function FavoritesTab() {
 
   return (
     <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3 bg-background">
-      {favorites.map((fav) => {
+      {favorites.map((fav, index) => {
         const msg = fav.messages;
         const isExpanded = !!expandedIds[fav.id];
+        const delayClass = DELAY_CLASSES[index % DELAY_CLASSES.length];
         return (
-          <Card
+          <div
             key={fav.id}
-            className="group/fav bg-card border-2 border-border p-4 shadow-neo flex flex-col gap-2.5 hover:-translate-x-px hover:-translate-y-px hover:shadow-[6px_6px_0px_0px_var(--border)] transition-all"
+            className={cn(
+              "group/fav bg-card/90 dark:bg-card/65 backdrop-blur-md border border-border/40 p-4 shadow-lg flex flex-col gap-2.5 rounded-2xl hover:shadow-xl hover:border-border/60 hover:scale-[1.005] transition-all duration-300 animate-fade-in-up",
+              delayClass,
+            )}
           >
             {/* Tone Header & Unfavorite */}
-            <div className="flex items-center justify-between border-b-2 border-border/10 pb-1.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/15 border-2 border-border text-primary text-[9px] font-black uppercase tracking-wide">
+            <div className="flex items-center justify-between border-b border-border/10 pb-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[9px] font-black uppercase tracking-wide">
                 <Sparkles className="w-2.5 h-2.5 text-primary fill-primary" />
                 {formatToneLabel(msg.tone_setting)}
               </span>
@@ -143,7 +171,7 @@ export default function FavoritesTab() {
                 onClick={(e) => handleRemove(fav.id, e)}
                 variant="ghost"
                 size="icon-xs"
-                className="text-rose-500 hover:text-rose-600 rounded-md shrink-0 p-0"
+                className="text-rose-500 hover:text-rose-600 hover:bg-rose-500/10 rounded-md shrink-0 p-0 transition-all duration-200"
                 title="Remove Favorite"
               >
                 <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
@@ -156,24 +184,34 @@ export default function FavoritesTab() {
             </p>
 
             {/* Original Draft Expandable */}
-            <div className="border-2 border-border rounded-lg overflow-hidden bg-muted">
+            <div className="border border-border/20 rounded-xl overflow-hidden bg-muted/10">
               <button
                 type="button"
                 onClick={() => toggleExpand(fav.id)}
-                className="w-full px-2.5 py-1.5 flex items-center justify-between text-[10px] text-muted-foreground hover:bg-border/5 transition-colors font-bold uppercase tracking-wider"
+                className="w-full px-3 py-2 flex items-center justify-between text-[10px] text-muted-foreground hover:bg-muted/30 transition-colors font-bold uppercase tracking-wider"
               >
                 <span>Original Draft</span>
                 {isExpanded ? (
-                  <ChevronUp className="w-3.5 h-3.5" />
+                  <ChevronUp className="w-3.5 h-3.5 text-primary" />
                 ) : (
                   <ChevronDown className="w-3.5 h-3.5" />
                 )}
               </button>
-              {isExpanded && (
-                <div className="px-2.5 pb-2.5 pt-1.5 border-t-2 border-border text-[11px] text-foreground/85 leading-relaxed wrap-break-word font-mono bg-card">
-                  {msg.raw_text}
+
+              <div
+                className={cn(
+                  "grid transition-[grid-template-rows,opacity] duration-300 ease-in-out",
+                  isExpanded
+                    ? "grid-rows-[1fr] opacity-100 border-t border-border/15"
+                    : "grid-rows-[0fr] opacity-0",
+                )}
+              >
+                <div className="overflow-hidden min-h-0">
+                  <div className="px-3 pb-3 pt-2 text-[11px] text-foreground/85 leading-relaxed wrap-break-word font-mono bg-card/45 dark:bg-card/25">
+                    {msg.raw_text}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Copy CTA Button */}
@@ -182,22 +220,22 @@ export default function FavoritesTab() {
                 onClick={() => handleCopy(msg.polite_text, fav.id)}
                 variant="outline"
                 size="sm"
-                className="h-8 text-[10px] font-bold px-3"
+                className="h-8 text-[10px] font-bold px-3 rounded-lg shadow-sm hover:scale-105 active:scale-95 transition-all"
               >
                 {copiedId === fav.id ? (
                   <>
-                    <Check className="w-3 h-3 text-emerald-500" />
+                    <Check className="w-3 h-3 text-success mr-1 shrink-0" />
                     Copied
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3 h-3 text-muted-foreground" />
+                    <Copy className="w-3 h-3 text-muted-foreground mr-1 shrink-0" />
                     Copy
                   </>
                 )}
               </Button>
             </div>
-          </Card>
+          </div>
         );
       })}
     </div>

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { History, Heart, MoreVertical, Trash2, Edit3 } from "lucide-react";
-import FavoritesTab from "../tabs/favorites-tab";
+import FavoritesTab from "../tabs/favorites";
 import { cn } from "@/lib/utils";
 import { useToast } from "../../ui/toast";
 

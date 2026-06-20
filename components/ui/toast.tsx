@@ -73,11 +73,11 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const getIcon = (type: ToastType) => {
     switch (type) {
       case "success":
-        return <CheckCircle2 className="w-4.5 h-4.5 text-emerald-500 shrink-0" />;
+        return <CheckCircle2 className="w-4.5 h-4.5 text-success shrink-0" />;
       case "error":
         return <AlertCircle className="w-4.5 h-4.5 text-rose-500 shrink-0" />;
       case "warning":
-        return <AlertTriangle className="w-4.5 h-4.5 text-amber-500 shrink-0" />;
+        return <AlertTriangle className="w-4.5 h-4.5 text-warning shrink-0" />;
       case "info":
       default:
         return <Info className="w-4.5 h-4.5 text-indigo-500 shrink-0" />;
