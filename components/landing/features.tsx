@@ -18,12 +18,11 @@ export default function FeaturesBento() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground mb-4">
-            Transform communication without the friction
+          <h2 className="text-3xl sm:text-5xl font-black text-foreground mb-4">
+            Six tones. One click. Zero awkwardness.
           </h2>
-          <p className="text-muted-foreground text-lg font-medium">
-            Explore premium features designed to give you instant control over
-            your voice, style, and history.
+          <p className="text-muted-foreground text-lg sm:text-xl font-medium">
+            Every feature is built to make you sound exactly how you want — instantly.
           </p>
         </div>
 
@@ -37,7 +36,7 @@ export default function FeaturesBento() {
                 <Sparkles className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-2xl text-foreground mb-3">
-                6 Tailored Tone Adjustments
+                Six voices at your fingertips
               </h3>
               <p className="text-muted-foreground font-medium leading-relaxed max-w-lg mb-6 text-sm">
                 Pivot your writing from angry to polite, romantic to flirty, or
@@ -77,7 +76,7 @@ export default function FeaturesBento() {
                 <Zap className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-xl text-foreground mb-3">
-                Instant Processing
+                Faster than you can re-read it
               </h3>
               <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
                 Experience ultra-fast text transformations. Direct streaming
@@ -98,7 +97,7 @@ export default function FeaturesBento() {
                 <History className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-xl text-foreground mb-3">
-                Full Message History
+                Every draft. Every version. Always saved.
               </h3>
               <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
                 All transformations are synced automatically to your account.
@@ -122,7 +121,7 @@ export default function FeaturesBento() {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-2xl text-foreground mb-3">
-                Privacy-First Storage
+                Your words stay yours. Period.
               </h3>
               <p className="text-muted-foreground font-medium leading-relaxed max-w-lg text-sm">
                 Your data is fully secure. We leverage advanced Row Level

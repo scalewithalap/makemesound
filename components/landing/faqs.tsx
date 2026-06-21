@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -55,11 +55,10 @@ export default function FAQSection() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground mb-4 flex items-center justify-center gap-2">
-            <HelpCircle className="w-8 h-8 text-primary" />
-            Frequently Asked Questions
+          <h2 className="text-3xl sm:text-5xl font-black text-foreground mb-4">
+            Got questions? We've got answers.
           </h2>
-          <p className="text-muted-foreground text-lg font-medium">
+          <p className="text-muted-foreground text-lg sm:text-xl font-medium">
             Everything you need to know about the platform, security, and plans.
           </p>
         </div>

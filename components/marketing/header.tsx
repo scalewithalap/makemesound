@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Sparkles, Menu, X, ChevronRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -14,9 +14,35 @@ interface NavbarProps {
 
 export default function Navbar({ user }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const lastScrollY = useRef(0);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      // Scrolled state
+      setIsScrolled(currentScrollY > 60);
+
+      // Hide/Show on scroll direction
+      if (currentScrollY > lastScrollY.current && currentScrollY > 150) {
+        setIsVisible(false); // Scrolling down
+      } else {
+        setIsVisible(true); // Scrolling up
+      }
+
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const isCtaMorphed = !user && isScrolled;
+  const currentCtaLabel = user ? "Dashboard" : (isCtaMorphed ? "Get Started Free" : "Sign In");
+  const ctaVariant = user ? "outline" : (isCtaMorphed ? "default" : "outline");
   const ctaRoute = user ? "/dashboard" : "/login";
-  const ctaLabel = user ? "Dashboard" : "Sign In";
 
   const navigation = [
     { name: "Features", href: "/#features" },
@@ -27,14 +53,26 @@ export default function Navbar({ user }: NavbarProps) {
   ];
 
   return (
-    <header className="sticky top-0 md:top-4 z-50 w-full md:max-w-7xl md:mx-auto px-0 md:px-4 transition-all duration-300">
-      <div className="w-full h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between border-b md:border border-border/50 md:rounded-2xl bg-background/80 dark:bg-card/75 backdrop-blur-md md:shadow-md">
+    <header
+      className={cn(
+        "fixed top-0 md:top-4 z-50 w-full md:max-w-7xl md:left-1/2 md:-translate-x-1/2 px-0 md:px-4 transition-all duration-350 ease-in-out",
+        isVisible ? "translate-y-0" : "-translate-y-full md:-translate-y-24"
+      )}
+    >
+      <div
+        className={cn(
+          "w-full h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between border-b transition-all duration-300",
+          isScrolled
+            ? "md:border border-border/50 md:rounded-2xl bg-background/80 dark:bg-card/75 backdrop-blur-md md:shadow-md"
+            : "border-transparent bg-transparent backdrop-blur-none border-b-0"
+        )}
+      >
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
           <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
             <Sparkles className="w-4.5 h-4.5 text-primary" />
           </div>
-          <span className="font-extrabold text-base text-foreground">
+          <span className="font-extrabold text-base text-slate-800 dark:text-white">
             MakeMeSound
           </span>
         </Link>
@@ -57,11 +95,14 @@ export default function Navbar({ user }: NavbarProps) {
           <Link
             href={ctaRoute}
             className={cn(
-              buttonVariants({ variant: "outline", size: "sm" }),
-              "flex items-center gap-1.5 font-bold hover:scale-[1.02] transition-transform duration-200",
+              buttonVariants({ variant: ctaVariant, size: "sm" }),
+              "flex items-center gap-1.5 font-bold transition-all duration-300",
+              isCtaMorphed
+                ? "bg-primary text-primary-foreground border-transparent shadow-md shadow-primary/20 scale-105 hover:scale-108 animate-pulse"
+                : "hover:scale-[1.02]"
             )}
           >
-            {ctaLabel}
+            {currentCtaLabel}
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
@@ -81,7 +122,7 @@ export default function Navbar({ user }: NavbarProps) {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden mt-2 mx-4 border border-border/50 bg-background/90 dark:bg-card/90 backdrop-blur-md rounded-2xl shadow-lg animate-in fade-in slide-in-from-top-5 duration-200">
+        <div className="md:hidden mt-2 mx-4 border border-border/50 bg-background/95 dark:bg-card/95 backdrop-blur-md rounded-2xl shadow-lg animate-in fade-in slide-in-from-top-5 duration-200">
           <div className="px-4 py-3 space-y-1.5">
             {navigation.map((item) => (
               <Link
@@ -102,7 +143,7 @@ export default function Navbar({ user }: NavbarProps) {
                   "w-full flex items-center justify-center gap-2 font-bold",
                 )}
               >
-                {ctaLabel}
+                {currentCtaLabel}
                 <ChevronRight className="w-5 h-5" />
               </Link>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { Check, Copy } from "lucide-react";
 
@@ -42,12 +42,81 @@ const PREVIEW_TONES = [
   },
 ];
 
+const DRAFT_TEXT = "I've told you three times already. I'm not going to keep repeating myself. Do your job so we can launch this.";
+
 export default function InteractivePreview() {
   const [activeTone, setActiveTone] = useState("cool");
   const [copied, setCopied] = useState(false);
+  
+  const [displayedInput, setDisplayedInput] = useState("");
+  const [displayedOutput, setDisplayedOutput] = useState("");
+  const [isInputTypingComplete, setIsInputTypingComplete] = useState(false);
+  const [userOverridden, setUserOverridden] = useState(false);
+
+  const inputIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const outputIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const cycleTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const activeData =
     PREVIEW_TONES.find((t) => t.id === activeTone) || PREVIEW_TONES[0];
+
+  // 1. Auto-type the raw draft input on mount
+  useEffect(() => {
+    let index = 0;
+    setDisplayedInput("");
+    setIsInputTypingComplete(false);
+
+    inputIntervalRef.current = setInterval(() => {
+      if (index < DRAFT_TEXT.length) {
+        setDisplayedInput((prev) => prev + DRAFT_TEXT.charAt(index));
+        index++;
+      } else {
+        if (inputIntervalRef.current) clearInterval(inputIntervalRef.current);
+        setIsInputTypingComplete(true);
+      }
+    }, 25); // Speed of typing draft
+
+    return () => {
+      if (inputIntervalRef.current) clearInterval(inputIntervalRef.current);
+    };
+  }, []);
+
+  // 2. Type out the active tone output after input finishes OR when activeTone changes
+  useEffect(() => {
+    if (!isInputTypingComplete) return;
+
+    if (outputIntervalRef.current) clearInterval(outputIntervalRef.current);
+    setDisplayedOutput("");
+
+    let index = 0;
+    const targetText = activeData.text;
+
+    outputIntervalRef.current = setInterval(() => {
+      if (index < targetText.length) {
+        setDisplayedOutput((prev) => prev + targetText.charAt(index));
+        index++;
+      } else {
+        if (outputIntervalRef.current) clearInterval(outputIntervalRef.current);
+        
+        // After typing completes, start the auto-cycle timeout (if not overridden by user)
+        if (!userOverridden) {
+          if (cycleTimeoutRef.current) clearTimeout(cycleTimeoutRef.current);
+          cycleTimeoutRef.current = setTimeout(() => {
+            setActiveTone((prevTone) => {
+              const currentIndex = PREVIEW_TONES.findIndex((t) => t.id === prevTone);
+              const nextIndex = (currentIndex + 1) % PREVIEW_TONES.length;
+              return PREVIEW_TONES[nextIndex].id;
+            });
+          }, 4000); // Wait 4 seconds on complete output before switching
+        }
+      }
+    }, 15); // Speed of typing output
+
+    return () => {
+      if (outputIntervalRef.current) clearInterval(outputIntervalRef.current);
+      if (cycleTimeoutRef.current) clearTimeout(cycleTimeoutRef.current);
+    };
+  }, [isInputTypingComplete, activeTone, userOverridden, activeData.text]);
 
   const handleCopy = async () => {
     try {
@@ -59,6 +128,12 @@ export default function InteractivePreview() {
     }
   };
 
+  const handleToneClick = (toneId: string) => {
+    setUserOverridden(true);
+    if (cycleTimeoutRef.current) clearTimeout(cycleTimeoutRef.current);
+    setActiveTone(toneId);
+  };
+
   return (
     <div className="w-full max-w-4xl mx-auto py-8 px-4">
       {/* Tone Switcher Pills */}
@@ -66,7 +141,7 @@ export default function InteractivePreview() {
         {PREVIEW_TONES.map((tone) => (
           <button
             key={tone.id}
-            onClick={() => setActiveTone(tone.id)}
+            onClick={() => handleToneClick(tone.id)}
             className={cn(
               "px-4.5 py-2 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer border",
               activeTone === tone.id
@@ -88,14 +163,16 @@ export default function InteractivePreview() {
               Raw Draft Input
             </span>
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-rose-400/80" />
-              <span className="w-2 h-2 rounded-full bg-amber-400/80" />
-              <span className="w-2 h-2 rounded-full bg-emerald-400/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
             </div>
           </div>
-          <p className="text-foreground/90 text-sm sm:text-base leading-relaxed font-medium italic">
-            "I've told you three times already. I'm not going to keep repeating
-            myself. Do your job so we can launch this."
+          <p className="text-foreground/90 text-sm sm:text-base leading-relaxed font-medium italic min-h-[48px]">
+            "{displayedInput}"
+            {!isInputTypingComplete && (
+              <span className="inline-block w-[2px] h-[15px] ml-0.5 animate-pulse align-middle bg-rose-500" />
+            )}
           </p>
         </div>
 
@@ -151,8 +228,11 @@ export default function InteractivePreview() {
                   </div>
                 </div>
 
-                <p className="text-foreground text-sm sm:text-base leading-relaxed font-semibold">
-                  {tone.text}
+                <p className="text-foreground text-sm sm:text-base leading-relaxed font-semibold min-h-[48px]">
+                  {isActive ? displayedOutput : tone.text}
+                  {isActive && displayedOutput.length < tone.text.length && (
+                    <span className="inline-block w-[2px] h-[15px] ml-0.5 animate-pulse align-middle bg-primary" />
+                  )}
                 </p>
               </div>
             );

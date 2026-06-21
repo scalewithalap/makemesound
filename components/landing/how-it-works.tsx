@@ -5,22 +5,22 @@ export default function HowItWorks() {
   const steps = [
     {
       step: "01",
-      title: "Input your text",
-      description: "Paste your raw email draft, slack message, or voice script into the input box.",
+      title: "Paste your draft",
+      description: "Drop in any email, Slack message, DM, or text. Messy is fine — that's the whole point.",
       icon: Keyboard,
       bgClass: "bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400 border-blue-100 dark:border-blue-900/50",
     },
     {
       step: "02",
-      title: "Choose your tone",
-      description: "Select one of the 6 core tone filters depending on your target context and delivery.",
+      title: "Pick your vibe",
+      description: "Polite? Flirty? Professional? Tap the tone that fits your moment.",
       icon: MousePointerClick,
       bgClass: "bg-purple-50 dark:bg-purple-950/20 text-purple-600 dark:text-purple-400 border-purple-100 dark:border-purple-900/50",
     },
     {
       step: "03",
-      title: "Copy & send",
-      description: "Instantly preview your rewritten message, choose variations, copy to clipboard, and send.",
+      title: "Send with confidence",
+      description: "Your transformed message is ready. Copy it, send it, and never wonder 'did that sound okay?' again.",
       icon: CheckSquare,
       bgClass: "bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/50",
     },
@@ -31,11 +31,11 @@ export default function HowItWorks() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground mb-4">
-            How it works in three steps
+          <h2 className="text-3xl sm:text-5xl font-black text-foreground mb-4">
+            From rough draft to perfect delivery in 5 seconds
           </h2>
-          <p className="text-muted-foreground text-lg font-medium">
-            Transforming your drafts takes less than five seconds. Here is the workflow:
+          <p className="text-muted-foreground text-lg sm:text-xl font-medium">
+            No learning curve. No complicated setup. Just paste, pick, and send.
           </p>
         </div>
 

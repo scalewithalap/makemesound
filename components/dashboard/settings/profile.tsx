@@ -7,6 +7,7 @@ import { useToast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
 import { updateProfile } from "@/app/dashboard/settings/actions";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 interface ProfileSectionProps {
   user: {
@@ -170,10 +171,11 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
               className="w-24 h-24 rounded-full border-2 border-border overflow-hidden bg-muted flex items-center justify-center cursor-pointer shadow-neo transition-all duration-200 group-hover:scale-[1.02] disabled:opacity-50 relative"
             >
               {avatarUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <Image
                   src={avatarUrl}
                   alt={displayName || "User avatar"}
+                  width={96}
+                  height={96}
                   className="w-full h-full object-cover"
                 />
               ) : (

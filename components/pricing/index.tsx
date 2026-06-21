@@ -59,6 +59,9 @@ export default function PricingClient({
         <h1 className="text-4xl sm:text-5xl font-black mb-4 text-foreground">
           Simple, transparent pricing
         </h1>
+        <p className="text-primary text-xs font-black uppercase tracking-wider mb-2.5 bg-primary/5 px-3 py-1.5 rounded-full border border-primary/10">
+          Trusted by 12,000+ writers worldwide
+        </p>
         <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mb-10 leading-relaxed font-medium">
           Unlock the full potential of AI voice transformations. Choose a plan
           that matches your writing style and limits.
@@ -265,9 +268,12 @@ export default function PricingClient({
           </Card>
 
           {/* Plan 3: Gold (Most Popular) */}
-          <Card className="flex flex-col justify-between p-8 text-left glass-card border border-primary/50 shadow-lg shadow-primary/5 relative scale-[1.015] md:scale-[1.03] transition-all duration-300 bg-card/80 dark:bg-card/45">
-            <span className="absolute -top-3.5 left-8 px-3 py-1 bg-primary border border-border/30 text-[10px] font-black text-primary-foreground uppercase tracking-wider rounded-md shadow-md">
-              Most Popular
+          <Card className="gold-glowing-card flex flex-col justify-between p-10 md:p-12 text-left glass-card relative min-h-[580px] transition-all duration-300 bg-card/90 dark:bg-card/60 shadow-2xl">
+            {/* Subtle background gradient glow unique to Gold card */}
+            <div className="absolute inset-0 rounded-2xl bg-linear-to-b from-primary/10 via-violet-500/5 to-fuchsia-500/10 blur-xl opacity-90 -z-10 pointer-events-none" />
+            
+            <span className="absolute -top-3.5 left-8 px-3.5 py-1.5 bg-primary border border-border/30 text-[10px] font-black text-primary-foreground uppercase tracking-wider rounded-md shadow-md animate-pulse">
+              🔥 Most Popular
             </span>
 
             <div>
@@ -275,7 +281,7 @@ export default function PricingClient({
                 Gold Plan
               </span>
               <div className="flex items-baseline gap-1 mb-4">
-                <span className="text-4xl font-black text-foreground">
+                <span className="text-4xl sm:text-5xl font-black text-foreground">
                   {billingInterval === "monthly" && "$19.95"}
                   {billingInterval === "annual" && "$199.50"}
                   {billingInterval === "lifetime" && "$349"}
@@ -339,7 +345,7 @@ export default function PricingClient({
               ) : isLoggedIn ? (
                 <CheckoutButton
                   productId={getGoldVariantId()}
-                  className="w-full"
+                  className="w-full font-black shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
                   variant="secondary"
                 >
                   Upgrade to Gold
@@ -349,12 +355,15 @@ export default function PricingClient({
                   href="/login"
                   className={cn(
                     buttonVariants({ variant: "secondary" }),
-                    "w-full",
+                    "w-full font-black shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200",
                   )}
                 >
                   Upgrade to Gold
                 </Link>
               )}
+              <p className="text-[10px] font-bold text-center text-muted-foreground uppercase tracking-widest mt-3.5">
+                🛡️ 30-Day Money-Back Guarantee
+              </p>
             </div>
           </Card>
         </div>

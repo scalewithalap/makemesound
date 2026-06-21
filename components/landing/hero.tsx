@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -19,48 +20,68 @@ export default function HeroSection({ ctaRoute, ctaLabel }: HeroSectionProps) {
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/15 text-xs font-bold text-primary mb-8 animate-fade-in shadow-sm">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Transforming writing, communication & tone instantly</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/15 text-xs font-bold text-primary mb-8 animate-fade-in shadow-sm animate-pulse">
+          <Sparkles className="w-3.5 h-3.5 text-primary" />
+          <span>AI-powered tone transformation — loved by 12,000+ users</span>
         </div>
 
         {/* Headline */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold leading-[1.05] mb-6 max-w-4xl text-foreground">
-          Rewrite your text drafts into <br className="hidden sm:inline" />
-          <span className="relative bg-clip-text text-transparent bg-linear-to-r from-primary to-fuchsia-600 dark:from-primary dark:to-fuchsia-400">
-            any voice and tone
-          </span>{" "}
-          instantly
+        <h1 className="text-4xl sm:text-6xl md:text-7.5xl font-black leading-[1.05] mb-6 max-w-4xl text-foreground tracking-tight">
+          Stop second-guessing <br className="hidden sm:inline" />
+          every message you send.
         </h1>
 
         {/* Subtitle */}
         <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mb-10 leading-relaxed font-medium">
-          MakeMeSound is your ultimate communication copilot. Turn any raw draft
-          or email into professional diplomacy, playful banter, casual cool,
-          romantic warmth, or clear, direct statements in seconds.
+          Paste your rough draft. Pick your tone. Get the perfect version in seconds — polite, flirty, professional, or anything in between. No more overthinking.
         </p>
 
         {/* Actions */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 mb-20 w-full sm:w-auto">
+        <div className="flex flex-col sm:flex-row items-center gap-4 mb-10 w-full sm:w-auto">
           <Link
             href={ctaRoute}
             className={cn(
               buttonVariants({ variant: "default", size: "lg" }),
-              "w-full sm:w-auto font-bold text-base shadow-lg hover:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200",
+              "w-full sm:w-auto font-black text-base shadow-lg hover:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200",
             )}
           >
-            {ctaLabel}
+            {ctaRoute === "/dashboard" ? ctaLabel : "Get Started Free"}
             <ChevronRight className="w-5 h-5 ml-1" />
           </Link>
           <a
-            href="#features"
+            href="#how-it-works"
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "w-full sm:w-auto font-bold text-base hover:bg-muted/65 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200",
+              "w-full sm:w-auto font-black text-base hover:bg-muted/65 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200",
             )}
           >
-            Explore Features
+            See How It Works
           </a>
+        </div>
+
+        {/* Hero Social Proof Mini-stack */}
+        <div className="flex flex-col sm:flex-row items-center gap-3 mb-16 animate-fade-in delay-150">
+          <div className="flex -space-x-2">
+            {[
+              "https://images.pexels.com/photos/1251828/pexels-photo-1251828.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
+              "https://images.pexels.com/photos/3762372/pexels-photo-3762372.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
+              "https://images.pexels.com/photos/212288/pexels-photo-212288.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
+              "https://images.pexels.com/photos/1181352/pexels-photo-1181352.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
+              "https://images.pexels.com/photos/3206079/pexels-photo-3206079.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
+            ].map((src, i) => (
+              <Image
+                key={i}
+                src={src}
+                alt="User avatar"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-full border border-background object-cover shadow-sm shrink-0"
+              />
+            ))}
+          </div>
+          <div className="text-xs font-semibold text-muted-foreground">
+            <span className="font-extrabold text-foreground">12,000+ messages transformed</span> • 4.9★ average rating • Used in 80+ countries
+          </div>
         </div>
 
         {/* Desktop Interactive Mockup Wrapper */}

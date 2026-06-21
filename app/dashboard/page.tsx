@@ -49,6 +49,16 @@ export default async function DashboardRootPage() {
     dailyUsed = count || 0;
   }
 
+  let totalConversations = 0;
+  if (user) {
+    const { count: conversationCount } = await supabase
+      .from("conversations")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user.id)
+      .is("deleted_at", null);
+    totalConversations = conversationCount || 0;
+  }
+
   let tier = subscriptionTier.toLowerCase() as TierName;
   if (tier !== "free" && tier !== "silver" && tier !== "gold") {
     tier = "free";
@@ -101,6 +111,7 @@ export default async function DashboardRootPage() {
       maxChars={limits.maxCharsPerMessage}
       streakData={streakData}
       initialTab={initialTab}
+      totalConversations={totalConversations}
     />
   );
 }

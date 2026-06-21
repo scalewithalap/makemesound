@@ -1,10 +1,14 @@
 import { createServer } from "@/lib/db/supabase";
 import HeroSection from "@/components/landing/hero";
+import SocialProofBar from "@/components/landing/social-proof-bar";
+import UseCases from "@/components/landing/use-cases";
 import FeaturesBento from "@/components/landing/features";
 import HowItWorks from "@/components/landing/how-it-works";
-import SocialProof from "@/components/landing/social-proof";
 import PricingPreview from "@/components/landing/pricing";
+import Testimonials from "@/components/landing/social-proof";
 import FAQSection from "@/components/landing/faqs";
+import FinalCTA from "@/components/landing/final-cta";
+import StickyMobileCTA from "@/components/landing/sticky-mobile-cta";
 
 export const dynamic = "force-dynamic";
 
@@ -30,20 +34,32 @@ export default async function LandingPage() {
       {/* Hero Section */}
       <HeroSection ctaRoute={ctaRoute} ctaLabel={ctaLabel} />
 
+      {/* Social Proof Stats Bar */}
+      <SocialProofBar />
+
+      {/* Use Cases Scenarios */}
+      <UseCases />
+
       {/* Bento Grid Features */}
       <FeaturesBento />
 
       {/* How It Works */}
       <HowItWorks />
 
-      {/* Social Proof / Reviews */}
-      <SocialProof />
-
       {/* Pricing Preview */}
       <PricingPreview />
 
+      {/* Testimonials */}
+      <Testimonials />
+
       {/* FAQ Section */}
       <FAQSection />
+
+      {/* Final CTA Banner */}
+      <FinalCTA ctaRoute={ctaRoute} />
+
+      {/* Sticky Mobile CTA bar */}
+      <StickyMobileCTA ctaRoute={ctaRoute} />
     </div>
   );
 }

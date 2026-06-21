@@ -45,6 +45,7 @@ interface WorkspaceProps {
   maxChars: number;
   streakData: StreakData | null;
   initialTab?: string;
+  totalConversations?: number;
 }
 
 const EMPTY_MESSAGES: Message[] = [];
@@ -213,6 +214,7 @@ export default function Workspace({
   dailyLimit,
   maxChars,
   initialTab,
+  totalConversations = 0,
 }: WorkspaceProps) {
   const router = useRouter();
   const { showToast } = useToast();
@@ -1361,6 +1363,8 @@ export default function Workspace({
                   toneSetting={toneSetting}
                   setToneSetting={setToneSetting}
                   parentTone={parentTone}
+                  setParentTone={handleParentToneChange}
+                  totalConversations={totalConversations}
                   isStreaming={isStreaming}
                   isPending={isPending}
                   currentMaxChars={currentMaxChars}
