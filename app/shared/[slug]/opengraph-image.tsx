@@ -2,7 +2,6 @@ import { ImageResponse } from "next/og";
 import { createAdmin } from "@/lib/db/supabase";
 import { TONE_PRESETS } from "@/lib/config/tones";
 
-export const runtime = "edge";
 export const alt = process.env.NEXT_PUBLIC_APP_NAME
   ? `${process.env.NEXT_PUBLIC_APP_NAME} Transformation`
   : "Make Me Sound Transformation";
