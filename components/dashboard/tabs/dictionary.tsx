@@ -19,6 +19,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 import { cn } from "@/lib/utils";
+import {
+  getDictionaryCache,
+  setDictionaryCache,
+  invalidateDictionaryCache,
+} from "@/lib/cache/dictionary";
 
 interface DictionaryEntry {
   id: string;
@@ -94,53 +99,53 @@ export default function DictionaryTab() {
   const [userTier, setUserTier] = useState<TierName>("free");
   const [usedCount, setUsedCount] = useState(0);
 
-  // Load entries
-  const loadEntries = useCallback(async () => {
-    try {
-      const res = await fetch("/api/dictionary");
-      if (!res.ok) throw new Error("Failed to load dictionary entries");
-      const data = await res.json();
-      setEntries(data);
-      setUsedCount(data.length);
-    } catch (err) {
-      console.error(err);
-      showToast("Failed to load dictionary entries.", "error");
-    } finally {
-      setLoading(false);
-    }
-  }, [showToast]);
+  // Load entries — cache-first, network on miss or force
+  const loadEntries = useCallback(
+    async (force = false) => {
+      if (!force) {
+        const cached = getDictionaryCache();
+        if (cached !== null) {
+          setEntries(cached);
+          setUsedCount(cached.length);
+          setLoading(false);
+          return;
+        }
+      }
 
-  // Fetch profiles for tier limit indicator
+      try {
+        const res = await fetch("/api/dictionary");
+        if (!res.ok) throw new Error("Failed to load dictionary entries");
+        const data = await res.json();
+        setEntries(data);
+        setUsedCount(data.length);
+        setDictionaryCache(data);
+
+        // extract tier from same response — kills the duplicate fetch
+        const tierHeader = res.headers.get("x-user-tier");
+        if (tierHeader) {
+          setUserTier(tierHeader as TierName);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to load dictionary entries.", "error");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [showToast],
+  );
+
   useEffect(() => {
     loadEntries();
 
-    // Listen for refresh events
     const handleRefresh = () => {
-      loadEntries();
+      loadEntries(true);
     };
     window.addEventListener("refresh-dictionary", handleRefresh);
     return () => {
       window.removeEventListener("refresh-dictionary", handleRefresh);
     };
   }, [loadEntries]);
-
-  // Try to deduce user's tier from database profile or metadata
-  useEffect(() => {
-    async function fetchUserTier() {
-      try {
-        const profileRes = await fetch("/api/dictionary");
-        if (profileRes.ok) {
-          const tierHeader = profileRes.headers.get("x-user-tier");
-          if (tierHeader) {
-            setUserTier(tierHeader as TierName);
-          }
-        }
-      } catch (err) {
-        console.error("Failed to deduce user tier:", err);
-      }
-    }
-    fetchUserTier();
-  }, []);
 
   const limit = TIER_LIMITS[userTier].maxDictionaryEntries;
 
@@ -265,6 +270,7 @@ export default function DictionaryTab() {
         showToast("Word added to dictionary!", "success");
       }
 
+      invalidateDictionaryCache();
       window.dispatchEvent(new CustomEvent("refresh-dictionary-count"));
       handleCloseForm();
     } catch (err) {
@@ -296,6 +302,7 @@ export default function DictionaryTab() {
 
       setEntries((prev) => prev.filter((t) => t.id !== id));
       setUsedCount((c) => Math.max(0, c - 1));
+      invalidateDictionaryCache();
       showToast("Word removed from dictionary.", "info");
 
       window.dispatchEvent(new CustomEvent("refresh-dictionary-count"));
@@ -327,6 +334,7 @@ export default function DictionaryTab() {
 
       if (!res.ok) throw new Error("Failed to toggle star status");
 
+      invalidateDictionaryCache();
       const updated = await res.json();
       setEntries((prev) => prev.map((t) => (t.id === entry.id ? updated : t)));
     } catch (err) {
@@ -648,7 +656,7 @@ export default function DictionaryTab() {
                     {/* Header: Word & Category Badges, Star */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-[15px] font-semibold text-foreground truncate max-w-[160px]">
+                        <span className="text-[15px] font-semibold text-foreground truncate max-w-40">
                           {entry.word}
                         </span>
                         <span
@@ -686,7 +694,7 @@ export default function DictionaryTab() {
                     {(entry.correct_spelling ||
                       (entry.alternatives &&
                         entry.alternatives.length > 0)) && (
-                      <div className="text-sm font-semibold text-foreground/85 space-y-1 bg-muted/30 dark:bg-muted/10 border border-border/10 rounded-xl p-2.5 font-mono">
+                      <div className="text-sm font-semibold text-foreground/85 space-y-1 bg-muted/30 dark:bg-muted/10 border border-border/10 rounded-xl p-2.5 font-sans">
                         {entry.correct_spelling && (
                           <div className="flex items-center gap-1 font-semibold">
                             <span className="text-muted-foreground  text-[10px] font-semibold tracking-wider">
@@ -843,7 +851,7 @@ export default function DictionaryTab() {
                   placeholder="Instructions (e.g., 'Do not translate, keep as brand name')"
                   value={preservationNote}
                   onChange={(e) => setPreservationNote(e.target.value)}
-                  className="w-full min-h-[60px] resize-none text-sm bg-card/50 dark:bg-card/30 border border-border/85 dark:border-border/50 rounded-sm"
+                  className="w-full min-h-15 resize-none text-sm bg-card/50 dark:bg-card/30 border border-border/85 dark:border-border/50 rounded-sm"
                 />
               </div>
 

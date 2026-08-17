@@ -3,13 +3,13 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Sparkles,
   CheckCircle2,
   ArrowRight,
   ShieldCheck,
   Zap,
   Award,
 } from "lucide-react";
+import Logo from "@/components/ui/logo";
 
 export default function CheckoutSuccessPage() {
   const router = useRouter();
@@ -124,13 +124,8 @@ export default function CheckoutSuccessPage() {
 
       {/* Header */}
       <header className="relative z-10 w-full max-w-5xl mx-auto px-6 h-20 flex items-center justify-between border-b-2 border-border">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-primary border-2 border-border flex items-center justify-center shadow-neo">
-            <Sparkles className="w-4 h-4 text-primary-foreground" />
-          </div>
-          <span className="font-extrabold text-sm text-foreground">
-            {process.env.NEXT_PUBLIC_APP_NAME}
-          </span>
+        <div className="flex items-center">
+          <Logo className="h-8 w-auto" />
         </div>
       </header>
 
@@ -196,7 +191,7 @@ export default function CheckoutSuccessPage() {
             <div className="text-[10px] text-muted-foreground font-bold flex items-center justify-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-violet-650 animate-ping shrink-0" />
               Redirecting you automatically in{" "}
-              <span className="font-black font-mono text-zinc-800 text-xs bg-muted px-1.5 border border-border rounded">
+              <span className="font-black font-sans text-zinc-800 text-xs bg-muted px-1.5 border border-border rounded">
                 {countdown}s
               </span>
             </div>

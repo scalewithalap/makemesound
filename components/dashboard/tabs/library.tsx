@@ -16,6 +16,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { TONE_PRESETS } from "@/lib/config/tones";
 import { cn } from "@/lib/utils";
+import {
+  getLibraryCache,
+  setLibraryCache,
+  invalidateLibraryCache,
+} from "@/lib/cache/library";
 
 interface LibraryEntry {
   id: string;
@@ -51,25 +56,38 @@ export default function LibraryTab() {
   const [sortBy, setSortBy] = useState<"newest" | "oldest">("newest");
   const [isSortOpen, setIsSortOpen] = useState(false);
 
-  const loadLibrary = useCallback(async () => {
-    try {
-      const res = await fetch("/api/library");
-      if (!res.ok) throw new Error("Failed to load library");
-      const data = await res.json();
-      setEntries(data);
-    } catch (err) {
-      console.error(err);
-      showToast("Failed to load library.", "error");
-    } finally {
-      setLoading(false);
-    }
-  }, [showToast]);
+  const loadLibrary = useCallback(
+    async (force = false) => {
+      if (!force) {
+        const cached = getLibraryCache();
+        if (cached !== null) {
+          setEntries(cached);
+          setLoading(false);
+          return;
+        }
+      }
+
+      try {
+        const res = await fetch("/api/library");
+        if (!res.ok) throw new Error("Failed to load library");
+        const data = await res.json();
+        setEntries(data);
+        setLibraryCache(data);
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to load library.", "error");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [showToast],
+  );
 
   useEffect(() => {
     loadLibrary();
 
     const handleRefresh = () => {
-      loadLibrary();
+      loadLibrary(true);
     };
 
     window.addEventListener("refresh-library", handleRefresh);
@@ -122,6 +140,7 @@ export default function LibraryTab() {
       if (!res.ok) throw new Error("Failed to delete entry");
 
       setEntries((prev) => prev.filter((item) => item.id !== id));
+      invalidateLibraryCache();
       showToast("Entry removed from Library.", "info");
       window.dispatchEvent(new CustomEvent("refresh-library-status"));
     } catch (err) {

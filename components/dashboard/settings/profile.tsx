@@ -179,7 +179,7 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="text-xl font-black text-muted-foreground font-mono">
+                <span className="text-xl font-black text-muted-foreground font-sans">
                   {getInitials()}
                 </span>
               )}
@@ -196,7 +196,7 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
               {isUploading && (
                 <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white z-10">
                   <Loader2 className="w-6 h-6 animate-spin text-amber-400" />
-                  <span className="text-[9px] font-mono mt-1 font-bold">
+                  <span className="text-[9px] font-sans mt-1 font-bold">
                     {uploadProgress}%
                   </span>
                 </div>

@@ -35,7 +35,7 @@ export default function DashboardError({
             been logged and we&apos;re looking into it.
           </p>
           {error.digest && (
-            <p className="text-[10px] text-muted-foreground/60 font-mono mt-2">
+            <p className="text-[10px] text-muted-foreground/60 font-sans mt-2">
               Error ID: {error.digest}
             </p>
           )}
@@ -54,7 +54,7 @@ export default function DashboardError({
             href="/"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "w-full flex items-center justify-center gap-2 font-bold"
+              "w-full flex items-center justify-center gap-2 font-bold",
             )}
           >
             <Home className="w-4 h-4" />

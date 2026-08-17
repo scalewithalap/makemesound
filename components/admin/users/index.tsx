@@ -199,7 +199,7 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
                     <td className="p-4 sm:p-5 font-medium text-white max-w-xs truncate">
                       <div className="space-y-0.5">
                         <span className="block truncate">{u.email}</span>
-                        <span className="block text-[9px] text-zinc-550 truncate font-mono font-normal">
+                        <span className="block text-[9px] text-zinc-550 truncate font-sans font-normal">
                           ID: {u.id}
                         </span>
                       </div>
@@ -310,7 +310,7 @@ export default function UsersClient({ initialUsers }: UsersClientProps) {
           <div className="relative w-full max-w-md overflow-hidden bg-white/95 border border-zinc-200 shadow-2xl rounded-3xl p-6 sm:p-8 flex flex-col transform scale-100 transition-all duration-300 ease-out animate-scale-up text-zinc-900">
             {/* Header */}
             <div className="mb-5 space-y-1">
-              <h3 className="text-lg font-serif font-bold">
+              <h3 className="text-lg font-heading font-bold">
                 Manage Subscription Tier
               </h3>
               <p className="text-zinc-500 text-xs truncate">

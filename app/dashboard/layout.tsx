@@ -29,24 +29,62 @@ export default async function DashboardLayout({
     .is("deleted_at", null)
     .order("created_at", { ascending: false });
 
-  // Fetch profile to display dynamic subscription plan
+  // Fetch profile to display dynamic subscription plan and avatar
   const { data: profile } = await supabase
     .from("profiles")
-    .select("subscription_tier, subscription_type, display_name")
+    .select("subscription_tier, subscription_type, display_name, avatar_url")
     .eq("id", user.id)
     .single();
+
+  const avatarUrl =
+    profile?.avatar_url ||
+    user.user_metadata?.avatar_url ||
+    user.user_metadata?.picture ||
+    null;
 
   const tier = profile?.subscription_tier || "free";
   const displayTier = tier.charAt(0).toUpperCase() + tier.slice(1) + " plan";
 
-  const rawName = profile?.display_name || user.email || "User";
-  const firstName = rawName.trim().split(" ")[0].split("@")[0];
-  const capitalizedName =
-    firstName.charAt(0).toUpperCase() + firstName.slice(1);
+  const rawName =
+    profile?.display_name ||
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    user.user_metadata?.display_name ||
+    (user.email ? user.email.split("@")[0] : "User");
 
-  let initials = "US";
-  if (profile?.display_name) {
-    const parts = profile.display_name.trim().split(/\s+/);
+  let capitalizedName = "User";
+  const cleanName = rawName.trim();
+
+  if (cleanName.includes(" ") || cleanName.includes(".")) {
+    const parts = cleanName.split(/[\s.]+/).filter(Boolean);
+    if (parts.length >= 2) {
+      const first = parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
+      const lastInitial = parts[parts.length - 1].charAt(0).toUpperCase();
+      capitalizedName = `${first} ${lastInitial}.`;
+    } else if (parts.length === 1) {
+      capitalizedName = parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
+    }
+  } else {
+    const first = cleanName.charAt(0).toUpperCase() + cleanName.slice(1);
+    const metaFullName =
+      user.user_metadata?.full_name || user.user_metadata?.name;
+    if (metaFullName && metaFullName.includes(" ")) {
+      const parts = metaFullName.trim().split(/\s+/).filter(Boolean);
+      const lastInitial = parts[parts.length - 1].charAt(0).toUpperCase();
+      capitalizedName = `${first} ${lastInitial}.`;
+    } else {
+      capitalizedName = first;
+    }
+  }
+
+  let initials = "AP";
+  if (profile?.display_name || user.user_metadata?.full_name) {
+    const nameSource = (
+      profile?.display_name ||
+      user.user_metadata?.full_name ||
+      ""
+    ).trim();
+    const parts = nameSource.split(/[\s.]+/).filter(Boolean);
     if (parts.length >= 2 && parts[0] && parts[parts.length - 1]) {
       initials = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     } else if (parts.length === 1 && parts[0]) {
@@ -115,6 +153,7 @@ export default async function DashboardLayout({
       <DashboardLayoutClient
         initials={initials}
         capitalizedName={capitalizedName}
+        avatarUrl={avatarUrl}
         displayTier={displayTier}
         tier={tier}
         conversations={conversations || []}

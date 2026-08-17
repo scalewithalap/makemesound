@@ -1,136 +1,237 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import {
-  Heart,
-  Copy,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Sparkles,
-} from "lucide-react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { Heart, MoreVertical, Trash2, Edit3 } from "lucide-react";
 import { useToast } from "../../ui/toast";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-interface MessageDetails {
-  id: string;
-  raw_text: string;
-  polite_text: string;
-  tone_setting: string;
-  created_at: string;
-}
-
-interface Favorite {
-  id: string;
-  message_id: string;
-  note: string | null;
-  created_at: string;
-  messages: MessageDetails;
-}
-
-const DELAY_CLASSES = [
-  "delay-75",
-  "delay-100",
-  "delay-150",
-  "delay-200",
-  "delay-300",
-  "delay-400",
-  "delay-500",
-  "delay-600",
-];
+import {
+  getFavoritesCache,
+  setFavoritesCache,
+  invalidateFavoritesCache,
+  type FavoriteItem,
+} from "@/lib/cache/favorites";
 
 export default function FavoritesTab() {
+  const pathname = usePathname();
+  const router = useRouter();
   const { showToast } = useToast();
-  const [favorites, setFavorites] = useState<Favorite[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
-  useEffect(() => {
-    async function loadFavorites() {
+  const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+
+  // Rename states
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+
+  const loadFavorites = useCallback(
+    async (force = false) => {
+      // If not forced and cache already exists, use it
+      if (!force) {
+        const cached = getFavoritesCache();
+        if (cached !== null) {
+          setFavorites(cached);
+          setLoading(false);
+          return;
+        }
+      }
+
       try {
         const res = await fetch("/api/favorites");
         if (!res.ok) throw new Error("Failed to load favorites");
         const data = await res.json();
-        const validFavorites = data.filter((f: Favorite) => f.messages);
+        const validFavorites: FavoriteItem[] = data.filter(
+          (f: FavoriteItem) => f.messages,
+        );
         setFavorites(validFavorites);
+        setFavoritesCache(validFavorites);
       } catch (err) {
-        console.error(err);
+        console.error("Error loading favorites:", err);
         showToast("Failed to load favorites.", "error");
       } finally {
         setLoading(false);
       }
-    }
+    },
+    [showToast],
+  );
+
+  useEffect(() => {
+    // Load favorites (uses cache if available)
     loadFavorites();
-  }, [showToast]);
 
-  const handleCopy = async (text: string, id: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 2000);
-      showToast("Copied to clipboard!", "success", 2000);
-    } catch (err) {
-      console.error(err);
-      showToast("Failed to copy.", "error");
+    const handleFavsRefresh = () => {
+      // Re-fetch only when a favorite mutation event occurs
+      loadFavorites(true);
+    };
+
+    window.addEventListener("refresh-favorites", handleFavsRefresh);
+    return () => {
+      window.removeEventListener("refresh-favorites", handleFavsRefresh);
+    };
+  }, [loadFavorites]);
+
+  // Close menus on outside click
+  useEffect(() => {
+    function handleGlobalClick() {
+      setOpenMenuId(null);
     }
-  };
+    window.addEventListener("click", handleGlobalClick);
+    return () => window.removeEventListener("click", handleGlobalClick);
+  }, []);
 
-  const handleRemove = async (favoriteId: string, e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleUnfavorite = async (fav: FavoriteItem) => {
+    setOpenMenuId(null);
+    const convId = fav.messages?.conversation_id;
+
+    // Optimistic removal from state and cache
+    const updated = favorites.filter((f) => f.id !== fav.id);
+    setFavorites(updated);
+    setFavoritesCache(updated);
+    showToast("Removed from favorites", "info", 2000);
+
     try {
       const res = await fetch("/api/favorites", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ favoriteId }),
+        body: JSON.stringify(
+          convId ? { conversationId: convId } : { favoriteId: fav.id },
+        ),
       });
 
       if (!res.ok) throw new Error("Failed to remove favorite");
-
-      setFavorites((prev) => prev.filter((f) => f.id !== favoriteId));
-      showToast("Removed from favorites", "info");
+      invalidateFavoritesCache();
+      window.dispatchEvent(new CustomEvent("refresh-favorites"));
     } catch (err) {
       console.error(err);
       showToast("Failed to remove favorite.", "error");
+      loadFavorites(true);
     }
   };
 
-  const toggleExpand = (id: string) => {
-    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  const handleDeleteConversation = async (fav: FavoriteItem) => {
+    setOpenMenuId(null);
+    const convId = fav.messages?.conversation_id;
+    if (!convId) {
+      handleUnfavorite(fav);
+      return;
+    }
+
+    const title =
+      fav.messages?.conversations?.title ||
+      fav.messages?.polite_text ||
+      "Conversation";
+
+    const updated = favorites.filter(
+      (f) => f.messages?.conversation_id !== convId,
+    );
+    setFavorites(updated);
+    setFavoritesCache(updated);
+    showToast(`Deleted "${title}" 🗑️`, "success", 3000);
+
+    try {
+      const res = await fetch(`/api/conversations/${convId}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) throw new Error("Failed to delete conversation");
+
+      if (pathname === `/dashboard/thread/${convId}`) {
+        router.push("/dashboard");
+      } else {
+        router.refresh();
+      }
+      invalidateFavoritesCache();
+      window.dispatchEvent(new CustomEvent("refresh-favorites"));
+    } catch (err) {
+      console.error(err);
+      showToast("Failed to delete conversation", "error");
+      loadFavorites(true);
+    }
   };
 
-  const formatToneLabel = (tone: string) => {
-    return tone.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const startRename = (id: string, currentTitle: string) => {
+    setEditingId(id);
+    setEditTitle(currentTitle);
+    setOpenMenuId(null);
   };
+
+  const handleSaveRename = async (fav: FavoriteItem) => {
+    const convId = fav.messages?.conversation_id;
+    if (!editTitle || editTitle.trim().length === 0 || !convId) {
+      setEditingId(null);
+      return;
+    }
+
+    const previousTitle =
+      fav.messages?.conversations?.title || fav.messages?.polite_text;
+    if (editTitle.trim() === previousTitle) {
+      setEditingId(null);
+      return;
+    }
+
+    // Optimistic update in state and cache
+    const updated = favorites.map((f) => {
+      if (f.id === fav.id) {
+        return {
+          ...f,
+          messages: {
+            ...f.messages,
+            conversations: {
+              id: convId,
+              title: editTitle.trim(),
+            },
+          },
+        };
+      }
+      return f;
+    });
+    setFavorites(updated);
+    setFavoritesCache(updated);
+    setEditingId(null);
+
+    try {
+      const res = await fetch(`/api/conversations/${convId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: editTitle.trim() }),
+      });
+
+      if (!res.ok) throw new Error("Failed to rename");
+      router.refresh();
+      window.dispatchEvent(new CustomEvent("refresh-favorites"));
+    } catch (err) {
+      console.error(err);
+      showToast("Failed to rename conversation", "error");
+      loadFavorites(true);
+    }
+  };
+
+  // Deduplicate favorites by conversationId so each chat appears once in the list
+  const displayedFavorites = useMemo(() => {
+    const seen = new Set<string>();
+    return favorites.filter((fav) => {
+      const convId = fav.messages?.conversation_id || fav.id;
+      if (seen.has(convId)) return false;
+      seen.add(convId);
+      return true;
+    });
+  }, [favorites]);
 
   if (loading) {
     return (
-      <div className="flex-1 overflow-hidden px-4 py-3 space-y-4 bg-background">
+      <div className="flex-1 overflow-y-auto px-3 py-3 space-y-2 bg-background select-none">
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="bg-card/90 dark:bg-card/65 border border-border/30 rounded-2xl p-4 flex flex-col gap-3.5 animate-pulse"
-          >
-            <div className="flex justify-between items-center border-b border-border/10 pb-2">
-              <div className="h-4 w-28 bg-muted/60 dark:bg-muted/30 rounded-full" />
-              <div className="h-4 w-4 bg-muted/60 dark:bg-muted/30 rounded" />
-            </div>
-            <div className="space-y-2">
-              <div className="h-3.5 w-full bg-muted/60 dark:bg-muted/30 rounded" />
-              <div className="h-3.5 w-5/6 bg-muted/60 dark:bg-muted/30 rounded" />
-            </div>
-            <div className="h-10 w-full bg-muted/20 dark:bg-muted/10 rounded-xl" />
-            <div className="flex justify-end pt-1">
-              <div className="h-8 w-16 bg-muted/60 dark:bg-muted/30 rounded-lg" />
-            </div>
-          </div>
+            className="h-9 w-full bg-muted/40 rounded-sm animate-pulse"
+          />
         ))}
       </div>
     );
   }
 
-  if (favorites.length === 0) {
+  if (displayedFavorites.length === 0) {
     return (
       <div className="h-full flex flex-col items-center justify-center py-12 px-4 text-center select-none bg-background">
         <div className="p-4 bg-card/90 dark:bg-card/85 border border-border/85 dark:border-border/50 rounded-full mb-3 text-rose-600 shadow-md shadow-rose-500/5">
@@ -139,7 +240,7 @@ export default function FavoritesTab() {
         <h3 className="text-lg font-semibold text-foreground">
           No favorites yet!
         </h3>
-        <p className="text-sm text-muted-foreground max-w-[250px] leading-snug font-semibold tracking-tight">
+        <p className="text-sm text-muted-foreground max-w-62.5 leading-snug font-semibold tracking-tight">
           Click ❤️ to save threads here.
         </p>
       </div>
@@ -147,93 +248,113 @@ export default function FavoritesTab() {
   }
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3 bg-background">
-      {favorites.map((fav, index) => {
-        const msg = fav.messages;
-        const isExpanded = !!expandedIds[fav.id];
-        const delayClass = DELAY_CLASSES[index % DELAY_CLASSES.length];
+    <div className="flex-1 overflow-y-auto px-3 py-3 space-y-1 bg-background select-none">
+      {displayedFavorites.map((fav) => {
+        const convId = fav.messages?.conversation_id;
+        const title =
+          fav.messages?.conversations?.title ||
+          fav.messages?.polite_text ||
+          "Untitled Chat";
+        const isActive = convId
+          ? pathname === `/dashboard/thread/${convId}`
+          : false;
+        const isEditing = editingId === fav.id;
+
         return (
           <div
             key={fav.id}
             className={cn(
-              "group/fav bg-card/90 dark:bg-card/65 backdrop-blur-md border border-border/40 p-4 shadow-lg flex flex-col gap-2.5 rounded-2xl hover:shadow-xl hover:border-border/60 hover:scale-[1.005] transition-all duration-300 animate-fade-in-up",
-              delayClass,
+              "relative group min-h-11 sm:min-h-0 flex items-center",
+              openMenuId === fav.id
+                ? "overflow-visible z-40"
+                : "overflow-hidden",
             )}
           >
-            {/* Tone Header & Unfavorite */}
-            <div className="flex items-center justify-between border-b border-border/10 pb-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[9px] font-black uppercase tracking-wide">
-                <Sparkles className="w-2.5 h-2.5 text-primary fill-primary" />
-                {formatToneLabel(msg.tone_setting)}
-              </span>
-              <Button
-                type="button"
-                onClick={(e) => handleRemove(fav.id, e)}
-                variant="ghost"
-                size="icon-xs"
-                className="text-rose-500 hover:text-rose-600 hover:bg-rose-500/10 rounded-md shrink-0 p-0 transition-all duration-200"
-                title="Remove Favorite"
-              >
-                <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
-              </Button>
-            </div>
+            <div
+              className={cn(
+                "w-full relative bg-background border border-transparent pr-8 py-2 sm:py-1.5 px-1 flex items-center justify-between rounded-sm select-none",
+                isActive && "border-border/30 bg-muted/40 px-3",
+              )}
+            >
+              {isEditing ? (
+                <input
+                  value={editTitle}
+                  onChange={(e) => setEditTitle(e.target.value)}
+                  onBlur={() => handleSaveRename(fav)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") handleSaveRename(fav);
+                    if (e.key === "Escape") setEditingId(null);
+                  }}
+                  className="w-full py-1 text-sm md:text-md text-foreground font-semibold focus:outline-none"
+                  autoFocus
+                  onClick={(e) => e.stopPropagation()}
+                />
+              ) : (
+                <Link
+                  href={convId ? `/dashboard/thread/${convId}` : "/dashboard"}
+                  className={cn(
+                    "flex-1 text-sm md:text-md truncate font-semibold leading-normal block py-1",
+                    isActive
+                      ? "text-foreground bg-transparent font-bold"
+                      : "text-foreground/80 hover:text-foreground",
+                  )}
+                >
+                  {title}
+                </Link>
+              )}
 
-            {/* Polished Output Text */}
-            <p className="text-foreground text-xs leading-relaxed font-semibold whitespace-pre-wrap wrap-break-word">
-              {msg.polite_text}
-            </p>
+              {/* Actions Menu Trigger */}
+              {!isEditing && (
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setOpenMenuId(openMenuId === fav.id ? null : fav.id);
+                  }}
+                  className={cn(
+                    "absolute right-1 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground hover:bg-muted/75 rounded-md transition-all duration-200 cursor-pointer hidden sm:block",
+                    isActive || openMenuId === fav.id
+                      ? "opacity-100 text-foreground"
+                      : "opacity-0 group-hover:opacity-100",
+                    openMenuId === fav.id && "bg-muted/75",
+                  )}
+                  type="button"
+                >
+                  <MoreVertical className="w-3.5 h-3.5" />
+                </button>
+              )}
 
-            {/* Original Draft Expandable */}
-            <div className="border border-border/20 rounded-xl overflow-hidden bg-muted/10">
-              <button
-                type="button"
-                onClick={() => toggleExpand(fav.id)}
-                className="w-full px-3 py-2 flex items-center justify-between text-[10px] text-muted-foreground hover:bg-muted/30 transition-colors font-bold uppercase tracking-wider"
-              >
-                <span>Original Draft</span>
-                {isExpanded ? (
-                  <ChevronUp className="w-3.5 h-3.5 text-primary" />
-                ) : (
-                  <ChevronDown className="w-3.5 h-3.5" />
-                )}
-              </button>
-
-              <div
-                className={cn(
-                  "grid transition-[grid-template-rows,opacity] duration-300 ease-in-out",
-                  isExpanded
-                    ? "grid-rows-[1fr] opacity-100 border-t border-border/15"
-                    : "grid-rows-[0fr] opacity-0",
-                )}
-              >
-                <div className="overflow-hidden min-h-0">
-                  <div className="px-3 pb-3 pt-2 text-[11px] text-foreground/85 leading-relaxed wrap-break-word font-mono bg-card/45 dark:bg-card/25">
-                    {msg.raw_text}
-                  </div>
+              {/* Ellipsis Custom Context Dropdown */}
+              {openMenuId === fav.id && (
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="absolute right-0 top-full mt-1.25 z-50 bg-card/95 border border-border shadow-neo-sm rounded-md p-1 text-xs font-semibold text-foreground space-y-0.5 min-w-28 backdrop-blur-md animate-in fade-in zoom-in-95 duration-150"
+                >
+                  <button
+                    onClick={() => handleUnfavorite(fav)}
+                    className="w-full text-left leading-0 px-2.5 py-1.5 hover:bg-muted/80 rounded-sm flex items-center gap-2.5 transition-colors cursor-pointer text-foreground text-xs"
+                  >
+                    <Heart className="w-3.25 h-3.25 text-rose-500 fill-rose-500" />
+                    Unfavourite
+                  </button>
+                  {convId && (
+                    <button
+                      onClick={() => startRename(fav.id, title)}
+                      className="w-full text-left leading-0 px-2.5 py-1.5 hover:bg-muted/80 rounded-sm flex items-center gap-2.5 transition-colors cursor-pointer text-foreground text-xs"
+                    >
+                      <Edit3 className="w-3.25 h-3.25" />
+                      Rename
+                    </button>
+                  )}
+                  <button
+                    onClick={() => handleDeleteConversation(fav)}
+                    className="w-full leading-0 text-left px-2.5 py-1.5 hover:bg-rose-500/10 text-rose-500 hover:text-rose-600 rounded-sm flex items-center gap-2.5 transition-colors cursor-pointer text-xs"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    Delete
+                  </button>
                 </div>
-              </div>
-            </div>
-
-            {/* Copy CTA Button */}
-            <div className="flex justify-end pt-1">
-              <Button
-                onClick={() => handleCopy(msg.polite_text, fav.id)}
-                variant="outline"
-                size="sm"
-                className="h-8 text-[10px] font-bold px-3 rounded-lg shadow-sm hover:scale-105 active:scale-95 transition-all"
-              >
-                {copiedId === fav.id ? (
-                  <>
-                    <Check className="w-3 h-3 text-success mr-1 shrink-0" />
-                    Copied
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3 h-3 text-muted-foreground mr-1 shrink-0" />
-                    Copy
-                  </>
-                )}
-              </Button>
+              )}
             </div>
           </div>
         );

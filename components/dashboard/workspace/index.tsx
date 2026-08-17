@@ -24,6 +24,21 @@ import {
   TONE_ICONS,
   TONE_ICON_COLORS,
 } from "@/components/dashboard/shared/tone-styles";
+import {
+  getFavoritesCache,
+  setFavoritesCache,
+  invalidateFavoritesCache,
+} from "@/lib/cache/favorites";
+import {
+  getSharesCache,
+  setSharesCache,
+  invalidateSharesCache,
+} from "@/lib/cache/shares";
+import {
+  getLibraryCache,
+  setLibraryCache,
+  invalidateLibraryCache,
+} from "@/lib/cache/library";
 
 export interface Message {
   id: string;
@@ -372,7 +387,7 @@ export default function Workspace({
           if (draft.parentTone) setParentTone(draft.parentTone);
           // Slight delay so the toast system is ready
           setTimeout(() => {
-            showToast("Draft restored from your last session ✏️", "info", 3000);
+            showToast("Draft restored from your last session.", "info", 3000);
           }, 500);
         }
       }
@@ -432,7 +447,15 @@ export default function Workspace({
 
   // Load favorites, shares, library and register custom window events
   useEffect(() => {
-    async function loadFavs() {
+    async function loadFavs(force = false) {
+      if (!force) {
+        const cached = getFavoritesCache();
+        if (cached) {
+          const ids = cached.filter((f) => f.messages).map((f) => f.message_id);
+          setFavoritedMessageIds(new Set(ids));
+          return;
+        }
+      }
       try {
         const res = await fetch("/api/favorites");
         if (res.ok) {
@@ -441,13 +464,25 @@ export default function Workspace({
             .filter((f: { messages?: unknown }) => f.messages)
             .map((f: { message_id: string }) => f.message_id);
           setFavoritedMessageIds(new Set(ids));
+          setFavoritesCache(data);
         }
       } catch (err) {
         console.error("Failed to load favorites on mount:", err);
       }
     }
 
-    async function loadShares() {
+    async function loadShares(force = false) {
+      if (!force) {
+        const cached = getSharesCache();
+        if (cached) {
+          const shares: Record<string, string> = {};
+          cached.forEach((s) => {
+            shares[s.message_id] = s.share_slug;
+          });
+          setActiveShares(shares);
+          return;
+        }
+      }
       try {
         const res = await fetch("/api/share");
         if (res.ok) {
@@ -457,13 +492,22 @@ export default function Workspace({
             shares[s.message_id] = s.share_slug;
           });
           setActiveShares(shares);
+          setSharesCache(data);
         }
       } catch (err) {
         console.error("Failed to load shares on mount:", err);
       }
     }
 
-    async function loadLibrary() {
+    async function loadLibrary(force = false) {
+      if (!force) {
+        const cached = getLibraryCache();
+        if (cached) {
+          const outputs = cached.map((item) => item.generated_text);
+          setLibraryOutputs(new Set(outputs));
+          return;
+        }
+      }
       try {
         const res = await fetch("/api/library");
         if (res.ok) {
@@ -472,6 +516,7 @@ export default function Workspace({
             (item: { generated_text: string }) => item.generated_text,
           );
           setLibraryOutputs(new Set(outputs));
+          setLibraryCache(data);
         }
       } catch (err) {
         console.error("Failed to load library on mount:", err);
@@ -484,11 +529,11 @@ export default function Workspace({
 
     // Event listeners
     const handleFavsRefresh = () => {
-      loadFavs();
+      loadFavs(true);
     };
 
     const handleLibraryStatusRefresh = () => {
-      loadLibrary();
+      loadLibrary(true);
     };
 
     const handleLoadTemplate = (e: Event) => {
@@ -697,6 +742,7 @@ export default function Workspace({
       });
 
       showToast("Added to Library! 📚", "success");
+      invalidateLibraryCache();
       window.dispatchEvent(new CustomEvent("refresh-library"));
     } catch (err) {
       console.error(err);
@@ -722,6 +768,7 @@ export default function Workspace({
             return next;
           });
           showToast("Removed from favorites", "info");
+          invalidateFavoritesCache();
           window.dispatchEvent(new CustomEvent("refresh-favorites"));
         } else {
           throw new Error("Failed to unfavorite");
@@ -740,6 +787,7 @@ export default function Workspace({
             return next;
           });
           showToast("Saved to favorites ❤️", "success");
+          invalidateFavoritesCache();
           window.dispatchEvent(new CustomEvent("refresh-favorites"));
         } else {
           throw new Error("Failed to favorite");
@@ -780,6 +828,7 @@ export default function Workspace({
             return next;
           });
           showToast("Link deactivated. Output is now private.", "info");
+          invalidateSharesCache();
         } else {
           throw new Error("Failed to unshare");
         }
@@ -805,6 +854,7 @@ export default function Workspace({
 
           const fullUrl = `${window.location.origin}/shared/${data.slug}`;
           await navigator.clipboard.writeText(fullUrl);
+          invalidateSharesCache();
           showToast(`Share link copied to clipboard! 🔗`, "success");
         } else {
           throw new Error("Failed to share");
@@ -1074,7 +1124,7 @@ export default function Workspace({
               type: "limit",
               message:
                 remaining === 0
-                  ? "⚠️ You have reached your daily transformation limit today!"
+                  ? "⚠️ You have reached your daily limit for today!"
                   : `⚠️ Approaching daily limit: ${remaining} transformation${remaining === 1 ? "" : "s"} remaining today.`,
             },
           }),
@@ -1180,14 +1230,14 @@ export default function Workspace({
         {/* Left Side */}
         <div className="flex items-center justify-between lg:justify-start gap-2.5 sm:gap-3 flex-wrap lg:flex-1 min-w-0">
           {/* Top Parent Tone Selection Dropdown */}
-          <div className="flex items-center gap-2">
-            <span className="text-md font-semibold font-heading text-foreground/80">
+          <div className="flex items-center gap-1.25">
+            <span className="text-sm md:text-lg font-semibold font-heading text-foreground/80">
               Make Me Sound
             </span>
             <button
               type="button"
               onClick={() => setIsToneModalOpen(true)}
-              className="curved-underline flex items-center gap-1.5 text-foreground font-heading font-semibold text-md cursor-pointer select-none"
+              className="curved-underline flex items-center gap-1.5 text-foreground font-heading font-semibold text-sm md:text-lg cursor-pointer select-none"
             >
               <span>{parentTone}</span>
               {(() => {
@@ -1210,11 +1260,11 @@ export default function Workspace({
         </div>
 
         {/* Center: Tabs Switcher */}
-        <div className="flex items-center bg-muted/60 dark:bg-muted/40 p-1 rounded-lg border border-border/50 shrink-0 self-center shadow-lg">
+        <div className="flex items-center bg-muted/60 dark:bg-muted/40 p-1 rounded-md border border-border/50 shrink-0 self-center shadow-lg">
           <button
             onClick={() => setWorkspaceTab("transform")}
             className={cn(
-              "group flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-md transition-all cursor-pointer",
+              "group flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-sm transition-all cursor-pointer",
               workspaceTab === "transform"
                 ? "bg-background text-foreground shadow-neo-sm ring-1 ring-border"
                 : "text-muted-foreground hover:text-primary hover:bg-muted/30",
@@ -1260,7 +1310,7 @@ export default function Workspace({
           >
             <Library
               className={cn(
-                "w-3.5 h-3.5 transition-colors",
+                "w-3.5 h-3.5 transition-colors -mr-0.5",
                 workspaceTab === "library"
                   ? "text-warning"
                   : "text-muted-foreground group-hover:text-primary",
@@ -1275,7 +1325,7 @@ export default function Workspace({
           <span
             className={cn(
               buttonVariants({ variant: "default" }),
-              "rounded-md font-bold px-4 text-[15px] select-none pointer-events-none shadow-sm hover:shadow-sm",
+              "rounded-sm font-bold px-4 text-[15.5px] tracking-tight select-none font-sans pointer-events-none shadow-sm hover:shadow-sm",
             )}
           >
             {subscriptionTier === "silver" && (
@@ -1284,7 +1334,7 @@ export default function Workspace({
                 <button
                   type="button"
                   onClick={handleUpgradeClick}
-                  className="underline underline-offset-2 pointer-events-auto cursor-pointer transition-colors"
+                  className="underline underline-offset-2 pointer-events-auto cursor-pointer transition-colors tracking-wider font-heading"
                 >
                   Upgrade
                 </button>
@@ -1304,7 +1354,7 @@ export default function Workspace({
                 <button
                   type="button"
                   onClick={handleUpgradeClick}
-                  className="underline underline-offset-2 pointer-events-auto cursor-pointer transition-colors"
+                  className="underline underline-offset-2 pointer-events-auto cursor-pointer transition-colors tracking-wider font-heading"
                 >
                   Upgrade
                 </button>
@@ -1320,7 +1370,7 @@ export default function Workspace({
                 onClick={() =>
                   window.dispatchEvent(new CustomEvent("toggle-shortcuts"))
                 }
-                className="w-9 h-9 p-0 text-muted-foreground hover:text-primary hover:bg-primary/5 hover:border-primary/20 dark:hover:bg-primary/10 dark:hover:border-primary/30 border border-border/80 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-sm hover:shadow-neo shrink-0"
+                className="w-9 h-9 p-0 text-muted-foreground hover:text-primary hover:bg-muted/10 hover:border-primary/20 dark:hover:bg-primary/10 dark:hover:border-primary/30 border border-border/80 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-sm hover:shadow-neo shrink-0"
               >
                 <CircleHelp className="w-4.5 h-4.5" />
               </Button>
@@ -1331,7 +1381,7 @@ export default function Workspace({
 
             {/* Theme Toggle Button */}
             <div className="relative group/tooltip">
-              <ThemeToggle className="w-9 h-9 p-0 text-muted-foreground hover:text-warning hover:bg-warning/5 hover:border-warning/20 dark:hover:text-warning dark:hover:bg-warning/10 dark:hover:border-warning/30 border border-border/80 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-sm hover:shadow-neo shrink-0 bg-transparent" />
+              <ThemeToggle className="w-9 h-9 p-0 text-muted-foreground hover:text-warning bg-transparent dark:bg-transparent hover:bg-muted/10 hover:border-warning/20 dark:border-border/80 dark:hover:text-warning dark:hover:bg-warning/10 dark:hover:border-warning/30 border border-border/80 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-sm hover:shadow-neo shrink-0" />
               <div className="absolute top-full right-0 mt-2 px-2.5 py-1 bg-surface-3 text-foreground text-xs font-semibold rounded-lg shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-250 whitespace-nowrap z-50 pointer-events-none border border-border/40">
                 Toggle Theme
               </div>

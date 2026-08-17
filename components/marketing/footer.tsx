@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Sparkles, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Github } from "@lobehub/icons";
+import Logo from "@/components/ui/logo";
 
 function LinkedinIcon(props: React.ComponentProps<"svg">) {
   return (
@@ -49,13 +50,8 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-12">
           {/* Logo & Pitch */}
           <div className="col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-                <Sparkles className="w-4.5 h-4.5 text-primary" />
-              </div>
-              <span className="font-extrabold text-base text-foreground">
-                MakeMeSound
-              </span>
+            <Link href="/" className="flex items-center">
+              <Logo className="h-8 w-auto" />
             </Link>
             <p className="text-sm font-medium text-muted-foreground max-w-xs leading-relaxed">
               Transform your raw drafts, scripts, or messages into any voice,

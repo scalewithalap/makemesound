@@ -103,7 +103,7 @@ export default function EmailPreferencesModal({
             <Settings className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-serif font-bold text-zinc-900">
+            <h3 className="text-base font-heading font-bold text-zinc-900">
               Email Preferences
             </h3>
             <p className="text-zinc-400 text-xs">

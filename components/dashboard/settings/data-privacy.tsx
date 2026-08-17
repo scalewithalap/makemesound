@@ -172,7 +172,7 @@ export default function DataPrivacySection() {
                     className="text-[10px] font-black uppercase tracking-wider text-foreground block"
                   >
                     Type{" "}
-                    <span className="text-rose-600 font-monoSelect bg-rose-50 px-1 border border-rose-200">
+                    <span className="text-rose-600 font-sansSelect bg-rose-50 px-1 border border-rose-200">
                       DELETE MY ACCOUNT
                     </span>{" "}
                     to confirm:

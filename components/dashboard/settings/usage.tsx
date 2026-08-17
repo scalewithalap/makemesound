@@ -165,7 +165,7 @@ export default function UsageBillingSection({
             <div className="space-y-1.5">
               <div className="flex justify-between items-baseline text-xs font-black uppercase text-foreground">
                 <span>Daily Transformations</span>
-                <span className="font-mono text-sm">
+                <span className="font-sans text-sm">
                   {isInfinite ? "Unlimited" : `${dailyUsed} / ${dailyLimit}`}
                 </span>
               </div>
@@ -242,7 +242,7 @@ export default function UsageBillingSection({
               <span className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-0.5">
                 Current Streak
               </span>
-              <span className="text-lg font-black text-foreground font-mono">
+              <span className="text-lg font-black text-foreground font-sans">
                 🔥 {streakData.currentStreak}d
               </span>
             </div>
@@ -250,7 +250,7 @@ export default function UsageBillingSection({
               <span className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-0.5">
                 Longest Streak
               </span>
-              <span className="text-lg font-black text-foreground font-mono">
+              <span className="text-lg font-black text-foreground font-sans">
                 🏆 {streakData.longestStreak}d
               </span>
             </div>
@@ -258,7 +258,7 @@ export default function UsageBillingSection({
               <span className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-0.5">
                 Streak Freezes
               </span>
-              <span className="text-lg font-black text-foreground font-mono flex items-center justify-center gap-1.5">
+              <span className="text-lg font-black text-foreground font-sans flex items-center justify-center gap-1.5">
                 <ShieldAlert className="w-4 h-4 text-indigo-500" />
                 {streakData.freezeCount}/{streakData.maxFreezes}
               </span>
@@ -267,7 +267,7 @@ export default function UsageBillingSection({
               <span className="text-[9px] font-black text-muted-foreground uppercase tracking-wider block mb-0.5">
                 Total Active Days
               </span>
-              <span className="text-lg font-black text-foreground font-mono">
+              <span className="text-lg font-black text-foreground font-sans">
                 <Award className="w-4.5 h-4.5 text-violet-650 inline mr-1" />
                 {streakData.totalActiveDays}d
               </span>
@@ -278,13 +278,13 @@ export default function UsageBillingSection({
             <div className="bg-muted/30 border border-border/40 p-3 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
               <div className="text-[11px] font-bold text-muted-foreground">
                 Transformations this week (rolling 7d):{" "}
-                <span className="text-foreground font-black font-mono">
+                <span className="text-foreground font-black font-sans">
                   {streakData.transformationsThisWeek}
                 </span>
               </div>
               <div className="text-[11px] font-bold text-muted-foreground">
                 Daily transformation average:{" "}
-                <span className="text-foreground font-black font-mono">
+                <span className="text-foreground font-black font-sans">
                   {streakData.avgTransformationsPerDay}/day
                 </span>
               </div>

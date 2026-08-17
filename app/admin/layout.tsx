@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createServer } from "@/lib/db/supabase";
-import { Sparkles, Users, Activity, BarChart2, ArrowLeft } from "lucide-react";
+import { Users, Activity, BarChart2, ArrowLeft } from "lucide-react";
+import Logo from "@/components/ui/logo";
 
 export default async function AdminLayout({
   children,
@@ -33,8 +34,8 @@ export default async function AdminLayout({
     <div className="flex flex-col md:flex-row min-h-screen bg-[#09090b] text-zinc-100 font-sans antialiased selection:bg-violet-500/30">
       {/* Background ambient light */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-violet-950/15 blur-[120px]" />
-        <div className="absolute bottom-0 right-1/4 translate-x-1/2 w-[600px] h-[600px] rounded-full bg-indigo-950/15 blur-[120px]" />
+        <div className="absolute top-0 left-1/4 -translate-x-1/2 w-150 h-150 rounded-full bg-violet-950/15 blur-[120px]" />
+        <div className="absolute bottom-0 right-1/4 translate-x-1/2 w-150 h-150 rounded-full bg-indigo-950/15 blur-[120px]" />
       </div>
 
       {/* Admin Sidebar */}
@@ -42,18 +43,11 @@ export default async function AdminLayout({
         <div className="flex flex-col flex-1 min-h-0">
           {/* Brand Header */}
           <div className="p-5 flex items-center justify-between border-b border-zinc-900/60">
-            <Link href="/admin" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-violet-650 to-indigo-650 flex items-center justify-center shadow-lg shadow-violet-500/10">
-                <Sparkles className="w-4 h-4 text-white animate-pulse" />
-              </div>
-              <div>
-                <span className="font-bold text-sm text-white block leading-none">
-                  {process.env.NEXT_PUBLIC_APP_NAME}
-                </span>
-                <span className="text-[9px] font-bold text-violet-400 uppercase tracking-widest mt-1 block">
-                  Admin Portal
-                </span>
-              </div>
+            <Link href="/admin" className="flex items-center gap-2.5">
+              <Logo theme="dark" className="h-7 w-auto" />
+              <span className="text-[9px] font-bold text-violet-400 uppercase tracking-widest block border border-violet-500/20 px-1.5 py-0.5 rounded bg-violet-500/10">
+                Admin
+              </span>
             </Link>
           </div>
 

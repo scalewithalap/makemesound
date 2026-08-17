@@ -25,7 +25,12 @@ export async function GET() {
           raw_text,
           polite_text,
           tone_setting,
-          created_at
+          created_at,
+          conversation_id,
+          conversations (
+            id,
+            title
+          )
         )
       `)
       .order("created_at", { ascending: false });
@@ -35,7 +40,11 @@ export async function GET() {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    return NextResponse.json(favorites);
+    return NextResponse.json(favorites, {
+      headers: {
+        "Cache-Control": "private, no-cache, must-revalidate",
+      },
+    });
   } catch (err) {
     console.error("Favorites GET error:", err);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
@@ -53,20 +62,48 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { messageId, note, shareSlug } = await request.json();
+    const { messageId, conversationId, note, shareSlug } = await request.json();
 
-    if (!messageId) {
+    let targetMessageId = messageId;
+    if (!targetMessageId && conversationId) {
+      const { data: msg } = await supabase
+        .from("messages")
+        .select("id")
+        .eq("conversation_id", conversationId)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (msg) {
+        targetMessageId = msg.id;
+      }
+    }
+
+    if (!targetMessageId) {
       return NextResponse.json(
-        { error: "messageId parameter is required" },
+        { error: "messageId or valid conversationId parameter is required" },
         { status: 400 }
       );
     }
 
+    // Check if already favorited in the database to prevent duplicate writes
+    const { data: existing } = await supabase
+      .from("favorites")
+      .select("id, message_id")
+      .eq("user_id", user.id)
+      .eq("message_id", targetMessageId)
+      .maybeSingle();
+
+    if (existing) {
+      return NextResponse.json({ ...existing, isNew: false });
+    }
+
+    // Only update/insert database when a new thread is set as fav
     const { data, error } = await supabase
       .from("favorites")
       .insert({
         user_id: user.id,
-        message_id: messageId,
+        message_id: targetMessageId,
         note: note || null,
       })
       .select()
@@ -78,12 +115,12 @@ export async function POST(request: Request) {
     }
 
     if (shareSlug) {
-      await trackEvent("share.imported", { messageId, shareSlug }, user.id);
+      await trackEvent("share.imported", { messageId: targetMessageId, shareSlug }, user.id);
     } else {
-      await trackEvent("favorite.created", { messageId }, user.id);
+      await trackEvent("favorite.created", { messageId: targetMessageId }, user.id);
     }
 
-    return NextResponse.json(data);
+    return NextResponse.json({ ...data, isNew: true });
   } catch (err) {
     console.error("Favorites POST error:", err);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
@@ -101,11 +138,11 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { favoriteId, messageId } = await request.json();
+    const { favoriteId, messageId, conversationId } = await request.json();
 
-    if (!favoriteId && !messageId) {
+    if (!favoriteId && !messageId && !conversationId) {
       return NextResponse.json(
-        { error: "Either favoriteId or messageId must be provided" },
+        { error: "Either favoriteId, messageId, or conversationId must be provided" },
         { status: 400 }
       );
     }
@@ -116,6 +153,17 @@ export async function DELETE(request: Request) {
       query = query.eq("id", favoriteId).eq("user_id", user.id);
     } else if (messageId) {
       query = query.eq("message_id", messageId).eq("user_id", user.id);
+    } else if (conversationId) {
+      const { data: msgs } = await supabase
+        .from("messages")
+        .select("id")
+        .eq("conversation_id", conversationId);
+      const msgIds = msgs?.map((m) => m.id) || [];
+      if (msgIds.length > 0) {
+        query = query.in("message_id", msgIds).eq("user_id", user.id);
+      } else {
+        return NextResponse.json({ success: true });
+      }
     }
 
     const { error } = await query;

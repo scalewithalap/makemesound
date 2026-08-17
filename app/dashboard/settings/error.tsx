@@ -29,10 +29,11 @@ export default function SettingsError({
             Failed to load settings
           </h2>
           <p className="text-sm text-muted-foreground font-semibold leading-relaxed">
-            There was a problem loading your settings. Please try again or return to the main dashboard.
+            There was a problem loading your settings. Please try again or
+            return to the main dashboard.
           </p>
           {error.digest && (
-            <p className="text-[10px] text-muted-foreground/60 font-mono mt-2">
+            <p className="text-[10px] text-muted-foreground/60 font-sans mt-2">
               Error ID: {error.digest}
             </p>
           )}
@@ -50,7 +51,7 @@ export default function SettingsError({
             href="/dashboard"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "w-full flex items-center justify-center gap-2 font-bold border-2 border-border shadow-neo"
+              "w-full flex items-center justify-center gap-2 font-bold border-2 border-border shadow-neo",
             )}
           >
             <Home className="w-4 h-4" />

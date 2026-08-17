@@ -323,7 +323,7 @@ export function WorkspaceInputForm({
         <Textarea
           required
           disabled={isStreaming || isPending || isRecording || isTranscribing}
-          placeholder="Type or paste content you want to transform or improve..."
+          placeholder="Dictate, type or paste content you want to improve..."
           value={rawText}
           onChange={(e) => setRawText(e.target.value)}
           onKeyDown={(e) => {
@@ -333,7 +333,7 @@ export function WorkspaceInputForm({
             }
           }}
           className={cn(
-            "w-full text-base md:text-lg bg-transparent dark:bg-transparent border-0 p-0 focus-visible:ring-0 focus-visible:border-transparent leading-tight text-foreground min-h-[75px] max-h-[200px] resize-none",
+            "w-full text-base md:text-lg bg-transparent dark:bg-transparent border-0 p-0 focus-visible:ring-0 focus-visible:border-transparent leading-tight text-foreground min-h-18.75 max-h-50 resize-none",
             textareaClassName,
           )}
         />
@@ -406,7 +406,7 @@ export function WorkspaceInputForm({
             </button>
 
             {isOpen && (
-              <div className="absolute bottom-full mb-2 right-0 min-w-[220px] bg-background backdrop-blur-xl border border-border shadow-lg shadow-primary/5 rounded-lg p-1.5 pt-2.5 z-50 animate-in fade-in zoom-in-95 duration-200 select-none">
+              <div className="absolute bottom-full mb-2 right-0 min-w-55 bg-background backdrop-blur-xl border border-border shadow-lg shadow-primary/5 rounded-lg p-1.5 pt-2.5 z-50 animate-in fade-in zoom-in-95 duration-200 select-none">
                 <div className="text-xs text-muted-foreground/80 font-medium px-2.5 pb-1">
                   Select Tone Style
                 </div>
@@ -440,13 +440,11 @@ export function WorkspaceInputForm({
             )}
           </div>
 
-
-
           {/* Press to Record Button (only when Send button is showing, i.e., rawText.trim() is true) */}
           {rawText.trim().length > 0 && (
             <div className="flex items-center gap-1.5">
               {isRecording && recordingMode === "append" && (
-                <span className="text-xs font-mono font-bold text-rose-500 animate-pulse shrink-0 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
+                <span className="text-xs font-sans font-bold text-rose-500 animate-pulse shrink-0 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
                   {formatTime(elapsedSeconds)}
                 </span>
               )}
@@ -498,7 +496,7 @@ export function WorkspaceInputForm({
           {/* Primary submit / voice mode button */}
           <div className="flex items-center gap-1.5">
             {isRecording && recordingMode === "dictate" && (
-              <span className="text-xs font-mono font-bold text-rose-500 animate-pulse shrink-0 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
+              <span className="text-xs font-sans font-bold text-rose-500 animate-pulse shrink-0 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
                 {formatTime(elapsedSeconds)}
               </span>
             )}

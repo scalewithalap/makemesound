@@ -61,7 +61,7 @@ export default async function AdminUsersPage() {
       <div className="space-y-10">
         {/* Title */}
         <div>
-          <h1 className="text-3xl font-serif font-bold text-white">
+          <h1 className="text-3xl font-heading font-bold text-white">
             Users Directory
           </h1>
           <p className="text-zinc-400 text-xs mt-1">

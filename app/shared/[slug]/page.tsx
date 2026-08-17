@@ -5,6 +5,7 @@ import { Sparkles, ArrowRight } from "lucide-react";
 import ImportButton from "@/components/share/import-button";
 import { trackEvent } from "@/lib/analytics";
 import { TONE_PRESETS } from "@/lib/config/tones";
+import Logo from "@/components/ui/logo";
 
 interface SharedPageProps {
   params: Promise<{ slug: string }>;
@@ -17,7 +18,7 @@ const TONE_NAMES: Record<string, string> = TONE_PRESETS.reduce(
     });
     return acc;
   },
-  {} as Record<string, string>
+  {} as Record<string, string>,
 );
 
 function getToneLabel(tone: string) {
@@ -106,17 +107,20 @@ export default async function SharedOutputPage({ params }: SharedPageProps) {
 
   const msg = typedShare.messages;
 
-  // Increment view count in the background using admin client (bypasses RLS write restriction)
+  // Increment view count in the background using admin client
   try {
     const adminClient = createAdmin();
     await adminClient
       .from("shared_outputs")
       .update({ view_count: (typedShare.view_count || 0) + 1 })
       .eq("id", typedShare.id);
-
     await trackEvent(
       "share.viewed",
-      { slug, messageId: typedShare.message_id },
+      {
+        share_id: typedShare.id,
+        tone: msg.tone_setting,
+        views_count: (typedShare.view_count || 0) + 1,
+      },
       user?.id || null,
     );
   } catch (err) {
@@ -127,19 +131,14 @@ export default async function SharedOutputPage({ params }: SharedPageProps) {
     <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col justify-between selection:bg-violet-500/30">
       {/* Background glow effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-violet-950/15 blur-[120px]" />
-        <div className="absolute bottom-0 right-1/4 translate-x-1/2 w-[500px] h-[500px] rounded-full bg-indigo-950/15 blur-[120px]" />
+        <div className="absolute top-0 left-1/4 -translate-x-1/2 w-125 h-125 rounded-full bg-violet-950/15 blur-[120px]" />
+        <div className="absolute bottom-0 right-1/4 translate-x-1/2 w-125 h-125 rounded-full bg-indigo-950/15 blur-[120px]" />
       </div>
 
       {/* Header */}
       <header className="relative z-10 border-b border-zinc-900/60 bg-zinc-950/45 backdrop-blur-md px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-violet-650 to-indigo-650 flex items-center justify-center shadow-lg shadow-violet-500/10">
-            <Sparkles className="w-4 h-4 text-white animate-pulse" />
-          </div>
-          <span className="font-bold text-sm text-white font-sans">
-            {process.env.NEXT_PUBLIC_APP_NAME}
-          </span>
+        <Link href="/" className="flex items-center">
+          <Logo theme="dark" className="h-8 w-auto" />
         </Link>
 
         {isLoggedIn ? (
@@ -167,7 +166,7 @@ export default async function SharedOutputPage({ params }: SharedPageProps) {
           <span className="px-3 py-1 bg-violet-950/50 border border-violet-800/40 rounded-full text-violet-300 text-[10px] font-bold uppercase tracking-wider shadow-inner">
             Public Transformation Share
           </span>
-          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-white leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-heading font-bold text-white leading-tight">
             Polished to Perfection
           </h1>
           <p className="text-zinc-400 text-xs sm:text-sm max-w-lg mx-auto">
@@ -235,7 +234,7 @@ export default async function SharedOutputPage({ params }: SharedPageProps) {
         {/* CTA Banner */}
         <div className="mt-16 bg-linear-to-tr from-zinc-950 to-zinc-900/80 border border-zinc-800/80 rounded-3xl p-8 text-center space-y-5 relative overflow-hidden">
           <div className="space-y-2 relative z-10">
-            <h2 className="text-lg font-serif font-bold text-white">
+            <h2 className="text-lg font-heading font-bold text-white">
               Transform your own raw communications
             </h2>
             <p className="text-zinc-400 text-xs max-w-md mx-auto leading-relaxed">

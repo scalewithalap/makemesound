@@ -162,7 +162,7 @@ export default function AnalyticsClient({
                     className="hover:bg-zinc-900/30 transition-colors"
                   >
                     {/* Timestamp */}
-                    <td className="p-4 sm:p-5 text-zinc-400 font-mono text-[11px] whitespace-nowrap">
+                    <td className="p-4 sm:p-5 text-zinc-400 font-sans text-[11px] whitespace-nowrap">
                       <div className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-zinc-650" />
                         {formatDate(e.createdAt)}
@@ -172,7 +172,7 @@ export default function AnalyticsClient({
                     {/* Event Type Badge */}
                     <td className="p-4 sm:p-5 font-bold">
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] uppercase font-mono tracking-wider border ${
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] uppercase font-sans tracking-wider border ${
                           e.eventType.startsWith("transformation.")
                             ? "bg-violet-950/30 border-violet-900/30 text-violet-400"
                             : e.eventType.startsWith("upgrade.")
@@ -204,12 +204,12 @@ export default function AnalyticsClient({
                     </td>
 
                     {/* Session ID */}
-                    <td className="p-4 sm:p-5 text-zinc-500 font-mono text-[10px] truncate max-w-[120px]">
+                    <td className="p-4 sm:p-5 text-zinc-500 font-sans text-[10px] truncate max-w-[120px]">
                       {e.sessionId || "none"}
                     </td>
 
                     {/* Event Data Preview */}
-                    <td className="p-4 sm:p-5 max-w-xs truncate text-zinc-400 font-mono text-[10px]">
+                    <td className="p-4 sm:p-5 max-w-xs truncate text-zinc-400 font-sans text-[10px]">
                       {JSON.stringify(e.eventData)}
                     </td>
 
@@ -254,10 +254,10 @@ export default function AnalyticsClient({
           <div className="relative w-full max-w-2xl overflow-hidden bg-zinc-950 border border-zinc-800 shadow-2xl rounded-3xl p-6 sm:p-8 flex flex-col max-h-[85vh] transform scale-100 transition-all duration-300 ease-out animate-scale-up">
             {/* Header */}
             <div className="mb-5 space-y-1">
-              <span className="px-2.5 py-0.5 rounded-full text-[9px] uppercase font-mono tracking-wider bg-violet-950/30 border border-violet-900/30 text-violet-400">
+              <span className="px-2.5 py-0.5 rounded-full text-[9px] uppercase font-sans tracking-wider bg-violet-950/30 border border-violet-900/30 text-violet-400">
                 {viewingData.eventType}
               </span>
-              <h3 className="text-base font-bold text-white font-mono mt-1">
+              <h3 className="text-base font-bold text-white font-sans mt-1">
                 Event ID: {viewingData.id}
               </h3>
               <p className="text-[10px] text-zinc-550">
@@ -266,7 +266,7 @@ export default function AnalyticsClient({
             </div>
 
             {/* JSON Viewer */}
-            <div className="flex-1 overflow-y-auto bg-black/60 border border-zinc-900 rounded-2xl p-4 font-mono text-[11px] text-violet-300 leading-relaxed max-h-[400px]">
+            <div className="flex-1 overflow-y-auto bg-black/60 border border-zinc-900 rounded-2xl p-4 font-sans text-[11px] text-violet-300 leading-relaxed max-h-[400px]">
               <pre className="whitespace-pre-wrap">
                 {JSON.stringify(viewingData.eventData, null, 2)}
               </pre>

@@ -78,7 +78,12 @@ export default function UpgradeModal({
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-xl p-6 bg-card border-2 border-border shadow-neo-lg rounded-xl">
         <DialogHeader className="items-center text-center">
-          <div className={cn("mb-2 p-3 border-2 rounded-xl shadow-neo w-fit", info.iconContainer)}>
+          <div
+            className={cn(
+              "mb-2 p-3 border-2 rounded-xl shadow-neo w-fit",
+              info.iconContainer,
+            )}
+          >
             {info.icon}
           </div>
           <DialogTitle className="text-xl font-black text-foreground">
@@ -98,7 +103,7 @@ export default function UpgradeModal({
             {/* Free Tier */}
             <div className="flex items-center justify-between text-xs border-b border-border/10 pb-2">
               <span className="font-bold text-foreground">Free</span>
-              <span className="text-muted-foreground font-mono text-[10px] font-semibold">
+              <span className="text-muted-foreground font-sans text-[10px] font-semibold">
                 3 trans/day · 500 chars · 3/min
               </span>
             </div>
@@ -108,14 +113,14 @@ export default function UpgradeModal({
                 Silver{" "}
                 <Sparkles className="w-3 h-3 fill-primary text-primary" />
               </span>
-              <span className="text-primary font-mono text-[10px]">
+              <span className="text-primary font-sans text-[10px]">
                 30 trans/day · 2,000 chars · 10/min
               </span>
             </div>
             {/* Gold Tier */}
             <div className="flex items-center justify-between text-xs pb-1 font-bold">
               <span className="text-accent">Gold</span>
-              <span className="text-accent font-mono text-[10px]">
+              <span className="text-accent font-sans text-[10px]">
                 Unlimited · 10,000 chars · 30/min
               </span>
             </div>

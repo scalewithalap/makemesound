@@ -1,8 +1,25 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { Bell, Check, X, ShieldAlert, Zap, Calendar, Inbox } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import {
+  Bell,
+  X,
+  ShieldAlert,
+  Zap,
+  Calendar,
+  Inbox,
+  Trash2,
+  CheckCheck,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 export interface NotificationItem {
   id: string;
@@ -13,14 +30,15 @@ export interface NotificationItem {
 }
 
 export default function NotificationBell({
-  alignDirection = "down",
+  className,
 }: {
   alignDirection?: "down" | "up";
+  className?: string;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [filter, setFilter] = useState<"all" | "unread">("all");
   const [now, setNow] = useState<number>(0);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Load from localStorage on mount
   useEffect(() => {
@@ -39,7 +57,9 @@ export default function NotificationBell({
 
     // Listen for custom dispatch to push new notifications
     const handleNewNotification = (e: Event) => {
-      const customEvent = e as CustomEvent<Omit<NotificationItem, "id" | "timestamp" | "read">>;
+      const customEvent = e as CustomEvent<
+        Omit<NotificationItem, "id" | "timestamp" | "read">
+      >;
       const details = customEvent.detail;
       if (!details) return;
 
@@ -52,22 +72,13 @@ export default function NotificationBell({
       };
 
       setNotifications((prev) => {
-        const updated = [newItem, ...prev].slice(0, 20); // Keep max 20 notifications
+        const updated = [newItem, ...prev].slice(0, 30);
         localStorage.setItem("mms_notifications", JSON.stringify(updated));
         return updated;
       });
     };
 
     window.addEventListener("push-notification", handleNewNotification);
-    
-    // Check click outside
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
 
     setNow(Date.now());
     const interval = setInterval(() => {
@@ -76,15 +87,24 @@ export default function NotificationBell({
 
     return () => {
       window.removeEventListener("push-notification", handleNewNotification);
-      document.removeEventListener("mousedown", handleClickOutside);
       clearInterval(interval);
     };
   }, []);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
+  const displayedNotifications =
+    filter === "unread" ? notifications.filter((n) => !n.read) : notifications;
 
   const markAllAsRead = () => {
     const updated = notifications.map((n) => ({ ...n, read: true }));
+    setNotifications(updated);
+    localStorage.setItem("mms_notifications", JSON.stringify(updated));
+  };
+
+  const markAsRead = (id: string) => {
+    const updated = notifications.map((n) =>
+      n.id === id ? { ...n, read: true } : n,
+    );
     setNotifications(updated);
     localStorage.setItem("mms_notifications", JSON.stringify(updated));
   };
@@ -94,6 +114,11 @@ export default function NotificationBell({
     const updated = notifications.filter((n) => n.id !== id);
     setNotifications(updated);
     localStorage.setItem("mms_notifications", JSON.stringify(updated));
+  };
+
+  const clearAllNotifications = () => {
+    setNotifications([]);
+    localStorage.removeItem("mms_notifications");
   };
 
   const formatTime = (isoString: string) => {
@@ -113,100 +138,194 @@ export default function NotificationBell({
   const getIcon = (type: NotificationItem["type"]) => {
     switch (type) {
       case "limit":
-        return <ShieldAlert className="w-4 h-4 text-rose-500" />;
+        return <ShieldAlert className="w-4.5 h-4.5 text-rose-500" />;
       case "streak":
-        return <Zap className="w-4 h-4 text-amber-500 fill-amber-500" />;
+        return <Zap className="w-4.5 h-4.5 text-amber-500 fill-amber-500" />;
       case "billing":
-        return <Calendar className="w-4 h-4 text-violet-650" />;
+        return <Calendar className="w-4.5 h-4.5 text-primary" />;
       default:
-        return <Bell className="w-4 h-4 text-indigo-500" />;
+        return <Bell className="w-4.5 h-4.5 text-indigo-500" />;
     }
   };
 
   return (
-    <div className="relative" ref={dropdownRef}>
-      {/* Bell Button */}
+    <>
+      {/* Bell Trigger Button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => setIsOpen(true)}
         className={cn(
-          "p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted/75 rounded-md shrink-0 transition-colors cursor-pointer relative",
-          isOpen && "text-foreground bg-muted/75"
+          "p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-md shrink-0 transition-colors cursor-pointer relative size-8 flex items-center justify-center",
+          isOpen && "text-foreground bg-muted",
+          className,
         )}
         title="Notifications"
         type="button"
       >
-        <Bell className="w-4 h-4" />
+        <Bell className="size-4" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1.5 w-2 h-2 bg-rose-500 rounded-full border border-card" />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-card shadow-xs" />
         )}
       </button>
 
-      {/* Dropdown Panel */}
-      {isOpen && (
-        <div className={cn(
-          "absolute right-0 w-76 bg-white border-2 border-border shadow-neo rounded-xl overflow-hidden z-40 select-none animate-scale-up text-foreground",
-          alignDirection === "up" ? "bottom-full mb-2.5" : "mt-2.5"
-        )}>
+      {/* Large Beautiful Notifications Modal */}
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <DialogContent className="sm:max-w-2xl md:max-w-3xl p-0 overflow-hidden bg-card border-2 border-border shadow-neo-lg rounded-xl select-none">
           {/* Header */}
-          <div className="flex items-center justify-between p-3.5 border-b-2 border-border bg-card">
-            <h4 className="text-xs font-black text-foreground">
-              Notifications
-            </h4>
-            {unreadCount > 0 && (
-              <button
-                onClick={markAllAsRead}
-                className="text-[9px] text-violet-650 hover:text-violet-750 font-black uppercase tracking-wider flex items-center gap-0.5 cursor-pointer"
-              >
-                <Check className="w-3 h-3" />
-                Read all
-              </button>
-            )}
+          <div className="p-6 pb-4 border-b border-border bg-card">
+            <DialogHeader className="gap-1 text-left">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 bg-primary/10 border border-primary/20 rounded-xl text-primary shadow-xs">
+                  <Bell className="w-5 h-5" />
+                </div>
+                <div className="flex-col flex gap-0.5 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <DialogTitle className="text-lg font-bold text-foreground leading-none">
+                      Notifications Hub
+                    </DialogTitle>
+                    {unreadCount > 0 && (
+                      <span className="px-2 py-0.5 text-[10px] font-extrabold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-full">
+                        {unreadCount} new
+                      </span>
+                    )}
+                  </div>
+                  <DialogDescription className="text-sm text-muted-foreground font-normal mt-0.5 leading-none">
+                    Stay updated on your daily usage, streak milestones, and
+                    account alerts.
+                  </DialogDescription>
+                </div>
+              </div>
+            </DialogHeader>
+
+            {/* Filter & Actions Bar */}
+            <div className="flex items-center justify-between mt-4 pt-3 border-t border-border/40">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setFilter("all")}
+                  className={cn(
+                    "px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer",
+                    filter === "all"
+                      ? "bg-primary text-primary-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted",
+                  )}
+                >
+                  All ({notifications.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFilter("unread")}
+                  className={cn(
+                    "px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1",
+                    filter === "unread"
+                      ? "bg-primary text-primary-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted",
+                  )}
+                >
+                  Unread
+                  {unreadCount > 0 && (
+                    <span className="size-1.5 rounded-full bg-rose-500" />
+                  )}
+                </button>
+              </div>
+
+              {notifications.length > 0 && (
+                <div className="flex items-center gap-2">
+                  {unreadCount > 0 && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={markAllAsRead}
+                      className="text-xs font-bold h-7 px-2.5 text-muted-foreground hover:text-foreground flex items-center gap-1.5"
+                    >
+                      <CheckCheck className="w-3.5 h-3.5" />
+                      Mark all read
+                    </Button>
+                  )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={clearAllNotifications}
+                    className="text-xs font-bold h-7 px-2 text-muted-foreground hover:text-destructive flex items-center gap-1"
+                    title="Clear all notifications"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </Button>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* List Content */}
-          <div className="max-h-60 overflow-y-auto divide-y border-b border-border/5">
-            {notifications.length > 0 ? (
-              notifications.map((item) => (
+          <div className="overflow-y-auto divide-y divide-border/40 p-3.5">
+            {displayedNotifications.length > 0 ? (
+              displayedNotifications.map((item) => (
                 <div
                   key={item.id}
+                  onClick={() => !item.read && markAsRead(item.id)}
                   className={cn(
-                    "flex items-start gap-3 p-3 transition-colors text-xs font-bold leading-normal relative group",
-                    !item.read ? "bg-violet-50/25 hover:bg-violet-50/40" : "bg-white hover:bg-neutral-50/50"
+                    "flex items-start gap-4 p-4 rounded-xl transition-all text-xs relative group cursor-pointer",
+                    !item.read
+                      ? "bg-primary/5 hover:bg-primary/10 border border-primary/15 font-semibold"
+                      : "hover:bg-muted/60 text-muted-foreground",
                   )}
                 >
-                  <div className="p-1.5 border border-border/20 rounded-lg bg-card mt-0.5 shadow-3xs shrink-0">
+                  {/* Type Icon */}
+                  <div className="p-2 border border-border rounded-xl bg-card shadow-xs shrink-0 mt-0.5">
                     {getIcon(item.type)}
                   </div>
-                  <div className="flex-1 pr-4">
-                    <p className={cn("text-zinc-700 leading-normal", !item.read && "text-zinc-950 font-extrabold")}>
+
+                  {/* Message & Meta */}
+                  <div className="flex-1 pr-6 min-w-0">
+                    <p
+                      className={cn(
+                        "leading-relaxed text-xs",
+                        !item.read
+                          ? "text-foreground font-semibold"
+                          : "text-foreground/80 font-normal",
+                      )}
+                    >
                       {item.message}
                     </p>
-                    <span className="text-[9px] text-muted-foreground font-semibold font-mono block mt-1">
-                      {formatTime(item.timestamp)}
-                    </span>
+                    <div className="flex items-center gap-2 mt-1.5">
+                      <span className="text-[10px] text-muted-foreground/80 font-medium font-sans">
+                        {formatTime(item.timestamp)}
+                      </span>
+                      {!item.read && (
+                        <span className="size-1.5 rounded-full bg-primary" />
+                      )}
+                    </div>
                   </div>
 
-                  {/* Delete individual */}
+                  {/* Delete button */}
                   <button
                     onClick={(e) => deleteNotification(item.id, e)}
-                    className="absolute right-2 top-3.5 p-1 text-muted-foreground hover:text-foreground hover:bg-neutral-100 rounded-md opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                    className="opacity-0 group-hover:opacity-100 p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg transition-all cursor-pointer shrink-0"
                     title="Dismiss"
                   >
-                    <X className="w-3 h-3" />
+                    <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ))
             ) : (
-              <div className="flex flex-col items-center justify-center py-10 px-4 text-center">
-                <Inbox className="w-8 h-8 text-muted-foreground/40 mb-2" />
-                <p className="text-muted-foreground text-[10px] font-bold uppercase tracking-wider">
-                  Your inbox is clean ✨
+              <div className="flex flex-col items-center justify-center pt-12 pb-24 px-4 text-center select-none">
+                <div className="w-12 h-12 rounded-2xl bg-muted/60 border border-border flex items-center justify-center text-muted-foreground/60 mb-3 shadow-xs">
+                  <Inbox className="w-6 h-6" />
+                </div>
+                <p className="text-foreground text-base font-bold leading-none">
+                  {filter === "unread"
+                    ? "No unread notifications!"
+                    : "Your inbox is sparkling clean!"}
+                </p>
+                <p className="text-muted-foreground text-sm font-normal mt-1.25 leading-none">
+                  {filter === "unread"
+                    ? "Hurray! You're all caught up on your alerts."
+                    : "You'll see updates about your usage & streaks here."}
                 </p>
               </div>
             )}
           </div>
-        </div>
-      )}
-    </div>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

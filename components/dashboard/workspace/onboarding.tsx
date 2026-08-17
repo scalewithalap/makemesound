@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Sparkles, ArrowRight, User, BookA } from "lucide-react";
 import { useTheme } from "next-themes";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import Logo from "@/components/ui/logo";
+import { invalidateDictionaryCache } from "@/lib/cache/dictionary";
 
 /* ───────────────────────── Pre-baked Transformations ───────────────────────── */
 
@@ -109,6 +111,7 @@ export default function OnboardingWelcome({
         );
       }
 
+      invalidateDictionaryCache();
       // Refresh count on panel
       window.dispatchEvent(new CustomEvent("refresh-dictionary"));
     } catch (err) {
@@ -160,9 +163,9 @@ export default function OnboardingWelcome({
     <div className="fixed inset-0 z-50 flex flex-col min-h-screen overflow-y-auto select-none transition-colors duration-500 bg-[linear-gradient(145deg,#fbfaff_0%,#f5f3ff_40%,#faf5ff_70%,#fbfaff_100%)] dark:bg-[linear-gradient(145deg,#0a0a12_0%,#0f0b1a_40%,#110d1f_70%,#0a0a12_100%)]">
       {/* ── Ambient Glow Orbs ────────────────────────────── */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full transition-all duration-500 opacity-35 dark:opacity-20 bg-[radial-gradient(circle,rgba(139,92,246,0.2)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(139,92,246,0.4)_0%,transparent_70%)]" />
-        <div className="absolute bottom-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full transition-all duration-500 opacity-25 dark:opacity-15 bg-[radial-gradient(circle,rgba(99,102,241,0.15)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(99,102,241,0.35)_0%,transparent_70%)]" />
-        <div className="absolute top-[40%] right-[20%] w-[300px] h-[300px] rounded-full transition-all duration-500 opacity-20 dark:opacity-10 bg-[radial-gradient(circle,rgba(244,114,182,0.1)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(244,114,182,0.3)_0%,transparent_70%)]" />
+        <div className="absolute top-[-20%] left-[-10%] w-150 h-150 rounded-full transition-all duration-500 opacity-35 dark:opacity-20 bg-[radial-gradient(circle,rgba(139,92,246,0.2)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(139,92,246,0.4)_0%,transparent_70%)]" />
+        <div className="absolute bottom-[-10%] right-[-5%] w-125 h-125 rounded-full transition-all duration-500 opacity-25 dark:opacity-15 bg-[radial-gradient(circle,rgba(99,102,241,0.15)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(99,102,241,0.35)_0%,transparent_70%)]" />
+        <div className="absolute top-[40%] right-[20%] w-75 h-75 rounded-full transition-all duration-500 opacity-20 dark:opacity-10 bg-[radial-gradient(circle,rgba(244,114,182,0.1)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(244,114,182,0.3)_0%,transparent_70%)]" />
       </div>
 
       {/* ── Subtle Grid Pattern ──────────────────────────── */}
@@ -170,12 +173,8 @@ export default function OnboardingWelcome({
 
       {/* ── Top Bar: Logo + Theme Toggle + Skip ─────────────────────────── */}
       <div className="relative z-10 w-full px-6 mt-2 sm:px-10 py-4 flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-2.5">
-          <span
-            className={`font-heading font-bold text-sm transition-colors duration-500 text-slate-800 dark:text-white/90`}
-          >
-            Make Me Sound
-          </span>
+        <div className="flex items-center">
+          <Logo className="h-7 w-auto" />
         </div>
 
         <div className="flex items-center gap-4">
@@ -281,7 +280,7 @@ export default function OnboardingWelcome({
                 <div
                   ref={outputRef}
                   className={`
-                    w-full rounded-xl rounded-tl-xs px-4 py-3 min-h-[48px] flex items-center transition-all duration-500
+                    w-full rounded-xl rounded-tl-xs px-4 py-3 min-h-12 flex items-center transition-all duration-500
                     ${
                       selectedTone
                         ? theme === "dark"
@@ -305,7 +304,7 @@ export default function OnboardingWelcome({
                       {displayedText}
                       {isTyping && (
                         <span
-                          className={`inline-block w-[2px] h-[14px] ml-0.5 animate-pulse align-middle bg-violet-600 dark:bg-violet-400`}
+                          className={`inline-block w-0.5 h-3.5 ml-0.5 animate-pulse align-middle bg-violet-600 dark:bg-violet-400`}
                         />
                       )}
                     </p>

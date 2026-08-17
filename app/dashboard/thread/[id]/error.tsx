@@ -36,7 +36,7 @@ export default function ConversationError({
             issue.
           </p>
           {error.digest && (
-            <p className="text-[10px] text-muted-foreground/60 font-mono mt-2">
+            <p className="text-[10px] text-muted-foreground/60 font-sans mt-2">
               Error ID: {error.digest}
             </p>
           )}

@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@supabase/ssr";
-import { Lock, Sparkles, Loader2, CheckCircle } from "lucide-react";
+import { Lock, Loader2, CheckCircle } from "lucide-react";
+import Logo from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import PasswordStrength, {
@@ -100,13 +101,7 @@ export default function ResetPasswordPage() {
       <div className="relative w-full max-w-md bg-card border-2 border-border rounded-xl p-8 shadow-neo-lg transition-all duration-300">
         {/* Header */}
         <div className="flex flex-col items-center mb-8 text-center">
-          <div className="w-12 h-12 rounded-xl bg-primary border-2 border-border flex items-center justify-center shadow-neo mb-3">
-            {success ? (
-              <CheckCircle className="w-6 h-6 text-primary-foreground" />
-            ) : (
-              <Sparkles className="w-6 h-6 text-primary-foreground" />
-            )}
-          </div>
+          <Logo className="h-10 w-auto mb-3" />
           <h1 className="text-2xl font-black text-foreground">
             {success ? "Password Updated!" : "Set New Password"}
           </h1>

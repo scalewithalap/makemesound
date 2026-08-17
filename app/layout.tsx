@@ -1,18 +1,21 @@
-import type { Metadata } from "next";
-import { DM_Sans, Host_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, DM_Serif_Display } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Metadata } from "next";
 
-const sans = DM_Sans({
+const sans = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-sans",
+  weight: ["200", "300", "400", "500", "600", "700", "800"],
 });
 
-const heading = Host_Grotesk({
-  variable: "--font-heading",
+const heading = DM_Serif_Display({
   subsets: ["latin"],
+  variable: "--font-heading",
+  weight: ["400"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -44,7 +47,9 @@ export default function RootLayout({
           src="https://app.lemonsqueezy.com/js/lemon.js"
           strategy="afterInteractive"
         />
-        <script
+        <Script
+          id="lemonsqueezy-config"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `window.lemonSqueezyAffiliateConfig = { store: "${process.env.NEXT_PUBLIC_LEMONSQUEEZY_STORE_SLUG || ""}" };`,
           }}

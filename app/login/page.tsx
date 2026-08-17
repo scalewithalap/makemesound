@@ -15,6 +15,7 @@ import {
   MessageSquare,
   ArrowLeft,
 } from "lucide-react";
+import Logo from "@/components/ui/logo";
 
 function FacebookIcon(props: React.ComponentProps<"svg">) {
   return (
@@ -209,13 +210,8 @@ export default function LoginPage() {
         </div>
 
         {/* Brand Logo */}
-        <div className="relative z-20 flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-primary border border-primary/20 flex items-center justify-center shadow-md">
-            <Sparkles className="w-4.5 h-4.5 text-primary-foreground" />
-          </div>
-          <span className="font-extrabold text-base text-white">
-            MakeMeSound
-          </span>
+        <div className="relative z-20 flex items-center">
+          <Logo theme="dark" className="h-9 w-auto" priority />
         </div>
 
         {/* Value Prop Bullet Points */}
@@ -282,12 +278,7 @@ export default function LoginPage() {
         <div className="relative w-full max-w-md bg-card border border-border/40 rounded-2xl p-8 shadow-neo-lg transition-all duration-300">
           {/* Logo and Brand */}
           <div className="flex flex-col items-center mb-6 text-center">
-            <div className="w-12 h-12 rounded-xl bg-primary border border-primary/20 flex items-center justify-center shadow-neo mb-3 md:hidden">
-              <Sparkles className="w-6 h-6 text-primary-foreground" />
-            </div>
-            <h1 className="text-2xl font-black text-foreground">
-              {process.env.NEXT_PUBLIC_APP_NAME}
-            </h1>
+            <Logo className="h-10 w-auto mb-2" />
             <p className="text-xs font-semibold text-primary mt-1.5 bg-primary/5 px-2.5 py-1 rounded-full border border-primary/10">
               Join 12,000+ people who write with confidence
             </p>

@@ -2,9 +2,10 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Sparkles, Menu, X, ChevronRight } from "lucide-react";
+import { Menu, X, ChevronRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import Logo from "@/components/ui/logo";
 
 import type { User } from "@supabase/supabase-js";
 
@@ -23,15 +24,14 @@ export default function Navbar({ user }: NavbarProps) {
       const currentScrollY = window.scrollY;
       
       // Scrolled state
-      setIsScrolled(currentScrollY > 60);
+      setIsScrolled(currentScrollY > 20);
 
-      // Hide/Show on scroll direction
-      if (currentScrollY > lastScrollY.current && currentScrollY > 150) {
-        setIsVisible(false); // Scrolling down
+      // Scroll direction & visibility
+      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+        setIsVisible(false);
       } else {
-        setIsVisible(true); // Scrolling up
+        setIsVisible(true);
       }
-
       lastScrollY.current = currentScrollY;
     };
 
@@ -39,14 +39,12 @@ export default function Navbar({ user }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isCtaMorphed = !user && isScrolled;
-  const currentCtaLabel = user ? "Dashboard" : (isCtaMorphed ? "Get Started Free" : "Sign In");
-  const ctaVariant = user ? "outline" : (isCtaMorphed ? "default" : "outline");
   const ctaRoute = user ? "/dashboard" : "/login";
+  const currentCtaLabel = user ? "Go to Dashboard" : "Get Started";
+  const isCtaMorphed = isScrolled && !user;
+  const ctaVariant = isCtaMorphed ? "default" : "outline";
 
   const navigation = [
-    { name: "Features", href: "/#features" },
-    { name: "How It Works", href: "/#how-it-works" },
     { name: "Pricing", href: "/pricing" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
@@ -68,13 +66,8 @@ export default function Navbar({ user }: NavbarProps) {
         )}
       >
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
-            <Sparkles className="w-4.5 h-4.5 text-primary" />
-          </div>
-          <span className="font-extrabold text-base text-slate-800 dark:text-white">
-            MakeMeSound
-          </span>
+        <Link href="/" className="flex items-center group">
+          <Logo className="h-8 w-auto transition-transform duration-200 group-hover:scale-105" priority />
         </Link>
 
         {/* Desktop Nav */}

@@ -1,6 +1,7 @@
 import { createAdmin } from "@/lib/db/supabase";
-import { CheckCircle, AlertTriangle, ArrowRight, Sparkles } from "lucide-react";
+import { CheckCircle, AlertTriangle, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import Logo from "@/components/ui/logo";
 
 export const dynamic = "force-dynamic";
 
@@ -57,19 +58,14 @@ function renderSuccess() {
     <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col justify-between selection:bg-violet-500/30">
       {/* Background glow effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-violet-950/15 blur-[120px]" />
-        <div className="absolute bottom-0 right-1/4 translate-x-1/2 w-[500px] h-[500px] rounded-full bg-indigo-950/15 blur-[120px]" />
+        <div className="absolute top-0 left-1/4 -translate-x-1/2 w-125 h-125 rounded-full bg-violet-950/15 blur-[120px]" />
+        <div className="absolute bottom-0 right-1/4 translate-x-1/2 w-125 h-125 rounded-full bg-indigo-950/15 blur-[120px]" />
       </div>
 
       {/* Header */}
       <header className="relative z-10 px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-violet-650 to-indigo-650 flex items-center justify-center shadow-lg shadow-violet-500/10">
-            <Sparkles className="w-4 h-4 text-white animate-pulse" />
-          </div>
-          <span className="font-bold text-sm text-white font-sans">
-            {process.env.NEXT_PUBLIC_APP_NAME}
-          </span>
+        <Link href="/" className="flex items-center">
+          <Logo theme="dark" className="h-8 w-auto" />
         </Link>
       </header>
 
@@ -81,7 +77,7 @@ function renderSuccess() {
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-xl font-serif font-bold text-white">
+            <h1 className="text-xl font-heading font-bold text-white">
               Unsubscribed Successfully
             </h1>
             <p className="text-zinc-400 text-xs leading-relaxed">
@@ -117,13 +113,8 @@ function renderError(message: string) {
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col justify-between selection:bg-violet-500/30">
       <header className="relative z-10 px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-violet-650 to-indigo-650 flex items-center justify-center shadow-lg shadow-violet-500/10">
-            <Sparkles className="w-4 h-4 text-white" />
-          </div>
-          <span className="font-bold text-sm text-white font-sans">
-            {process.env.NEXT_PUBLIC_APP_NAME}
-          </span>
+        <Link href="/" className="flex items-center">
+          <Logo theme="dark" className="h-8 w-auto" />
         </Link>
       </header>
 
@@ -134,7 +125,7 @@ function renderError(message: string) {
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-xl font-serif font-bold text-white">
+            <h1 className="text-xl font-heading font-bold text-white">
               Request Failed
             </h1>
             <p className="text-zinc-400 text-xs leading-relaxed">{message}</p>

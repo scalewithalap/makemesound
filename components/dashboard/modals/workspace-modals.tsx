@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Sparkles, Loader2, BookA } from "lucide-react";
+import { invalidateDictionaryCache } from "@/lib/cache/dictionary";
 import {
   Dialog,
   DialogContent,
@@ -196,6 +197,7 @@ export function AddDictionaryModal({
       showToast(`"${word.trim()}" added to dictionary!`, "success");
 
       // Refresh dictionary entries in the tab and sync counts
+      invalidateDictionaryCache();
       window.dispatchEvent(new CustomEvent("refresh-dictionary"));
       window.dispatchEvent(new CustomEvent("refresh-dictionary-count"));
 
@@ -268,7 +270,7 @@ export function AddDictionaryModal({
               placeholder="Instructions (e.g., 'Do not translate, keep as brand name')"
               value={preservationNote}
               onChange={(e) => setPreservationNote(e.target.value)}
-              className="w-full min-h-[60px] resize-none text-xs"
+              className="w-full min-h-15 resize-none text-xs"
             />
           </div>
 

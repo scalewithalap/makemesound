@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { Sparkles, Home, ArrowRight } from "lucide-react";
+import { Home, ArrowRight } from "lucide-react";
+import Logo from "@/components/ui/logo";
 
 export const metadata = {
   title: `Page Not Found | ${process.env.NEXT_PUBLIC_APP_NAME}`,
@@ -13,20 +14,21 @@ export default function NotFound() {
       <div className="absolute top-1/6 left-1/10 w-24 h-24 bg-amber-400 border-2 border-border shadow-neo rounded-xl rotate-12 hidden md:block" />
       <div className="absolute bottom-1/5 right-1/8 w-32 h-16 bg-violet-300 border-2 border-border shadow-neo rounded-xl -rotate-6 hidden md:block" />
 
-      <div className="relative w-full max-w-md bg-white border-2 border-border rounded-2xl p-8 shadow-neo text-center space-y-6">
-        {/* Logo Icon */}
-        <div className="mx-auto w-16 h-16 rounded-2xl bg-primary border-2 border-border flex items-center justify-center shadow-neo">
-          <Sparkles className="w-8 h-8 text-primary-foreground" />
+      <div className="relative w-full max-w-md bg-card border-2 border-border rounded-2xl p-8 shadow-neo text-center space-y-6">
+        {/* Logo */}
+        <div className="flex justify-center">
+          <Logo className="h-12 w-auto" />
         </div>
 
         {/* Message */}
         <div className="space-y-2">
-          <span className="text-4xl font-black text-rose-500 font-mono block">404</span>
-          <h1 className="text-xl font-black text-foreground">
-            Page Not Found
-          </h1>
+          <span className="text-4xl font-black text-rose-500 font-sans block">
+            404
+          </span>
+          <h1 className="text-xl font-black text-foreground">Page Not Found</h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed max-w-xs mx-auto">
-            The page you&apos;re looking for doesn&apos;t exist, has been moved, or is under construction.
+            The page you&apos;re looking for doesn&apos;t exist, has been moved,
+            or is under construction.
           </p>
         </div>
 

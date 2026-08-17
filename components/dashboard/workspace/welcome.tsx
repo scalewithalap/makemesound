@@ -76,7 +76,9 @@ export function WorkspaceWelcome({
 
   const handleChipClick = (type: "work" | "flirt" | "linkedin") => {
     if (type === "work") {
-      setRawText("I told you three times already. Do your job so we can launch this.");
+      setRawText(
+        "I told you three times already. Do your job so we can launch this.",
+      );
       if (setParentTone) setParentTone("Polite");
       setToneSetting("polite_diplomatic");
     } else if (type === "flirt") {
@@ -102,24 +104,24 @@ export function WorkspaceWelcome({
             Welcome! Let's transform your first message.
           </h2>
           <p className="text-muted-foreground text-sm sm:text-base font-semibold mt-3 max-w-xl leading-relaxed">
-            Paste any text below, pick a tone, and see the magic happen. It takes 5 seconds.
+            Paste any text below, pick a tone, and see the magic happen. It
+            takes 5 seconds.
           </p>
         </div>
       ) : (
-        <div className="flex items-center gap-2 mb-6 animate-fade-in-up delay-75">
+        <div className="flex items-center gap-2 pb-6 mb-6 animate-fade-in-up delay-75">
           <span
-            className="text-3xl sm:text-4xl select-none leading-none shrink-0"
+            className="text-3xl sm:text-[40px] select-none leading-0 shrink-0 mt-1"
             role="img"
             aria-label="greeting emoji"
           >
             {emoji}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bold text-foreground select-none">
+          <h2 className="text-3xl sm:text-5xl font-bold text-foreground select-none leading-0">
             {greeting},{" "}
             <span className="underline underline-offset-3 decoration-primary">
-              {userName}
+              {userName}.
             </span>
-            .
           </h2>
         </div>
       )}

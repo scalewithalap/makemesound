@@ -1,15 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
+import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
-
-interface ViewTransitionDocument {
-  startViewTransition?: (callback: () => void | Promise<void>) => {
-    ready: Promise<void>;
-  };
-}
 
 interface ThemeToggleProps {
   className?: string;
@@ -18,6 +13,7 @@ interface ThemeToggleProps {
 export function ThemeToggle({ className }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -25,56 +21,81 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
 
   const theme = mounted ? resolvedTheme : "dark";
 
-  const handleToggle = (event: React.MouseEvent<HTMLButtonElement>) => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
+  const handleToggle = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      const nextTheme = theme === "dark" ? "light" : "dark";
 
-    // Fallback if browser doesn't support View Transitions or prefers reduced motion
-    const doc = document as unknown as ViewTransitionDocument;
-    if (
-      !doc.startViewTransition ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setTheme(nextTheme);
-      return;
-    }
+      // Fallback: no View Transitions support or reduced-motion preference
+      if (
+        !("startViewTransition" in document) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        setTheme(nextTheme);
+        return;
+      }
 
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
+      // Get the button center from the ref
+      const button = buttonRef.current;
+      const rect = button?.getBoundingClientRect();
 
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y),
-    );
+      let x: number;
+      let y: number;
 
-    const transition = doc.startViewTransition(() => {
-      setTheme(nextTheme);
-    });
+      if (rect && rect.width > 0) {
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      } else {
+        x = event.clientX || window.innerWidth / 2;
+        y = event.clientY || window.innerHeight / 2;
+      }
 
-    transition.ready.then(() => {
-      const clipPath = [
-        `circle(0px at ${x}px ${y}px)`,
-        `circle(${endRadius}px at ${x}px ${y}px)`,
-      ];
+      // Convert to percentages — this is critical for high-DPI (devicePixelRatio > 1)
+      // because the ::view-transition-new(root) snapshot is captured at device pixel
+      // resolution, but clip-path pixel values are interpreted in CSS pixels.
+      // Percentages are always relative to the element's own box, sidestepping the mismatch.
+      const xPercent = (x / window.innerWidth) * 100;
+      const yPercent = (y / window.innerHeight) * 100;
 
-      document.documentElement.animate(
-        {
-          clipPath: clipPath,
-        },
-        {
-          duration: 500,
-          easing: "ease-in-out",
-          pseudoElement: "::view-transition-new(root)",
-        },
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
       );
-    });
-  };
+
+      const transition = (
+        document as unknown as {
+          startViewTransition: (cb: () => void) => { ready: Promise<void> };
+        }
+      ).startViewTransition(() => {
+        flushSync(() => {
+          setTheme(nextTheme);
+        });
+      });
+
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${xPercent}% ${yPercent}%)`,
+              `circle(${endRadius}px at ${xPercent}% ${yPercent}%)`,
+            ],
+          },
+          {
+            duration: 500,
+            easing: "ease-in-out",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      });
+    },
+    [theme, setTheme],
+  );
 
   return (
     <button
+      ref={buttonRef}
       onClick={handleToggle}
       className={cn(
-        "p-2 rounded-full border transition-all duration-350 cursor-pointer hover:scale-105 active:scale-95 flex items-center justify-center bg-black/5 border-black/10 hover:bg-black/8 text-violet-600 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10 dark:text-warning",
+        "p-2 rounded-full border transition-all duration-350 cursor-pointer hover:scale-105 active:scale-95 flex items-center justify-center bg-black/5 border-black/10 hover:bg-black/8 text-violet-600 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10",
         className,
       )}
       aria-label="Toggle Theme"
