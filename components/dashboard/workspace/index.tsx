@@ -333,6 +333,10 @@ export default function Workspace({
 
   // Save active workspace tab to localStorage and document.cookie whenever it changes
   useEffect(() => {
+    if (workspaceTab !== "transform") {
+      setSelectedText("");
+      setTooltipPos(null);
+    }
     try {
       localStorage.setItem("mms_active_tab", workspaceTab);
       document.cookie = `mms_active_tab=${workspaceTab}; path=/; max-age=31536000; SameSite=Lax`;
@@ -371,6 +375,10 @@ export default function Workspace({
     setCurrentMaxChars(maxChars);
   }, [dailyUsed, dailyLimit, maxChars]);
 
+  // Track active tab in a ref for mount checks
+  const workspaceTabRef = useRef(workspaceTab);
+  workspaceTabRef.current = workspaceTab;
+
   // Draft auto-save: restore on mount (only for new transformation pages)
   const draftRestoredRef = useRef(false);
   useEffect(() => {
@@ -385,10 +393,12 @@ export default function Workspace({
           setRawText(draft.rawText);
           if (draft.toneSetting) setToneSetting(draft.toneSetting);
           if (draft.parentTone) setParentTone(draft.parentTone);
-          // Slight delay so the toast system is ready
-          setTimeout(() => {
-            showToast("Draft restored from your last session.", "info", 3000);
-          }, 500);
+          // Only show toast if user is currently on the transform tab
+          if (workspaceTabRef.current === "transform") {
+            setTimeout(() => {
+              showToast("Draft restored from your last session.", "info", 3000);
+            }, 500);
+          }
         }
       }
     } catch {
@@ -592,10 +602,24 @@ export default function Workspace({
   useEffect(() => {
     const handleSelection = () => {
       if (typeof window === "undefined") return;
+      if (showAddDictionaryModal || workspaceTab !== "transform") {
+        setSelectedText("");
+        setTooltipPos(null);
+        return;
+      }
+
       const activeEl = document.activeElement;
 
       if (activeEl && activeEl.tagName === "TEXTAREA") {
         const textarea = activeEl as HTMLTextAreaElement;
+        // Ignore selections inside dialogs or modals
+        if (
+          textarea.closest("[role='dialog']") ||
+          textarea.closest("[data-state]")
+        ) {
+          return;
+        }
+
         const text = textarea.value
           .substring(textarea.selectionStart, textarea.selectionEnd)
           .trim();
@@ -626,7 +650,7 @@ export default function Workspace({
     return () => {
       document.removeEventListener("selectionchange", handleSelection);
     };
-  }, []);
+  }, [showAddDictionaryModal, workspaceTab]);
 
   const handleQuickAddToDictionary = () => {
     // 1. Open the inline add dictionary modal
@@ -1499,8 +1523,8 @@ export default function Workspace({
       />
       {showConfetti && <Confetti />}
 
-      {/* Floating Quick-Add Tooltip */}
-      {tooltipPos && selectedText && (
+      {/* Floating Quick-Add Tooltip (only active on Transform tab) */}
+      {workspaceTab === "transform" && tooltipPos && selectedText && (
         <div
           style={{
             position: "fixed",

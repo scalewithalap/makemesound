@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Check, HelpCircle } from "lucide-react";
 import CheckoutButton from "./checkout-button";
 import { Card } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { TIER_LIMITS } from "@/lib/config/tier-limits";
 
 interface VariantIds {
   silverMonthly: string;
@@ -50,8 +51,8 @@ export default function PricingClient({
   return (
     <div className="relative overflow-hidden transition-colors duration-200 py-16">
       {/* Decorative gradients (subtle) */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-radial-gradient from-primary/10 via-transparent to-transparent blur-[120px] pointer-events-none" />
-      <div className="absolute -bottom-48 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-150 bg-radial-gradient from-primary/10 via-transparent to-transparent blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-48 left-1/4 w-125 h-125 bg-primary/5 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Main Container */}
       <main className="relative z-10 flex flex-col items-center max-w-6xl mx-auto px-6 text-center w-full">
@@ -91,7 +92,7 @@ export default function PricingClient({
           >
             Annual
             <span className="absolute -top-3.5 -right-3.5 px-1.5 py-0.5 bg-emerald-500 text-[7px] font-black text-white uppercase tracking-wider rounded-md border border-border/20 shadow-sm">
-              Save $20+
+              Save 20%
             </span>
           </button>
           <button
@@ -116,46 +117,29 @@ export default function PricingClient({
           <Card className="flex flex-col justify-between p-8 text-left glass-card border border-border/40 hover:scale-[1.005] transition-all duration-300">
             <div>
               <span className="text-muted-foreground text-xs font-bold uppercase tracking-wider block mb-2">
-                Free Plan
+                {TIER_LIMITS.free.name} Plan
               </span>
               <div className="flex items-baseline gap-1 mb-4">
-                <span className="text-4xl font-black text-foreground">$0</span>
+                <span className="text-4xl font-black text-foreground">
+                  {TIER_LIMITS.free.price}
+                </span>
                 <span className="text-muted-foreground text-sm font-semibold">
-                  forever
+                  {TIER_LIMITS.free.period}
                 </span>
               </div>
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                Try out standard voice tones and basic drafts with our entry
-                limit.
+                {TIER_LIMITS.free.description}
               </p>
 
               <div className="border-t border-border/10 my-6" />
 
               <ul className="space-y-3.5 text-sm text-foreground/90 font-medium">
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>3 transformations per day</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>500 characters per message</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>3 transformations per minute</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>Base transformation quality</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>6 standard voice tones</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>Saved history</span>
-                </li>
+                {TIER_LIMITS.free.features.map((feature, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -166,7 +150,7 @@ export default function PricingClient({
                   variant="outline"
                   className="w-full cursor-not-allowed opacity-60"
                 >
-                  Current Plan
+                  {TIER_LIMITS.free.chooseCta}
                 </Button>
               ) : (
                 <Link
@@ -186,13 +170,15 @@ export default function PricingClient({
           <Card className="flex flex-col justify-between p-8 text-left glass-card border border-border/40 hover:scale-[1.005] transition-all duration-300">
             <div>
               <span className="text-muted-foreground text-xs font-bold uppercase tracking-wider block mb-2">
-                Silver Plan
+                {TIER_LIMITS.silver.name} Plan
               </span>
               <div className="flex items-baseline gap-1 mb-4">
                 <span className="text-4xl font-black text-foreground">
-                  {billingInterval === "monthly" && "$9.95"}
-                  {billingInterval === "annual" && "$99.50"}
-                  {billingInterval === "lifetime" && "$199"}
+                  {billingInterval === "monthly" && TIER_LIMITS.silver.monthlyPrice}
+                  {billingInterval === "annual" &&
+                    (TIER_LIMITS.silver.annualBilledTotal || "$119.50")}
+                  {billingInterval === "lifetime" &&
+                    (TIER_LIMITS.silver.lifetimePrice || "$199")}
                 </span>
                 <span className="text-muted-foreground text-sm font-semibold">
                   {billingInterval === "monthly" && "/mo"}
@@ -201,38 +187,18 @@ export default function PricingClient({
                 </span>
               </div>
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                Excellent for active writers, communication pros, and creators.
+                {TIER_LIMITS.silver.description}
               </p>
 
               <div className="border-t border-border/10 my-6" />
 
               <ul className="space-y-3.5 text-sm text-foreground/90 font-medium">
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span className="font-bold text-foreground">
-                    30 transformations per day
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>2,000 characters per message</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>10 transformations per minute</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>Premium AI models (DeepSeek)</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>High-speed generation</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>Priority email support</span>
-                </li>
+                {TIER_LIMITS.silver.features.map((feature, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -251,7 +217,7 @@ export default function PricingClient({
                   className="w-full"
                   variant="default"
                 >
-                  Upgrade to Silver
+                  Upgrade to {TIER_LIMITS.silver.name}
                 </CheckoutButton>
               ) : (
                 <Link
@@ -261,30 +227,34 @@ export default function PricingClient({
                     "w-full",
                   )}
                 >
-                  Upgrade to Silver
+                  Upgrade to {TIER_LIMITS.silver.name}
                 </Link>
               )}
             </div>
           </Card>
 
           {/* Plan 3: Gold (Most Popular) */}
-          <Card className="gold-glowing-card flex flex-col justify-between p-10 md:p-12 text-left glass-card relative min-h-[580px] transition-all duration-300 bg-card/90 dark:bg-card/60 shadow-2xl">
+          <Card className="gold-glowing-card flex flex-col justify-between p-10 md:p-12 text-left glass-card relative min-h-145 transition-all duration-300 bg-card/90 dark:bg-card/60 shadow-2xl">
             {/* Subtle background gradient glow unique to Gold card */}
             <div className="absolute inset-0 rounded-2xl bg-linear-to-b from-primary/10 via-violet-500/5 to-fuchsia-500/10 blur-xl opacity-90 -z-10 pointer-events-none" />
-            
-            <span className="absolute -top-3.5 left-8 px-3.5 py-1.5 bg-primary border border-border/30 text-[10px] font-black text-primary-foreground uppercase tracking-wider rounded-md shadow-md animate-pulse">
-              🔥 Most Popular
-            </span>
+
+            {TIER_LIMITS.gold.popular && (
+              <span className="absolute -top-3.5 left-8 px-3.5 py-1.5 bg-primary border border-border/30 text-[10px] font-black text-primary-foreground uppercase tracking-wider rounded-md shadow-md animate-pulse">
+                🔥 Most Popular
+              </span>
+            )}
 
             <div>
               <span className="text-muted-foreground text-xs font-bold uppercase tracking-wider block mb-2">
-                Gold Plan
+                {TIER_LIMITS.gold.name} Plan
               </span>
               <div className="flex items-baseline gap-1 mb-4">
                 <span className="text-4xl sm:text-5xl font-black text-foreground">
-                  {billingInterval === "monthly" && "$19.95"}
-                  {billingInterval === "annual" && "$199.50"}
-                  {billingInterval === "lifetime" && "$349"}
+                  {billingInterval === "monthly" && TIER_LIMITS.gold.monthlyPrice}
+                  {billingInterval === "annual" &&
+                    (TIER_LIMITS.gold.annualBilledTotal || "$199.50")}
+                  {billingInterval === "lifetime" &&
+                    (TIER_LIMITS.gold.lifetimePrice || "$349")}
                 </span>
                 <span className="text-muted-foreground text-sm font-semibold">
                   {billingInterval === "monthly" && "/mo"}
@@ -293,43 +263,18 @@ export default function PricingClient({
                 </span>
               </div>
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                Unlimited capabilities for power users, business owners, and
-                studios.
+                {TIER_LIMITS.gold.description}
               </p>
 
               <div className="border-t border-border/10 my-6" />
 
               <ul className="space-y-3.5 text-sm text-foreground/90 font-medium">
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span className="font-bold text-foreground">
-                    Unlimited transformations
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>10,000 characters per message</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>30 transformations per minute</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>State-of-the-art Ultra AI models</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>Instant/Zero-queue speed</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>VIP 24/7 dedicated support</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>Custom tone preset requests</span>
-                </li>
+                {TIER_LIMITS.gold.features.map((feature, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -348,7 +293,7 @@ export default function PricingClient({
                   className="w-full font-black shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
                   variant="secondary"
                 >
-                  Upgrade to Gold
+                  Upgrade to {TIER_LIMITS.gold.name}
                 </CheckoutButton>
               ) : (
                 <Link
@@ -358,7 +303,7 @@ export default function PricingClient({
                     "w-full font-black shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200",
                   )}
                 >
-                  Upgrade to Gold
+                  Upgrade to {TIER_LIMITS.gold.name}
                 </Link>
               )}
               <p className="text-[10px] font-bold text-center text-muted-foreground uppercase tracking-widest mt-3.5">
@@ -403,7 +348,7 @@ export default function PricingClient({
               </h4>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 The Lifetime plan is a single one-time payment. Once purchased,
-                you get permanent access to that tier (Silver or Gold features)
+                you get permanent access to that tier ({TIER_LIMITS.silver.name} or {TIER_LIMITS.gold.name} features)
                 forever with no recurring monthly or annual subscription fees.
               </p>
             </div>

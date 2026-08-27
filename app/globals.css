@@ -86,7 +86,7 @@
   --card-foreground: var(--foreground);
   --popover: var(--surface-2);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.523026 0.280388 299.2295);
+  --primary: #a80000;
   --primary-foreground: oklch(0.985 0.005 85);
   --secondary: var(--surface-2);
   --secondary-foreground: var(--foreground);

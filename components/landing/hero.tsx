@@ -16,7 +16,7 @@ export default function HeroSection({ ctaRoute, ctaLabel }: HeroSectionProps) {
       {/* Decorative background grid and blurs */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-size-[14px_24px] mask-[radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
 
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-linear-to-b from-primary/12 via-violet-500/6 to-transparent blur-[140px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-150 bg-linear-to-b from-primary/12 via-violet-500/6 to-transparent blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
         {/* Badge */}
@@ -27,13 +27,13 @@ export default function HeroSection({ ctaRoute, ctaLabel }: HeroSectionProps) {
 
         {/* Headline */}
         <h1 className="text-4xl sm:text-6xl md:text-7.5xl font-black leading-[1.05] mb-6 max-w-4xl text-foreground tracking-tight">
-          Stop second-guessing <br className="hidden sm:inline" />
-          every message you send.
+          Stop overthinking. <br className="hidden sm:inline" />
+          Just send.
         </h1>
 
         {/* Subtitle */}
         <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mb-10 leading-relaxed font-medium">
-          Paste your rough draft. Pick your tone. Get the perfect version in seconds — polite, flirty, professional, or anything in between. No more overthinking.
+          Paste your rough draft, pick your tone, and get the perfect version in seconds — polite, flirty, professional, or anything in between.
         </p>
 
         {/* Actions */}

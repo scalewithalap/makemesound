@@ -19,9 +19,9 @@ const heading = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: `${process.env.NEXT_PUBLIC_APP_NAME} — Transform Your Tone`,
+  title: `${process.env.NEXT_PUBLIC_APP_NAME} | Stop Overthinking. Just Send.`,
   description:
-    "AI-powered text transformer. Rewrite any message in 6 distinct tones.",
+    "Turn rough drafts into clear, tone-perfect messages in seconds. Stop overthinking and just send.",
 };
 
 export default function RootLayout({

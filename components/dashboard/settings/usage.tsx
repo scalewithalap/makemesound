@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   Sparkles,
   Zap,
@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { type StreakData } from "../shared/streak-badge";
 import CancelFlow from "../modals/cancellation";
+import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 
 interface UsageBillingSectionProps {
   subscriptionTier: string;
@@ -49,33 +50,9 @@ export default function UsageBillingSection({
     );
   }, []);
 
-  const features = {
-    free: [
-      "10 transformations daily",
-      "500 character limit",
-      "Standard AI voice models",
-      "Email Support",
-    ],
-    silver: [
-      "50 transformations daily",
-      "2,000 character limit",
-      "Advanced AI voice models",
-      "Priority Support",
-      "1 Streak Freeze protection",
-    ],
-    gold: [
-      "Unlimited transformations daily",
-      "10,000 character limit",
-      "Premium AI voice models",
-      "Dedicated support channel",
-      "3 Streak Freeze protections",
-      "Early access features",
-    ],
-  };
-
-  const tierName = subscriptionTier.toLowerCase();
-  const currentFeatures =
-    features[tierName as keyof typeof features] || features.free;
+  const tierKey = (subscriptionTier.toLowerCase() || "free") as TierName;
+  const currentTierConfig = TIER_LIMITS[tierKey] || TIER_LIMITS.free;
+  const currentFeatures = currentTierConfig.features;
 
   return (
     <div className="space-y-6">
@@ -97,19 +74,19 @@ export default function UsageBillingSection({
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase border-2 border-border shadow-3xs ${
-                  tierName === "gold"
+                  tierKey === "gold"
                     ? "bg-amber-400 text-foreground"
-                    : tierName === "silver"
+                    : tierKey === "silver"
                       ? "bg-zinc-350 text-foreground"
                       : "bg-muted text-muted-foreground"
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 fill-current shrink-0" />
-                {subscriptionTier} Plan
+                {currentTierConfig.name} Plan
               </span>
             </div>
 
-            {tierName === "free" ? (
+            {tierKey === "free" ? (
               <a
                 href="/pricing"
                 className="inline-flex items-center gap-1 py-1.5 px-3.5 rounded-lg bg-violet-650 hover:bg-violet-750 text-white font-black text-[10px] tracking-wide uppercase transition-all border-2 border-border shadow-3xs hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
@@ -189,7 +166,7 @@ export default function UsageBillingSection({
               <Info className="w-3.5 h-3.5 shrink-0 text-muted-foreground/60" />
               <span>
                 {isInfinite
-                  ? "You have unlimited transformations on the Gold plan."
+                  ? `You have unlimited transformations on the ${currentTierConfig.name} plan.`
                   : `Limit resets daily at midnight UTC (${resetTime || "UTC 00:00"}).`}
               </span>
             </div>
@@ -209,9 +186,9 @@ export default function UsageBillingSection({
                 Voice Quality
               </span>
               <span className="text-sm font-black text-foreground">
-                {tierName === "gold"
+                {tierKey === "gold"
                   ? "Premium (Lossless)"
-                  : tierName === "silver"
+                  : tierKey === "silver"
                     ? "High Quality"
                     : "Standard"}
               </span>

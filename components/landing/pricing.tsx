@@ -3,65 +3,18 @@ import { Check, ChevronRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { TIERS_LIST } from "@/lib/config/tier-limits";
 
 export default function PricingPreview() {
-  const tiers = [
-    {
-      name: "Free",
-      price: "$0",
-      period: "forever",
-      description: "Test out standard voice tones and basic drafts.",
-      features: [
-        "3 transformations per day",
-        "500 characters per message",
-        "6 standard voice tones",
-        "Saved history",
-      ],
-      cta: "Get Started — $0 Forever",
-      href: "/login",
-      popular: false,
-      borderClass: "border-border/60",
-    },
-    {
-      name: "Silver",
-      price: "$9.95",
-      period: "/month",
-      description: "Great for active writers and communication pros.",
-      features: [
-        "30 transformations per day",
-        "2,000 characters per message",
-        "Premium AI models (DeepSeek)",
-        "High-speed generation",
-        "Priority email support",
-      ],
-      cta: "Unlock Silver",
-      href: "/pricing",
-      popular: false,
-      borderClass: "border-border/60",
-    },
-    {
-      name: "Gold",
-      price: "$19.95",
-      period: "/month",
-      description: "Unlimited capabilities for power users and creators.",
-      features: [
-        "Unlimited transformations",
-        "10,000 characters per message",
-        "Ultra AI models",
-        "Instant zero-queue speed",
-        "VIP 24/7 dedicated support",
-      ],
-      cta: "Go Unlimited",
-      href: "/pricing",
-      popular: true,
-      borderClass: "",
-    },
-  ];
+  const tiers = TIERS_LIST;
 
   return (
-    <section id="pricing" className="py-20 bg-muted/20 relative overflow-hidden">
+    <section
+      id="pricing"
+      className="py-20 bg-muted/20 relative overflow-hidden"
+    >
       {/* Subtle background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl h-[500px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl h-125 bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -70,7 +23,8 @@ export default function PricingPreview() {
             Start free. Upgrade when you're hooked.
           </h2>
           <p className="text-muted-foreground text-lg sm:text-xl font-medium">
-            No credit card required. No hidden fees. Just pick a plan that matches how much you write.
+            No credit card required. No hidden fees. Just pick a plan that
+            matches how much you write.
           </p>
         </div>
 
@@ -82,15 +36,15 @@ export default function PricingPreview() {
               className={cn(
                 "glass-card flex flex-col justify-between relative group hover:scale-[1.01] transition-all duration-300",
                 tier.popular
-                  ? "gold-glowing-card p-10 md:p-12 shadow-2xl min-h-[580px] bg-card/90 dark:bg-card/60"
-                  : "p-8 border-border/40 min-h-[500px]"
+                  ? "gold-glowing-card p-10 md:p-12 shadow-2xl min-h-145 bg-card/90 dark:bg-card/60"
+                  : "p-8 border-border/40 min-h-125",
               )}
             >
               {tier.popular && (
                 <>
                   {/* Subtle background gradient glow unique to Gold card */}
                   <div className="absolute inset-0 rounded-2xl bg-linear-to-b from-primary/10 via-violet-500/5 to-fuchsia-500/10 blur-xl opacity-90 -z-10 pointer-events-none" />
-                  
+
                   {/* Glowing Animated badge */}
                   <span className="absolute -top-3.5 left-6 px-3.5 py-1.5 bg-primary border border-border text-[9px] font-black text-primary-foreground uppercase tracking-widest rounded-md shadow-lg animate-pulse">
                     🔥 Most Popular
@@ -103,10 +57,12 @@ export default function PricingPreview() {
                   {tier.name} Plan
                 </span>
                 <div className="flex items-baseline gap-1 mb-4">
-                  <span className={cn(
-                    "font-black text-foreground tracking-tight",
-                    tier.popular ? "text-4xl sm:text-5xl" : "text-3xl"
-                  )}>
+                  <span
+                    className={cn(
+                      "font-black text-foreground tracking-tight",
+                      tier.popular ? "text-4xl sm:text-5xl" : "text-3xl",
+                    )}
+                  >
                     {tier.price}
                   </span>
                   <span className="text-muted-foreground text-xs font-semibold">
@@ -138,7 +94,8 @@ export default function PricingPreview() {
                       size: tier.popular ? "lg" : "default",
                     }),
                     "w-full font-black shadow-sm",
-                    tier.popular && "shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                    tier.popular &&
+                      "shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200",
                   )}
                 >
                   {tier.cta}

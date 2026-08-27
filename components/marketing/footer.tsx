@@ -54,8 +54,8 @@ export default function Footer() {
               <Logo className="h-8 w-auto" />
             </Link>
             <p className="text-sm font-medium text-muted-foreground max-w-xs leading-relaxed">
-              Transform your raw drafts, scripts, or messages into any voice,
-              style, and tone instantly.
+              Stop overthinking. Just send. Turn your raw drafts into clear,
+              tone-perfect messages instantly.
             </p>
             <div className="flex items-center gap-4 pt-2">
               <a

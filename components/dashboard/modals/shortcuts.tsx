@@ -20,12 +20,12 @@ const SHORTCUT_LIST: ShortcutItem[] = [
   {
     keys: ["Ctrl", "N"],
     macKeys: ["⌘", "N"],
-    desc: "Start a new conversation with Say AI.",
+    desc: "Start a new conversation with Sammie.",
   },
   {
     keys: ["Ctrl", "Enter"],
     macKeys: ["⌘", "Enter"],
-    desc: "Send a message to Say AI.",
+    desc: "Send a message to Sammie.",
   },
   {
     keys: ["Ctrl", "K"],

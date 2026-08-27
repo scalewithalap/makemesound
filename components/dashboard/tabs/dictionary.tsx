@@ -11,9 +11,24 @@ import {
   X,
   ChevronDown,
   BookOpen,
-  BookOpenCheck,
+  BookA,
+  Tag,
+  User,
+  Briefcase,
+  Cpu,
+  Flame,
+  Type,
+  SpellCheck,
+  Layers,
 } from "lucide-react";
 import { useToast } from "../../ui/toast";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -24,6 +39,29 @@ import {
   setDictionaryCache,
   invalidateDictionaryCache,
 } from "@/lib/cache/dictionary";
+
+const DICTIONARY_CATEGORIES: {
+  id: "general" | "name" | "brand" | "technical" | "slang";
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { id: "general", label: "General", icon: Tag },
+  { id: "brand", label: "Brand", icon: Briefcase },
+  { id: "name", label: "Name", icon: User },
+  { id: "technical", label: "Technical", icon: Cpu },
+  { id: "slang", label: "Slang", icon: Flame },
+];
+
+const PRESERVATION_PRESETS = [
+  {
+    label: "Do not translate",
+    text: "Do not translate or alter, keep as exact text.",
+  },
+  { label: "Keep casing", text: "Preserve exact capitalization." },
+  { label: "Brand name", text: "Treat as brand name, never modify." },
+  { label: "Keep acronym", text: "Keep as uppercase acronym." },
+  { label: "Phonetic", text: "Preserve phonetic spelling." },
+];
 
 interface DictionaryEntry {
   id: string;
@@ -83,6 +121,7 @@ export default function DictionaryTab() {
   const [preservationNote, setPreservationNote] = useState("");
   const [correctSpelling, setCorrectSpelling] = useState("");
   const [alternativesText, setAlternativesText] = useState("");
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   // Search & Filter State
@@ -93,7 +132,6 @@ export default function DictionaryTab() {
     "starred" | "newest" | "oldest" | "alpha" | "alphaDesc"
   >("starred");
   const [isSortOpen, setIsSortOpen] = useState(false);
-  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
 
   // User limits details
   const [userTier, setUserTier] = useState<TierName>("free");
@@ -159,6 +197,12 @@ export default function DictionaryTab() {
       setAlternativesText(
         entry.alternatives ? entry.alternatives.join(", ") : "",
       );
+      setShowAdvanced(
+        Boolean(
+          entry.correct_spelling ||
+          (entry.alternatives && entry.alternatives.length > 0),
+        ),
+      );
     } else {
       // Check limits before opening form for creating new words
       if (limit !== Infinity && usedCount >= limit) {
@@ -186,6 +230,7 @@ export default function DictionaryTab() {
       setPreservationNote("");
       setCorrectSpelling("");
       setAlternativesText("");
+      setShowAdvanced(false);
     }
     setIsFormOpen(true);
   };
@@ -198,12 +243,13 @@ export default function DictionaryTab() {
     setPreservationNote("");
     setCorrectSpelling("");
     setAlternativesText("");
+    setShowAdvanced(false);
   };
 
-  const handleSubmit = async (e: React.SyntheticEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (e?: React.SyntheticEvent) => {
+    if (e) e.preventDefault();
     if (!word.trim()) {
-      showToast("Word is required.", "warning");
+      showToast("Word or phrase is required.", "warning");
       return;
     }
     if (word.trim().length > 60) {
@@ -263,11 +309,11 @@ export default function DictionaryTab() {
         setEntries((prev) =>
           prev.map((t) => (t.id === savedEntry.id ? savedEntry : t)),
         );
-        showToast("Word updated successfully!", "success");
+        showToast("Entry updated successfully.", "success");
       } else {
         setEntries((prev) => [savedEntry, ...prev]);
         setUsedCount((c) => c + 1);
-        showToast("Word added to dictionary!", "success");
+        showToast("Entry added to dictionary.", "success");
       }
 
       invalidateDictionaryCache();
@@ -282,11 +328,18 @@ export default function DictionaryTab() {
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+      e.preventDefault();
+      handleSubmit();
+    }
+  };
+
   const handleDelete = async (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     if (
       !confirm(
-        "Are you sure you want to delete this word from your dictionary?",
+        "Are you sure you want to delete this entry from your dictionary?",
       )
     )
       return;
@@ -303,7 +356,7 @@ export default function DictionaryTab() {
       setEntries((prev) => prev.filter((t) => t.id !== id));
       setUsedCount((c) => Math.max(0, c - 1));
       invalidateDictionaryCache();
-      showToast("Word removed from dictionary.", "info");
+      showToast("Entry removed from dictionary.", "info");
 
       window.dispatchEvent(new CustomEvent("refresh-dictionary-count"));
     } catch (err) {
@@ -332,7 +385,7 @@ export default function DictionaryTab() {
         body: JSON.stringify({ id: entry.id, is_starred: newStarred }),
       });
 
-      if (!res.ok) throw new Error("Failed to toggle star status");
+      if (!res.ok) throw new Error("Failed to toggle star status.");
 
       invalidateDictionaryCache();
       const updated = await res.json();
@@ -576,7 +629,9 @@ export default function DictionaryTab() {
               className="h-10 px-3.5 cursor-pointer font-semibold text-sm rounded-xl shrink-0 gap-2 hover:scale-105 active:scale-95 transition-all shadow-sm flex items-center"
             >
               <Plus className="w-4 h-4" />
-              <span className="hidden sm:inline cursor-pointer">Add Word</span>
+              <span className="hidden sm:inline cursor-pointer">
+                Add Word or Phrase
+              </span>
               <span className="text-xs bg-muted/80 dark:bg-muted/20 px-2 py-0.75 rounded-md text-warning border border-border/85 dark:border-border/50">
                 {limit !== Infinity ? `${usedCount}/${limit}` : usedCount}
               </span>
@@ -625,7 +680,7 @@ export default function DictionaryTab() {
               >
                 {searchQuery || selectedCategoryFilter !== "all"
                   ? "No matches found!"
-                  : "Teach MMS AI how you speak."}
+                  : "Teach Sammie how you speak."}
               </h3>
               <p className="text-md text-muted-foreground max-w-md leading-tight mb-4 font-semibold">
                 {searchQuery || selectedCategoryFilter !== "all"
@@ -640,7 +695,7 @@ export default function DictionaryTab() {
                   className="font-semibold cursor-pointer flex items-center gap-1.5 shrink-0 rounded-xl hover:scale-105 active:scale-95 transition-all shadow-sm text-sm px-4 h-9"
                 >
                   <Plus className="w-4 h-4" />
-                  Add Word
+                  Add to Dictionary
                 </Button>
               )}
             </div>
@@ -653,24 +708,39 @@ export default function DictionaryTab() {
                     key={entry.id}
                     className={`group/entry bg-card/90 dark:bg-card/65 backdrop-blur-md border border-border/40 rounded-2xl p-4 shadow-lg hover:shadow-xl hover:border-border/60 transition-all duration-300 flex flex-col gap-3 animate-fade-in-up ${delayClass}`}
                   >
-                    {/* Header: Word & Category Badges, Star */}
+                    {/* Header: Word & Category Badges, Action Buttons */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="text-[15px] font-semibold text-foreground truncate max-w-40">
                           {entry.word}
                         </span>
                         <span
-                          className={`text-[10px] font-semibold tracking-wide px-2.5 py-0.5 rounded-full border ${
+                          className={`text-[10px] font-semibold tracking-wide capitalize px-2.5 py-0.5 rounded-full border ${
                             CATEGORY_COLORS[entry.category]
                           }`}
                         >
                           {entry.category}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1 shrink-0">
+                      <div className="flex items-center gap-0.5 shrink-0">
+                        <button
+                          onClick={() => handleOpenForm(entry)}
+                          className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
+                          title="Edit Entry"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={(e) => handleDelete(entry.id, e)}
+                          className="p-1 rounded-md text-muted-foreground hover:text-destructive hover:bg-rose-500/10 transition-colors cursor-pointer"
+                          title="Delete Entry"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
                         <button
                           onClick={(e) => handleToggleStar(entry, e)}
                           className="p-1 rounded-md text-muted-foreground hover:text-warning transition-colors cursor-pointer hover:scale-110 active:scale-95 duration-200"
+                          title={entry.is_starred ? "Unstar" : "Star"}
                         >
                           <Star
                             className={`w-4 h-4 ${
@@ -685,61 +755,45 @@ export default function DictionaryTab() {
 
                     {/* Preservation Note */}
                     {entry.preservation_note && (
-                      <p className="text-[13px] text-muted-foreground leading-relaxed font-semibold">
-                        💡 {entry.preservation_note}
+                      <p className="text-[13px] text-muted-foreground leading-relaxed font-medium">
+                        <span className="mr-1">💡</span>
+                        {entry.preservation_note}
                       </p>
                     )}
 
-                    {/* Meta Section: Spell & Alts */}
+                    {/* Meta Section: Semantic Micro-Pills for Spell & Synonyms */}
                     {(entry.correct_spelling ||
                       (entry.alternatives &&
                         entry.alternatives.length > 0)) && (
-                      <div className="text-sm font-semibold text-foreground/85 space-y-1 bg-muted/30 dark:bg-muted/10 border border-border/10 rounded-xl p-2.5 font-sans">
+                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                         {entry.correct_spelling && (
-                          <div className="flex items-center gap-1 font-semibold">
-                            <span className="text-muted-foreground  text-[10px] font-semibold tracking-wider">
-                              Spell As:
+                          <div
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 shadow-2xs"
+                            title="Spelling Correction"
+                          >
+                            <SpellCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            <span className="text-[9px] uppercase tracking-wider font-bold text-emerald-600/70 dark:text-emerald-400/70">
+                              Spell:
                             </span>
-                            <span className="text-foreground">
+                            <span className="truncate max-w-36">
                               {entry.correct_spelling}
                             </span>
                           </div>
                         )}
+
                         {entry.alternatives &&
-                          entry.alternatives.length > 0 && (
-                            <div className="flex items-center gap-1.5 font-semibold">
-                              <span className="text-muted-foreground  text-[10px] font-semibold tracking-wider">
-                                Synonyms:
-                              </span>
-                              <span className="text-foreground">
-                                {entry.alternatives.join(", ")}
-                              </span>
-                            </div>
-                          )}
+                          entry.alternatives.map((alt, idx) => (
+                            <span
+                              key={idx}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-medium bg-muted/60 hover:bg-muted text-foreground/85 border border-border/60 transition-colors shadow-2xs"
+                              title="Synonym / Alternative"
+                            >
+                              <Layers className="w-2.5 h-2.5 text-muted-foreground shrink-0" />
+                              <span className="truncate max-w-32">{alt}</span>
+                            </span>
+                          ))}
                       </div>
                     )}
-
-                    {/* Actions panel */}
-                    <div className="flex items-center justify-end gap-2 border-t border-border/10 pt-2.5 opacity-0 group-hover/entry:opacity-100 transition-opacity">
-                      <Button
-                        onClick={() => handleOpenForm(entry)}
-                        variant="ghost"
-                        size="icon-xs"
-                        className="p-1 text-muted-foreground hover:text-foreground hover:bg-card/60 rounded-md transition-all duration-200"
-                        title="Edit Entry"
-                      >
-                        <Edit3 className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button
-                        onClick={(e) => handleDelete(entry.id, e)}
-                        variant="ghost"
-                        size="icon-xs"
-                        className="p-1 text-muted-foreground hover:text-destructive hover:bg-rose-500/10 rounded-md transition-all duration-200"
-                        title="Delete Entry"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </Button>
-                    </div>
                   </div>
                 );
               })}
@@ -748,160 +802,239 @@ export default function DictionaryTab() {
         </>
       </div>
 
-      {isFormOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 animate-fade-in select-none">
-          {/* Backdrop with blur */}
-          <div className="absolute inset-0 bg-zinc-950/45 backdrop-blur-md transition-opacity duration-300" />
-          {/* Modal Container */}
-          <div className="relative max-w-3xl mx-auto w-full z-10 select-text">
-            <form
-              onSubmit={handleSubmit}
-              className="bg-card dark:bg-card/50 border border-border/85 dark:border-border/50 shadow-2xl rounded-2xl p-5 space-y-4 animate-scale-up"
-            >
-              <div className="flex items-center justify-between border-b border-border/10 pb-2.5 mb-1">
-                <h3 className="text-md font-semibold text-foreground flex items-center gap-2 tracking-wide">
-                  <BookOpenCheck className="w-4.5 h-4.5" />
-                  {editingEntry ? "Edit Word" : "Add Word to Dictionary"}
-                </h3>
+      {/* Add / Edit Dictionary Modal */}
+      <Dialog
+        open={isFormOpen}
+        onOpenChange={(open) => !open && handleCloseForm()}
+      >
+        <DialogContent
+          className="sm:max-w-2xl p-6 sm:p-7 bg-card border-2 border-border shadow-2xl rounded-2xl text-foreground"
+          onKeyDown={handleKeyDown}
+        >
+          {/* Header */}
+          <DialogHeader className="p-0 text-left">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-primary/10 border-2 border-primary/20 rounded-xl text-primary shadow-xs shrink-0">
+                <BookA className="w-5 h-5" />
+              </div>
+              <div>
+                <DialogTitle className="text-xl font-black text-foreground leading-none">
+                  {editingEntry ? "Edit Dictionary Entry" : "Add to Dictionary"}
+                </DialogTitle>
+                <DialogDescription className="text-xs text-muted-foreground font-semibold leading-tight mt-1">
+                  Save person names, brand names, and personalized terminologies
+                  so the AI preserves them accurately.
+                </DialogDescription>
+              </div>
+            </div>
+          </DialogHeader>
+
+          <form onSubmit={handleSubmit} className="space-y-4 mt-2">
+            {/* Word/Phrase Input */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-[11px] font-black text-foreground uppercase tracking-wider flex items-center gap-1">
+                  Word or Phrase <span className="text-rose-500">*</span>
+                </label>
+                <span
+                  className={cn(
+                    "text-[10px] font-bold",
+                    word.length > 50
+                      ? "text-amber-500 font-black"
+                      : "text-muted-foreground",
+                  )}
+                >
+                  {word.length}/60
+                </span>
+              </div>
+              <div className="relative">
+                <Type className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Input
+                  type="text"
+                  required
+                  maxLength={60}
+                  autoFocus
+                  placeholder="e.g. Sayani, Make Me Sound, Apple Inc."
+                  value={word}
+                  onChange={(e) => setWord(e.target.value)}
+                  className="pl-9 h-10 font-bold text-sm bg-card border-2 border-border/80 rounded-xl focus-visible:ring-2 focus-visible:ring-primary shadow-2xs"
+                />
+              </div>
+            </div>
+
+            {/* Category Selector with Visual Pills */}
+            <div>
+              <label className="text-[11px] font-black text-foreground uppercase tracking-wider block mb-1.5">
+                Category
+              </label>
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                {DICTIONARY_CATEGORIES.map((cat) => {
+                  const Icon = cat.icon;
+                  const isSelected = category === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setCategory(cat.id)}
+                      className={cn(
+                        "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer border-2",
+                        isSelected
+                          ? "bg-primary text-primary-foreground border-primary shadow-xs scale-[1.02]"
+                          : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border-border/70",
+                      )}
+                    >
+                      <Icon
+                        className={cn(
+                          "w-3.25 h-3.25",
+                          isSelected
+                            ? "text-primary-foreground"
+                            : "text-muted-foreground",
+                        )}
+                      />
+                      <span className="leading-0">{cat.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Preservation Note & Quick Preset Chips */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-[11px] font-black text-foreground uppercase tracking-wider">
+                  Preservation Note / AI Instructions{" "}
+                  <span className="text-muted-foreground text-[10px] font-normal">
+                    (Optional)
+                  </span>
+                </label>
+              </div>
+              <Textarea
+                placeholder="Instructions (e.g., 'Do not translate, keep as proprietary brand name')"
+                value={preservationNote}
+                onChange={(e) => setPreservationNote(e.target.value)}
+                className="w-full min-h-17.5 max-h-32 resize-none text-xs font-medium bg-card border-2 border-border/80 rounded-xl focus-visible:ring-2 focus-visible:ring-primary shadow-2xs leading-normal"
+              />
+              {/* Quick Suggestion Chips */}
+              <div className="flex flex-wrap items-center gap-1.5 mt-2">
+                <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider mr-0.5">
+                  Quick rules:
+                </span>
+                {PRESERVATION_PRESETS.map((preset, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      if (preservationNote.includes(preset.text)) return;
+                      setPreservationNote((prev) =>
+                        prev ? `${prev} ${preset.text}` : preset.text,
+                      );
+                    }}
+                    className="px-2 py-0.5 rounded-md bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground text-[10px] font-bold border border-border/60 transition-colors cursor-pointer"
+                  >
+                    + {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Advanced Rules Accordion */}
+            <div className="pt-0.5">
+              <button
+                type="button"
+                onClick={() => setShowAdvanced(!showAdvanced)}
+                className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground hover:text-foreground transition-colors cursor-pointer select-none group"
+              >
+                <ChevronDown
+                  className={cn(
+                    "w-3.5 h-3.5 transition-transform duration-200 text-muted-foreground group-hover:text-foreground",
+                    showAdvanced && "rotate-180",
+                  )}
+                />
+                <span>Advanced rules (Spelling & Synonyms)</span>
+                {!showAdvanced &&
+                  (correctSpelling.trim() || alternativesText.trim()) && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse ml-0.5" />
+                  )}
+              </button>
+
+              {showAdvanced && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2.5 animate-scale-up">
+                  <div>
+                    <label className="text-[11px] font-black text-foreground uppercase tracking-wider flex items-center gap-1 mb-1.5">
+                      <SpellCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      Spelling Correction{" "}
+                      <span className="text-muted-foreground text-[9px] font-normal">
+                        (Optional)
+                      </span>
+                    </label>
+                    <Input
+                      type="text"
+                      placeholder="e.g. Correct typo if mistyped"
+                      value={correctSpelling}
+                      onChange={(e) => setCorrectSpelling(e.target.value)}
+                      className="h-9 text-xs font-medium bg-card border-2 border-border/80 rounded-xl shadow-2xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-black text-foreground uppercase tracking-wider flex items-center gap-1 mb-1.5">
+                      <Layers className="w-3.5 h-3.5 text-primary" />
+                      Synonyms / Aliases{" "}
+                      <span className="text-muted-foreground text-[9px] font-normal">
+                        (Comma-separated)
+                      </span>
+                    </label>
+                    <Input
+                      type="text"
+                      placeholder="e.g. Artificial Intelligence"
+                      value={alternativesText}
+                      onChange={(e) => setAlternativesText(e.target.value)}
+                      className="h-9 text-xs font-medium bg-card border-2 border-border/80 rounded-xl shadow-2xs"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Footer Action Bar */}
+            <div className="pt-3 border-t-2 border-border/40 flex items-center justify-between gap-3">
+              <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-muted-foreground font-semibold">
+                <span className="px-1.5 py-0.75 rounded bg-muted border border-border text-[10px] font-mono font-bold">
+                  ⌘/Ctrl + ↵
+                </span>
+                <span>to save the changes.</span>
+              </div>
+
+              <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                 <Button
                   type="button"
+                  variant="outline"
                   onClick={handleCloseForm}
-                  variant="ghost"
-                  size="icon-sm"
-                  className="cursor-pointer text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 transition-all shrink-0 rounded-md"
+                  className="px-4 font-bold rounded-xl"
                 >
-                  <X className="w-4 h-4" />
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={submitting || !word.trim()}
+                  className="px-5 font-black shadow-neo rounded-xl"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                      Saving...
+                    </>
+                  ) : editingEntry ? (
+                    "Save Changes"
+                  ) : (
+                    "Add to Dictionary"
+                  )}
                 </Button>
               </div>
-
-              {/* Word & Category */}
-              <div className="flex gap-3">
-                <div className="flex-1">
-                  <label className="text-sm font-semibold text-muted-foreground tracking-wide block mb-1.5 ml-1">
-                    Word/Phrase <span className="text-rose-500">*</span>
-                  </label>
-                  <Input
-                    type="text"
-                    required
-                    maxLength={60}
-                    placeholder="e.g., Makemesound"
-                    value={word}
-                    onChange={(e) => setWord(e.target.value)}
-                    className="h-10 text-sm bg-card/50 dark:bg-card/30 border-border/85 dark:border-border/50 rounded-sm"
-                  />
-                </div>
-                <div className="relative w-36 shrink-0">
-                  <label className="text-sm font-semibold text-muted-foreground tracking-wide block mb-1.5 ml-1">
-                    Category
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => setIsCategoryOpen(!isCategoryOpen)}
-                    className={cn(
-                      "w-full h-10 px-3 bg-card/50 dark:bg-card/30 backdrop-blur-sm text-foreground border border-border/85 dark:border-border/50 font-semibold text-sm rounded-sm transition-all flex items-center justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring select-none",
-                      isCategoryOpen && "relative z-40",
-                    )}
-                  >
-                    <span className="capitalize">{category}</span>
-                    <ChevronDown
-                      className={cn(
-                        "w-4 h-4 text-muted-foreground transition-transform duration-200",
-                        isCategoryOpen && "rotate-180",
-                      )}
-                    />
-                  </button>
-
-                  {isCategoryOpen && (
-                    <>
-                      <div
-                        className="fixed inset-0 z-30"
-                        onClick={() => setIsCategoryOpen(false)}
-                      />
-                      <div className="absolute left-0 mt-2 w-full bg-card/95 dark:bg-card/90 backdrop-blur-md border border-border/85 dark:border-border/50 rounded-md shadow-xl z-40 py-1.5 animate-scale-up">
-                        {CATEGORIES.map((cat) => (
-                          <button
-                            key={cat.value}
-                            type="button"
-                            onClick={() => {
-                              setCategory(cat.value);
-                              setIsCategoryOpen(false);
-                            }}
-                            className={cn(
-                              "w-full text-left px-4 hover:scale-105 py-2 text-sm font-medium hover:font-semibold tracking-wide cursor-pointer transition-colors hover:text-primary",
-                              category === cat.value
-                                ? "text-primary font-semibold"
-                                : "text-foreground",
-                            )}
-                          >
-                            {cat.label}
-                          </button>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
-
-              {/* Preservation Note */}
-              <div>
-                <label className="text-sm font-semibold text-muted-foreground tracking-wide block mb-1.5 ml-1">
-                  Preservation Note or Instructions
-                </label>
-                <Textarea
-                  placeholder="Instructions (e.g., 'Do not translate, keep as brand name')"
-                  value={preservationNote}
-                  onChange={(e) => setPreservationNote(e.target.value)}
-                  className="w-full min-h-15 resize-none text-sm bg-card/50 dark:bg-card/30 border border-border/85 dark:border-border/50 rounded-sm"
-                />
-              </div>
-
-              {/* Spelling Correction */}
-              <div>
-                <label className="text-sm font-semibold text-muted-foreground tracking-wide block mb-1.5 ml-1">
-                  Spelling Correction (Optional)
-                </label>
-                <Input
-                  type="text"
-                  placeholder="e.g. Correct spelling if written poorly"
-                  value={correctSpelling}
-                  onChange={(e) => setCorrectSpelling(e.target.value)}
-                  className="h-10 text-sm bg-card/50 dark:bg-card/30 border-border/85 dark:border-border/50 rounded-sm"
-                />
-              </div>
-
-              {/* Alternatives */}
-              <div>
-                <label className="text-sm font-semibold text-muted-foreground tracking-wide block mb-1.5 ml-1">
-                  Synonyms / Alternatives (Optional, comma-separated)
-                </label>
-                <Input
-                  type="text"
-                  placeholder="e.g. MMS, Make Me Sound"
-                  value={alternativesText}
-                  onChange={(e) => setAlternativesText(e.target.value)}
-                  className="h-10 text-sm bg-card/50 dark:bg-card/30 border-border/85 dark:border-border/50 rounded-sm"
-                />
-              </div>
-
-              {/* Submit */}
-              <Button
-                type="submit"
-                disabled={submitting}
-                className="w-full font-semibold text-lg h-10 rounded-sm shadow-sm cursor-pointer"
-              >
-                {submitting ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <>
-                    <BookOpenCheck className="w-4 h-4 mr-1" />
-                    Save Word
-                  </>
-                )}
-              </Button>
-            </form>
-          </div>
-        </div>
-      )}
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

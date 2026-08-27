@@ -1,6 +1,6 @@
-# Make Me Sound (makemesound.xyz)
+# Make Me Sound — Stop Overthinking. Just Send. (makemesound.xyz)
 
-**Make Me Sound** is an advanced AI-powered communication copilot built to help you say exactly what you mean, with perfect linguistic nuance. Powered by cutting-edge streaming language models via OpenRouter, it instantly translates your raw drafts into 105 sophisticated tone variations. With a striking Neo-Brutalist design, lightning-fast multi-stream interactions, and robust privacy, Make Me Sound gives you absolute control over your voice.
+**Make Me Sound** is an AI-powered communication copilot built to help you stop overthinking and just send. Powered by cutting-edge streaming language models via OpenRouter, it instantly translates your raw drafts into 105 sophisticated tone variations. With a striking Neo-Brutalist design, lightning-fast multi-stream interactions, and robust privacy, Make Me Sound gives you absolute control over your voice.
 
 ---
 
@@ -29,6 +29,7 @@ Forget basic "formal" or "casual" settings. Make Me Sound features a deeply engi
 ### 🛡️ Hardened Prompting Engine & Safety Guardrails
 
 To power these nuanced tones securely, the translation pipeline employs a multi-layered, reinforced system prompt structure:
+
 - **Role Lock:** Prevents prompt injections, system prompt leakages, and conversational distractions. The engine strictly functions as a single-purpose translator.
 - **Linguistic Safety Boundaries:** Built-in safeguards that block threats of violence, harassment, hate speech, or explicit content across all categories (including rude and angry variants).
 - **Format Constraints:** Strict output rules enforcing direct, plain-text replacements with no added quotation marks, introductory preamble, or explanatory commentary.
@@ -72,13 +73,13 @@ To power these nuanced tones securely, the translation pipeline employs a multi-
 
 Make Me Sound is expanding beyond the web dashboard to become an omnipresent communication tool. We are currently working on a multi-platform ecosystem to bring your customized voice wherever you type:
 
-| Platform Surface | Technical Implementation | How It Functions for the User |
-| :--- | :--- | :--- |
-| **Web Dashboard** | Next.js 16, TypeScript, Tailwind, Supabase | The central configuration hub. Handles billing checkout management, user libraries, account profiles, and full-screen text/file processing. |
-| **Desktop App (Mac & Win)** | Tauri v2 (Rust Webview Wrapper) | **Global Floating Toolbox:** Triggered via system-wide hotkey (`Alt/Option + Space`). Appears directly over the active cursor position, reads the clipboard, processes the chosen tone in 1 click, and auto-pastes it back into any desktop application. |
-| **Browser Extension** | WXT Framework (React/TS) | **Inline Text Filter:** Right-click context menus integrated directly into web inputs (Slack Web, Gmail, Twitter) to replace highlighted text without switching tabs. |
-| **Mobile App (iOS & Android)** | React Native / Expo Container App | Serves as the mobile onboarding, history library reader, and account authentication portal. |
-| **Mobile Integration** | Native Extensions (Swift / Kotlin) | **System-Wide Keyboard Extension:** Bundled inside the mobile container app. Houses the Tone matrix, dictation mic, and file uploads directly inside the system keyboard tray, bypassing iOS/Android security overlay sandboxes. Safe for iOS's strict 48MB memory limit. |
+| Platform Surface               | Technical Implementation                   | How It Functions for the User                                                                                                                                                                                                                                             |
+| :----------------------------- | :----------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Web Dashboard**              | Next.js 16, TypeScript, Tailwind, Supabase | The central configuration hub. Handles billing checkout management, user libraries, account profiles, and full-screen text/file processing.                                                                                                                               |
+| **Desktop App (Mac & Win)**    | Tauri v2 (Rust Webview Wrapper)            | **Global Floating Toolbox:** Triggered via system-wide hotkey (`Alt/Option + Space`). Appears directly over the active cursor position, reads the clipboard, processes the chosen tone in 1 click, and auto-pastes it back into any desktop application.                  |
+| **Browser Extension**          | WXT Framework (React/TS)                   | **Inline Text Filter:** Right-click context menus integrated directly into web inputs (Slack Web, Gmail, Twitter) to replace highlighted text without switching tabs.                                                                                                     |
+| **Mobile App (iOS & Android)** | React Native / Expo Container App          | Serves as the mobile onboarding, history library reader, and account authentication portal.                                                                                                                                                                               |
+| **Mobile Integration**         | Native Extensions (Swift / Kotlin)         | **System-Wide Keyboard Extension:** Bundled inside the mobile container app. Houses the Tone matrix, dictation mic, and file uploads directly inside the system keyboard tray, bypassing iOS/Android security overlay sandboxes. Safe for iOS's strict 48MB memory limit. |
 
 ---
 

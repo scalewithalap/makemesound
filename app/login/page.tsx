@@ -217,8 +217,8 @@ export default function LoginPage() {
         {/* Value Prop Bullet Points */}
         <div className="relative z-20 my-auto max-w-md">
           <h2 className="text-3xl sm:text-4xl font-black mb-8 leading-tight tracking-tight">
-            Your words, <br />
-            perfectly delivered.
+            Stop overthinking. <br />
+            Just send.
           </h2>
           <div className="space-y-6">
             <div className="flex items-start gap-3.5">

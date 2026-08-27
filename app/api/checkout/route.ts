@@ -49,11 +49,33 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { productId } = await request.json(); // Note: productId refers to the variant ID
+    const body = await request.json();
+    let productId = body.productId;
+    const { tier, interval } = body;
+
+    if (!productId && tier && interval) {
+      if (tier.toLowerCase() === "silver") {
+        if (interval === "monthly") {
+          productId = process.env.LEMONSQUEEZY_SILVER_MONTHLY_VARIANT_ID;
+        } else if (interval === "annual" || interval === "yearly") {
+          productId = process.env.LEMONSQUEEZY_SILVER_ANNUAL_VARIANT_ID;
+        } else if (interval === "lifetime") {
+          productId = process.env.LEMONSQUEEZY_SILVER_LIFETIME_VARIANT_ID;
+        }
+      } else if (tier.toLowerCase() === "gold") {
+        if (interval === "monthly") {
+          productId = process.env.LEMONSQUEEZY_GOLD_MONTHLY_VARIANT_ID;
+        } else if (interval === "annual" || interval === "yearly") {
+          productId = process.env.LEMONSQUEEZY_GOLD_ANNUAL_VARIANT_ID;
+        } else if (interval === "lifetime") {
+          productId = process.env.LEMONSQUEEZY_GOLD_LIFETIME_VARIANT_ID;
+        }
+      }
+    }
 
     if (!productId) {
       return NextResponse.json(
-        { error: "Missing required parameter: productId (variant ID)" },
+        { error: "Missing required parameter: productId or tier/interval" },
         { status: 400 },
       );
     }

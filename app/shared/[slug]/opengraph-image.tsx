@@ -214,7 +214,7 @@ export default async function Image({
         <span>
           {process.env.NEXT_PUBLIC_SITE_URL?.replace(/^https?:\/\//, "")}
         </span>
-        <span>AI-Powered Communication Tuning</span>
+        <span>Stop Overthinking. Just Send.</span>
       </div>
     </div>,
     {

@@ -14,8 +14,8 @@ export default function FinalCTA({ ctaRoute }: FinalCTAProps) {
     <section className="py-24 relative overflow-hidden bg-muted/10 border-t border-border/40">
       {/* Background orbs & gradient */}
       <div className="absolute inset-0 bg-linear-to-b from-transparent via-primary/5 to-transparent pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[300px] h-[300px] bg-violet-500/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-125 h-75 bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-75 h-75 bg-violet-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center">
         {/* Sparkle badge */}
@@ -27,12 +27,13 @@ export default function FinalCTA({ ctaRoute }: FinalCTAProps) {
         {/* Heading */}
         <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-foreground mb-6 leading-tight tracking-tight">
           Ready to stop overthinking <br />
-          every message you send?
+          and just hit send?
         </h2>
 
         {/* Subtitle */}
         <p className="text-muted-foreground text-lg sm:text-xl font-medium max-w-2xl mb-10 leading-relaxed">
-          Join 12,000+ people who write with confidence. Drop the anxiety, rewrite in seconds, and nail every delivery.
+          Join 12,000+ people who write with confidence. Drop the anxiety,
+          rewrite in seconds, and nail every delivery.
         </p>
 
         {/* Primary Action */}
@@ -41,7 +42,7 @@ export default function FinalCTA({ ctaRoute }: FinalCTAProps) {
             href={ctaRoute}
             className={cn(
               buttonVariants({ variant: "default", size: "lg" }),
-              "w-full sm:w-auto px-8 py-6 text-lg font-black shadow-xl hover:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              "w-full sm:w-auto px-8 py-6 text-lg font-black shadow-xl hover:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200",
             )}
           >
             Get Started Free

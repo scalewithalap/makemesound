@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle, Loader2, ArrowRight } from "lucide-react";
 import { useToast } from "../../ui/toast";
@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { TIER_LIMITS } from "@/lib/config/tier-limits";
 
 interface CancelFlowProps {
   isOpen: boolean;
@@ -147,9 +148,11 @@ export default function CancelFlow({ isOpen, onClose, tier }: CancelFlowProps) {
     const isGold = tier.toLowerCase() === "gold";
     return {
       limit: isGold
-        ? "Unlimited transformations/day"
-        : "30 transformations/day",
-      model: isGold ? "Gold-tier AI models" : "Silver-tier AI models",
+        ? `${TIER_LIMITS.gold.dailyTransformations === Infinity ? "Unlimited" : TIER_LIMITS.gold.dailyTransformations} transformations/day`
+        : `${TIER_LIMITS.silver.dailyTransformations} transformations/day`,
+      model: isGold
+        ? `${TIER_LIMITS.gold.name}-tier AI models`
+        : `${TIER_LIMITS.silver.name}-tier AI models`,
       freezes: isGold ? "3 streak freezes max" : "1 streak freeze max",
     };
   };
@@ -283,7 +286,7 @@ export default function CancelFlow({ isOpen, onClose, tier }: CancelFlowProps) {
                 placeholder="Share your thoughts or what we could improve..."
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                className="w-full min-h-[70px] max-h-[120px] resize-none"
+                className="w-full min-h-17.5 max-h-30 resize-none"
               />
             </div>
 

@@ -3,6 +3,7 @@
 import { Info } from "lucide-react";
 import StreakBadge, { type StreakData } from "../shared/streak-badge";
 import { cn } from "@/lib/utils";
+import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 
 interface UsageBarProps {
   tier: string;
@@ -44,27 +45,27 @@ export default function UsageBar({
   const charLabel = maxChars >= 1000 ? `${maxChars / 1000}k` : `${maxChars}`;
 
   // Tier badge styling matching the app's tokens
-  const normalizedTier = tier.toLowerCase();
-  const tierBadges: Record<string, { label: string; className: string }> = {
+  const normalizedTier = (tier.toLowerCase() || "free") as TierName;
+  const tierBadges: Record<TierName, { label: string; className: string }> = {
     gold: {
-      label: "Gold",
+      label: TIER_LIMITS.gold.label,
       className:
         "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 font-bold",
     },
     silver: {
-      label: "Silver",
+      label: TIER_LIMITS.silver.label,
       className:
         "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/30 font-bold",
     },
     free: {
-      label: "Free",
+      label: TIER_LIMITS.free.label,
       className:
         "bg-muted/80 text-muted-foreground border-border/80 font-semibold",
     },
   };
 
   const currentTierBadge = tierBadges[normalizedTier] || {
-    label: tier,
+    label: TIER_LIMITS[normalizedTier]?.label || tier,
     className:
       "bg-muted/80 text-muted-foreground border-border/80 font-semibold",
   };

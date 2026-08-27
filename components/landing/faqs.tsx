@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { TIER_LIMITS } from "@/lib/config/tier-limits";
 
 interface FAQItem {
   question: string;
@@ -31,13 +32,11 @@ export default function FAQSection() {
     },
     {
       question: "What AI models are used?",
-      answer:
-        "Free plan transformations use standard language models. The Silver plan upgrades you to premium models like DeepSeek, and the Gold plan grants access to our state-of-the-art Ultra models, delivering superior nuance and intelligence.",
+      answer: `${TIER_LIMITS.free.name} plan transformations use standard language models. The ${TIER_LIMITS.silver.name} plan upgrades you to premium models like DeepSeek, and the ${TIER_LIMITS.gold.name} plan grants access to our state-of-the-art Ultra models, delivering superior nuance and intelligence.`,
     },
     {
       question: "Can I use MakeMeSound for free?",
-      answer:
-        "Yes! Our Free plan provides 3 transformations per day, 500 characters per message, and access to all 6 core tones. You can use it forever without a credit card.",
+      answer: `Yes! Our ${TIER_LIMITS.free.name} plan provides ${TIER_LIMITS.free.dailyTransformations} transformations per day, ${TIER_LIMITS.free.maxCharsPerMessage.toLocaleString()} characters per message, and access to all 6 core tones. You can use it forever without a credit card.`,
     },
     {
       question: "Can I cancel my paid subscription?",
@@ -59,11 +58,12 @@ export default function FAQSection() {
             Got questions? We've got answers.
           </h2>
           <p className="text-muted-foreground text-lg sm:text-xl font-medium">
-            Everything you need to know about the platform, security, and plans.
+            Everything you need to know about MakeMeSound, our models, and
+            billing.
           </p>
         </div>
 
-        {/* Custom Accordion FAQ List */}
+        {/* FAQ Accordion */}
         <div className="space-y-4">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
@@ -71,40 +71,34 @@ export default function FAQSection() {
               <Card
                 key={index}
                 className={cn(
-                  "border border-border/40 transition-all duration-300 overflow-hidden bg-card/50 dark:bg-card/30 backdrop-blur-sm rounded-xl cursor-pointer",
-                  isOpen
-                    ? "shadow-lg shadow-primary/5 border-primary/25 bg-card/85"
-                    : "hover:border-border/60 hover:bg-card/70",
+                  "glass-card border-border/40 transition-all duration-200 overflow-hidden cursor-pointer",
+                  isOpen && "border-primary/40 shadow-sm",
                 )}
                 onClick={() => toggleFAQ(index)}
               >
-                {/* FAQ Header */}
-                <button
-                  type="button"
-                  className="w-full flex items-center justify-between p-6 text-left font-bold text-base sm:text-lg text-foreground focus:outline-none"
-                >
-                  <span>{faq.question}</span>
-                  <ChevronDown
+                <div className="p-6 flex items-center justify-between gap-4">
+                  <h3 className="font-black text-base sm:text-lg text-foreground">
+                    {faq.question}
+                  </h3>
+                  <div
                     className={cn(
-                      "w-5 h-5 text-muted-foreground transition-transform duration-300 shrink-0 ml-4",
-                      isOpen ? "rotate-180 text-primary" : "",
+                      "p-1.5 rounded-full bg-muted border border-border shrink-0 transition-transform duration-200",
+                      isOpen && "rotate-180 bg-primary/10 border-primary/20",
                     )}
-                  />
-                </button>
-
-                {/* FAQ Answer */}
-                <div
-                  className={cn(
-                    "grid transition-all duration-300 ease-in-out font-medium text-muted-foreground text-sm sm:text-base px-6",
-                    isOpen
-                      ? "grid-rows-[1fr] pb-6 opacity-100"
-                      : "grid-rows-[0fr] opacity-0",
-                  )}
-                >
-                  <div className="overflow-hidden leading-relaxed">
-                    {faq.answer}
+                  >
+                    <ChevronDown
+                      className={cn(
+                        "w-4 h-4 text-muted-foreground",
+                        isOpen && "text-primary",
+                      )}
+                    />
                   </div>
                 </div>
+                {isOpen && (
+                  <div className="px-6 pb-6 pt-0 text-sm text-muted-foreground font-medium leading-relaxed border-t border-border/20 mt-2">
+                    <p className="pt-4">{faq.answer}</p>
+                  </div>
+                )}
               </Card>
             );
           })}

@@ -3,15 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Plus,
-  LogOut,
-  Search,
-  PanelLeft,
-  Download,
-  Menu,
-  Crown,
-} from "lucide-react";
+import { Plus, LogOut, Search, PanelLeft, Menu, Crown } from "lucide-react";
 import Logo from "@/components/ui/logo";
 import { signOut } from "@/app/login/actions";
 import SidebarPanel from "./sidebar-panel";
@@ -185,7 +177,7 @@ export default function DashboardLayoutClient({
                   <Plus className="w-5 h-5" />
                 </Link>
                 <div className="absolute left-full top-1/2 -translate-y-1/2 ml-4 px-3 py-1.5 bg-zinc-950 text-white text-xs font-bold rounded-md shadow-lg opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all whitespace-nowrap z-100 flex items-center gap-2">
-                  New chat{" "}
+                  New Chat{" "}
                   <span className="text-white/50 font-sans text-[10px]">
                     Ctrl+⇧+O
                   </span>
@@ -200,7 +192,7 @@ export default function DashboardLayoutClient({
                 )}
               >
                 <Plus className="w-4 h-4" strokeWidth={2.5} />
-                New Transformation
+                New Chat
               </Link>
             )}
           </div>
