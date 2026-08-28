@@ -93,7 +93,7 @@ export function WorkspaceWelcome({
   };
 
   return (
-    <div className="max-w-4xl w-full mx-auto px-6 sm:px-8 py-0 flex-1 flex flex-col items-center justify-center">
+    <div className="max-w-4xl w-full mx-auto px-6 md:px-8 md:mt-2 py-0 flex-1 flex flex-col items-center justify-center">
       {/* Welcome Header */}
       {isFirstVisit ? (
         <div className="text-center mb-8 animate-fade-in-up delay-75 flex flex-col items-center">
@@ -127,7 +127,7 @@ export function WorkspaceWelcome({
       )}
 
       {/* Input Card */}
-      <div className="w-full bg-card/65 dark:bg-card/30 backdrop-blur-md border border-border/40 shadow-lg rounded-2xl p-6 transition-all duration-300 hover:shadow-xl focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20 animate-fade-in-up delay-150">
+      <div className="w-full bg-card/65 dark:bg-card/30 backdrop-blur-md border border-border/40 shadow-lg rounded-xl px-5 pt-5 pb-3.5 transition-all duration-300 hover:shadow-xl focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20 animate-fade-in-up delay-150">
         <WorkspaceInputForm
           onSubmit={onSubmit}
           rawText={rawText}

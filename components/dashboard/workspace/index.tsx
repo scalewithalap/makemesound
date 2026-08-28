@@ -1482,7 +1482,7 @@ export default function Workspace({
       {/* Floating Interactive Input Box (Only when message logs are present) */}
       {workspaceTab === "transform" && hasMessages && (
         <div className="sticky bottom-0 left-0 w-full bg-linear-to-t from-background via-background to-transparent pt-12 pb-6 px-4">
-          <div className="max-w-3xl w-full mx-auto bg-card border border-border shadow-lg rounded-2xl p-6 transition-all duration-300 focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20">
+          <div className="max-w-3xl w-full mx-auto bg-card border border-border shadow-lg rounded-xl px-6 transition-all duration-300 focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20">
             <WorkspaceInputForm
               onSubmit={handleTransform}
               rawText={rawText}

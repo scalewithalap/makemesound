@@ -6,9 +6,10 @@ import {
   Mic,
   Loader2,
   ChevronDown,
-  Check,
   SendHorizonal,
   AudioWaveform,
+  Square,
+  CircleCheckBig,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -302,7 +303,7 @@ export function WorkspaceInputForm({
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-3">
+    <form onSubmit={onSubmit}>
       {/* Hidden file input */}
       <input
         type="file"
@@ -315,9 +316,9 @@ export function WorkspaceInputForm({
       {/* Textarea wrapped in glowing box when recording */}
       <div
         className={cn(
-          "rounded-xl transition-all duration-350 ease-out",
+          "rounded-lg transition-all duration-350 ease-out",
           isRecording &&
-            "ring-2 ring-rose-500/30 p-2.5 -m-2.5 bg-rose-500/5 shadow-[0_0_15px_rgba(239,68,68,0.15)]",
+            "ring-2 ring-rose-500/30 p-2.5 -mt-2.5 -mx-2.5 bg-rose-500/5 shadow-[0_0_15px_rgba(239,68,68,0.15)]",
         )}
       >
         <Textarea
@@ -333,13 +334,13 @@ export function WorkspaceInputForm({
             }
           }}
           className={cn(
-            "w-full text-base md:text-lg bg-transparent dark:bg-transparent border-0 p-0 focus-visible:ring-0 focus-visible:border-transparent leading-tight text-foreground min-h-18.75 max-h-50 resize-none",
+            "w-full text-base md:text-lg bg-transparent dark:bg-transparent border-0 p-0 focus-visible:ring-0 focus-visible:border-transparent leading-tight text-foreground min-h-25 max-h-50 resize-none",
             textareaClassName,
           )}
         />
       </div>
 
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-4 mt-2.5">
         {/* Left: Input Helpers [attachment/volume] & Character Count */}
         <div className="flex items-center gap-2 select-none">
           {/* Attachment button */}
@@ -366,7 +367,7 @@ export function WorkspaceInputForm({
           {rawText.length > 0 && (
             <span
               className={cn(
-                "text-xs font-body font-semibold ml-2",
+                "text-xs font-body font-semibold ml-2 leading-none",
                 rawText.length > currentMaxChars
                   ? "text-rose-500 font-extrabold animate-pulse"
                   : rawText.length > currentMaxChars * 0.8
@@ -406,9 +407,9 @@ export function WorkspaceInputForm({
             </button>
 
             {isOpen && (
-              <div className="absolute bottom-full mb-2 right-0 min-w-55 bg-background backdrop-blur-xl border border-border shadow-lg shadow-primary/5 rounded-lg p-1.5 pt-2.5 z-50 animate-in fade-in zoom-in-95 duration-200 select-none">
-                <div className="text-xs text-muted-foreground/80 font-medium px-2.5 pb-1">
-                  Select Tone Style
+              <div className="absolute bottom-full mb-2 right-0 min-w-55 bg-background backdrop-blur-xl border border-border shadow-lg shadow-primary/5 rounded-lg p-1.5 pt-2.5 animate-in fade-in zoom-in-95 duration-200 select-none">
+                <div className="text-xs text-muted-foreground/80 font-medium px-2.5 pb-0.75">
+                  Select Style
                 </div>
                 {TONE_PRESETS.find((g) => g.group === parentTone)?.options.map(
                   (opt) => {
@@ -422,7 +423,7 @@ export function WorkspaceInputForm({
                           setIsOpen(false);
                         }}
                         className={cn(
-                          "w-full text-left px-2.5 py-1.75 text-sm transition-all rounded-md cursor-pointer flex items-center justify-between gap-2 mt-0.5",
+                          "w-full text-left px-2.5 py-1.5 text-sm transition-all rounded-sm cursor-pointer flex items-center justify-between gap-2 mt-0.75",
                           isSelected
                             ? "bg-primary/10 text-primary font-semibold"
                             : "text-foreground/80 hover:bg-muted hover:text-foreground font-medium",
@@ -430,7 +431,7 @@ export function WorkspaceInputForm({
                       >
                         <span className="truncate">{opt.label}</span>
                         {isSelected && (
-                          <Check className="w-4 h-4 text-primary shrink-0" />
+                          <CircleCheckBig className="w-4 h-4 text-primary shrink-0" />
                         )}
                       </button>
                     );
@@ -469,7 +470,6 @@ export function WorkspaceInputForm({
                       ? "bg-rose-600 hover:bg-rose-700 text-white animate-pulse shadow-md shadow-rose-500/20 border-rose-500"
                       : "text-muted-foreground hover:text-foreground",
                   )}
-                  title="Press or hold to record"
                   onPointerDown={(e) => handlePointerDown(e, "append")}
                   onPointerUp={handlePointerUp}
                   onPointerLeave={handlePointerLeave}
@@ -480,6 +480,8 @@ export function WorkspaceInputForm({
                 >
                   {isTranscribing && recordingMode === "append" ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : isRecording && recordingMode === "append" ? (
+                    <Square className="w-3 h-3 fill-current text-rose-600 dark:text-rose-400" />
                   ) : (
                     <Mic className="w-4 h-4" />
                   )}
@@ -502,12 +504,13 @@ export function WorkspaceInputForm({
             )}
             <div className="relative group/tooltip">
               <Button
-                type={rawText.trim() ? "submit" : "button"}
+                type={rawText.trim() && !isRecording ? "submit" : "button"}
                 data-mode="dictate"
                 disabled={
                   isStreaming ||
                   isPending ||
                   (rawText.trim().length > 0 &&
+                    !isRecording &&
                     rawText.length > currentMaxChars) ||
                   (isRecording && recordingMode !== "dictate")
                 }
@@ -519,24 +522,42 @@ export function WorkspaceInputForm({
                     recordingMode === "dictate" &&
                     "bg-rose-600 hover:bg-rose-700 text-white animate-pulse shadow-md shadow-rose-500/20 border-rose-500",
                 )}
-                title={rawText.trim() ? "Send" : "Use Voice Mode"}
+                title={
+                  isRecording && recordingMode === "dictate"
+                    ? "Stop Recording"
+                    : rawText.trim()
+                      ? "Send"
+                      : "Use Voice Mode"
+                }
                 onPointerDown={(e) => {
-                  if (!rawText.trim()) {
+                  if (
+                    !rawText.trim() ||
+                    (isRecording && recordingMode === "dictate")
+                  ) {
                     handlePointerDown(e, "dictate");
                   }
                 }}
                 onPointerUp={(e) => {
-                  if (!rawText.trim()) {
+                  if (
+                    !rawText.trim() ||
+                    (isRecording && recordingMode === "dictate")
+                  ) {
                     handlePointerUp(e);
                   }
                 }}
                 onPointerLeave={() => {
-                  if (!rawText.trim()) {
+                  if (
+                    !rawText.trim() ||
+                    (isRecording && recordingMode === "dictate")
+                  ) {
                     handlePointerLeave();
                   }
                 }}
                 onClick={(e) => {
-                  if (!rawText.trim()) {
+                  if (
+                    !rawText.trim() ||
+                    (isRecording && recordingMode === "dictate")
+                  ) {
                     e.preventDefault();
                   }
                 }}
@@ -545,6 +566,8 @@ export function WorkspaceInputForm({
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 ) : isTranscribing && recordingMode === "dictate" ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : isRecording && recordingMode === "dictate" ? (
+                  <Square className="w-3.5 h-3.5 fill-current" />
                 ) : rawText.trim() ? (
                   <SendHorizonal className="w-3.5 h-3.5" />
                 ) : (
@@ -552,10 +575,10 @@ export function WorkspaceInputForm({
                 )}
               </Button>
               <div className="absolute bottom-full right-0 mb-2 px-2.5 py-1 bg-surface-3 text-foreground text-sm font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
-                {rawText.trim()
-                  ? "Send (Ctrl + Enter)"
-                  : isRecording && recordingMode === "dictate"
-                    ? "Stop Recording"
+                {isRecording && recordingMode === "dictate"
+                  ? "Stop Recording"
+                  : rawText.trim()
+                    ? "Send (Ctrl + Enter)"
                     : "Use Voice Mode"}
               </div>
             </div>

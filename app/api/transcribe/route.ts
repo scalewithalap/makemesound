@@ -7,10 +7,10 @@ import { type TierName } from "@/lib/config/tier-limits";
  * POST /api/transcribe
  *
  * Accepts a base64-encoded audio blob and returns transcribed text
- * using OpenRouter's Whisper model (configurable via OPENROUTER_WHISPER_MODEL env).
+ * using Deepgram's Nova-3 model for speech-to-text.
  *
  * Request body (JSON):
- *   { audioData: string (base64), format: string ("webm"|"wav"|"mp3"|"ogg") }
+ *   { audioData: string (base64), format: string ("webm"|"wav"|"mp3"|"ogg"|"m4a") }
  *
  * Response (JSON):
  *   { text: string }
@@ -67,42 +67,50 @@ export async function POST(request: Request) {
     const validFormats = ["webm", "wav", "mp3", "ogg", "flac", "m4a"];
     const audioFormat = validFormats.includes(format) ? format : "webm";
 
-    // 5. Call OpenRouter Whisper API
-    const whisperModel = process.env.OPENROUTER_WHISPER_MODEL;
-    const apiKey = process.env.OPENROUTER_API_KEY;
+    // Map format to MIME type for Deepgram
+    const mimeMap: Record<string, string> = {
+      webm: "audio/webm",
+      wav: "audio/wav",
+      mp3: "audio/mpeg",
+      ogg: "audio/ogg",
+      flac: "audio/flac",
+      m4a: "audio/mp4",
+    };
+    const contentType = mimeMap[audioFormat] || "audio/webm";
+
+    // 5. Call Deepgram Speech-to-Text API (Nova-3)
+    const apiKey = process.env.DEEPGRAM_API_KEY;
 
     if (!apiKey) {
-      console.error("OPENROUTER_API_KEY is not configured");
+      console.error("DEEPGRAM_API_KEY is not configured");
       return NextResponse.json(
         { error: "Transcription service is not configured" },
         { status: 500 },
       );
     }
 
-    const whisperResponse = await fetch(
-      "https://openrouter.ai/api/v1/audio/transcriptions",
+    // Decode base64 audio into a binary buffer
+    const audioBuffer = Buffer.from(audioData, "base64");
+
+    const deepgramModel =
+      process.env.DEEPGRAM_STT_MODEL || "nova-3";
+
+    const deepgramResponse = await fetch(
+      `https://api.deepgram.com/v1/listen?model=${deepgramModel}&smart_format=true&punctuate=true`,
       {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-          "HTTP-Referer": process.env.NEXT_PUBLIC_SITE_URL || "",
-          "X-Title": process.env.NEXT_PUBLIC_APP_NAME || "",
+          Authorization: `Token ${apiKey}`,
+          "Content-Type": contentType,
         },
-        body: JSON.stringify({
-          model: whisperModel,
-          input_audio: {
-            data: audioData,
-            format: audioFormat,
-          },
-        }),
+        body: audioBuffer,
       },
     );
 
-    if (!whisperResponse.ok) {
-      const errorText = await whisperResponse.text();
+    if (!deepgramResponse.ok) {
+      const errorText = await deepgramResponse.text();
       console.error(
-        `Whisper API error (${whisperResponse.status}):`,
+        `Deepgram API error (${deepgramResponse.status}):`,
         errorText,
       );
       return NextResponse.json(
@@ -111,10 +119,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const result = await whisperResponse.json();
+    const result = await deepgramResponse.json();
 
-    // OpenRouter returns { text: "..." } for transcription endpoints
-    const transcribedText = result.text || "";
+    // Deepgram response: results.channels[0].alternatives[0].transcript
+    const transcribedText =
+      result?.results?.channels?.[0]?.alternatives?.[0]?.transcript || "";
 
     return NextResponse.json({ text: transcribedText.trim() });
   } catch (err) {
