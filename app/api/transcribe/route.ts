@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { createServer } from "@/lib/db/supabase";
 import { checkRateLimit } from "@/lib/security/rate-limiter";
-import { type TierName } from "@/lib/config/tier-limits";
+import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * POST /api/transcribe
@@ -13,7 +14,7 @@ import { type TierName } from "@/lib/config/tier-limits";
  *   { audioData: string (base64), format: string ("webm"|"wav"|"mp3"|"ogg"|"m4a") }
  *
  * Response (JSON):
- *   { text: string }
+ *   { text: string, used?: number, limit?: number }
  */
 export async function POST(request: Request) {
   try {
@@ -40,7 +41,7 @@ export async function POST(request: Request) {
       tier = "free";
     }
 
-    // 3. Rate limit check
+    // 3. General burst rate limit check (requests per minute)
     const rateLimitResult = await checkRateLimit(user.id, tier);
     if (!rateLimitResult.allowed) {
       return NextResponse.json(
@@ -53,7 +54,50 @@ export async function POST(request: Request) {
       );
     }
 
-    // 4. Parse request body
+    // 4. Daily dictation limit check (Supabase analytics_events)
+    const dailyLimit = TIER_LIMITS[tier].dailyTransformations;
+
+    // Count successful dictations today for this user (UTC)
+    const { count: todayDictationCount, error: countError } = await supabase
+      .from("analytics_events")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user.id)
+      .eq("event_type", "dictation.completed")
+      .gte(
+        "created_at",
+        new Date(new Date().setUTCHours(0, 0, 0, 0)).toISOString(),
+      );
+
+    if (countError) {
+      console.error("Error checking daily dictation limit:", countError);
+    }
+
+    if (dailyLimit !== Infinity && (todayDictationCount || 0) >= dailyLimit) {
+      await trackEvent(
+        "dictation.limit_hit",
+        {
+          limitType: "daily_limit",
+          tier,
+          used: todayDictationCount || 0,
+          limit: dailyLimit,
+        },
+        user.id,
+      );
+
+      return NextResponse.json(
+        {
+          error: "daily_limit",
+          limit: dailyLimit,
+          used: todayDictationCount || 0,
+          tier,
+          message: `Daily dictation limit reached (${dailyLimit} recordings) for the ${TIER_LIMITS[tier].label} tier. Upgrade for more voice time.`,
+          upgradeUrl: "/pricing",
+        },
+        { status: 429 },
+      );
+    }
+
+    // 5. Parse request body
     const body = await request.json();
     const { audioData, format } = body;
 
@@ -78,7 +122,7 @@ export async function POST(request: Request) {
     };
     const contentType = mimeMap[audioFormat] || "audio/webm";
 
-    // 5. Call Deepgram Speech-to-Text API (Nova-3)
+    // 6. Call Deepgram Speech-to-Text API (Nova-3)
     const apiKey = process.env.DEEPGRAM_API_KEY;
 
     if (!apiKey) {
@@ -122,10 +166,28 @@ export async function POST(request: Request) {
     const result = await deepgramResponse.json();
 
     // Deepgram response: results.channels[0].alternatives[0].transcript
-    const transcribedText =
-      result?.results?.channels?.[0]?.alternatives?.[0]?.transcript || "";
+    const transcribedText = (
+      result?.results?.channels?.[0]?.alternatives?.[0]?.transcript || ""
+    ).trim();
 
-    return NextResponse.json({ text: transcribedText.trim() });
+    // 7. Track successful dictation event if text was transcribed
+    if (transcribedText) {
+      await trackEvent(
+        "dictation.completed",
+        {
+          tier,
+          charCount: transcribedText.length,
+          format: audioFormat,
+        },
+        user.id,
+      );
+    }
+
+    return NextResponse.json({
+      text: transcribedText,
+      used: (todayDictationCount || 0) + (transcribedText ? 1 : 0),
+      limit: dailyLimit,
+    });
   } catch (err) {
     console.error("Error in transcribe API:", err);
     const message = err instanceof Error ? err.message : String(err);

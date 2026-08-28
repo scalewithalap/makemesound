@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { Check, Copy } from "lucide-react";
 
@@ -42,12 +42,13 @@ const PREVIEW_TONES = [
   },
 ];
 
-const DRAFT_TEXT = "I've told you three times already. I'm not going to keep repeating myself. Do your job so we can launch this.";
+const DRAFT_TEXT =
+  "I've told you three times already. I'm not going to keep repeating myself. Do your job so we can launch this.";
 
 export default function InteractivePreview() {
   const [activeTone, setActiveTone] = useState("cool");
   const [copied, setCopied] = useState(false);
-  
+
   const [displayedInput, setDisplayedInput] = useState("");
   const [displayedOutput, setDisplayedOutput] = useState("");
   const [isInputTypingComplete, setIsInputTypingComplete] = useState(false);
@@ -97,13 +98,15 @@ export default function InteractivePreview() {
         index++;
       } else {
         if (outputIntervalRef.current) clearInterval(outputIntervalRef.current);
-        
+
         // After typing completes, start the auto-cycle timeout (if not overridden by user)
         if (!userOverridden) {
           if (cycleTimeoutRef.current) clearTimeout(cycleTimeoutRef.current);
           cycleTimeoutRef.current = setTimeout(() => {
             setActiveTone((prevTone) => {
-              const currentIndex = PREVIEW_TONES.findIndex((t) => t.id === prevTone);
+              const currentIndex = PREVIEW_TONES.findIndex(
+                (t) => t.id === prevTone,
+              );
               const nextIndex = (currentIndex + 1) % PREVIEW_TONES.length;
               return PREVIEW_TONES[nextIndex].id;
             });
@@ -155,7 +158,7 @@ export default function InteractivePreview() {
       </div>
 
       {/* Floating Cards Workspace Stack */}
-      <div className="relative min-h-[440px] md:min-h-[340px] flex flex-col items-center">
+      <div className="relative min-h-110 md:min-h-85 flex flex-col items-center">
         {/* Card 1: Input Card (Floats on Top) */}
         <div className="w-full max-w-2xl bg-card/80 dark:bg-card/50 backdrop-blur-md border border-border/50 rounded-2xl p-6 shadow-neo z-10 transition-all duration-300 hover:scale-[1.005]">
           <div className="flex items-center justify-between border-b border-border/10 pb-3 mb-4">
@@ -168,10 +171,10 @@ export default function InteractivePreview() {
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
             </div>
           </div>
-          <p className="text-foreground/90 text-sm sm:text-base leading-relaxed font-medium italic min-h-[48px]">
+          <p className="text-foreground/90 text-sm sm:text-base leading-relaxed font-medium italic min-h-12">
             "{displayedInput}"
             {!isInputTypingComplete && (
-              <span className="inline-block w-[2px] h-[15px] ml-0.5 animate-pulse align-middle bg-rose-500" />
+              <span className="inline-block w-0.5 h-3.75 ml-0.5 animate-pulse align-middle bg-rose-500" />
             )}
           </p>
         </div>
@@ -228,10 +231,10 @@ export default function InteractivePreview() {
                   </div>
                 </div>
 
-                <p className="text-foreground text-sm sm:text-base leading-relaxed font-semibold min-h-[48px]">
+                <p className="text-foreground text-sm sm:text-base leading-relaxed font-semibold min-h-12">
                   {isActive ? displayedOutput : tone.text}
                   {isActive && displayedOutput.length < tone.text.length && (
-                    <span className="inline-block w-[2px] h-[15px] ml-0.5 animate-pulse align-middle bg-primary" />
+                    <span className="inline-block w-0.5 h-3.75 ml-0.5 animate-pulse align-middle bg-primary" />
                   )}
                 </p>
               </div>

@@ -3,15 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  History,
-  Heart,
-  MoreVertical,
-  Trash2,
-  Edit3,
-  HeartOff,
-  HeartPulse,
-} from "lucide-react";
+import { History, Heart, MoreVertical, Trash2, Edit3 } from "lucide-react";
 import FavoritesTab from "../tabs/favorites";
 import { cn } from "@/lib/utils";
 import { useToast } from "../../ui/toast";
@@ -345,7 +337,7 @@ export default function SidebarPanel({
     }
   };
 
-  const handleTouchEnd = (e: React.TouchEvent, id: string) => {
+  const handleTouchEnd = (_e: React.TouchEvent, id: string) => {
     setTouchStartX(null);
     const currentOffset = swipeOffset[id] || 0;
 

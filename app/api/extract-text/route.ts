@@ -2,6 +2,12 @@ import { NextResponse } from "next/server";
 import { createServer } from "@/lib/db/supabase";
 import { TIER_LIMITS, type TierName } from "@/lib/config/tier-limits";
 import { checkRateLimit } from "@/lib/security/rate-limiter";
+import { generateText } from "ai";
+import {
+  getGoogleGenAIClient,
+  getCloudflareAIClient,
+  getVisionModelConfig,
+} from "@/lib/ai/providers";
 
 // Max raw file size (10MB) to prevent abuse before processing
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
@@ -169,67 +175,86 @@ export async function POST(request: Request) {
 }
 
 /**
- * Extract text from an image using OpenRouter vision model (OCR).
- * The model is configurable via OPENROUTER_VISION_MODEL env var.
+ * Extract text from an image using Google AI Studio (gemini-3.1-flash-lite)
+ * with automatic fallback to Cloudflare AI Gateway vision model.
  */
 async function extractTextFromImage(
   buffer: Buffer,
   mimeType: string,
 ): Promise<string> {
-  const visionModel = process.env.OPENROUTER_VISION_MODEL;
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const { primaryModel, backupModel } = getVisionModelConfig();
+  const geminiApiKey = process.env.GEMINI_API_KEY;
+  const cfAccount = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const cfToken =
+    process.env.CLOUDFLARE_API_TOKEN || process.env.CLOUDFLARE_API_KEY;
 
-  if (!apiKey) {
-    throw new Error("Vision service is not configured (missing API key)");
+  const promptText =
+    "Extract ALL text from this image exactly as written. Return ONLY the extracted text, nothing else. If there is no text in the image, return an empty string. Do not add any commentary, labels, or formatting — just the raw text content.";
+
+  // 1. Attempt Primary: Google AI Studio via official @google/genai SDK
+  if (geminiApiKey) {
+    try {
+      const ai = getGoogleGenAIClient();
+      const response = await ai.models.generateContent({
+        model: primaryModel,
+        contents: [
+          {
+            inlineData: {
+              data: buffer.toString("base64"),
+              mimeType: mimeType || "image/jpeg",
+            },
+          },
+          promptText,
+        ],
+        config: {
+          temperature: 0,
+        },
+      });
+
+      return (response.text || "").trim();
+    } catch (primaryErr) {
+      console.warn(
+        `Google AI Studio OCR (${primaryModel}) failed. Falling back to Cloudflare...`,
+        primaryErr,
+      );
+    }
   }
 
-  // Convert image to base64 data URL
-  const base64Image = buffer.toString("base64");
-  const dataUrl = `data:${mimeType};base64,${base64Image}`;
-
-  const response = await fetch(
-    "https://openrouter.ai/api/v1/chat/completions",
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-        "HTTP-Referer": process.env.NEXT_PUBLIC_SITE_URL || "",
-        "X-Title": process.env.NEXT_PUBLIC_APP_NAME || "",
-      },
-      body: JSON.stringify({
-        model: visionModel,
+  // 2. Attempt Backup: Cloudflare AI Gateway / Workers AI
+  if (cfAccount && cfToken) {
+    try {
+      const cfClient = getCloudflareAIClient();
+      const { text } = await generateText({
+        model: cfClient(backupModel),
         messages: [
           {
             role: "user",
             content: [
               {
                 type: "text",
-                text: "Extract ALL text from this image exactly as written. Return ONLY the extracted text, nothing else. If there is no text in the image, return an empty string. Do not add any commentary, labels, or formatting — just the raw text content.",
+                text: promptText,
               },
               {
-                type: "image_url",
-                image_url: {
-                  url: dataUrl,
-                },
+                type: "image",
+                image: buffer,
               },
             ],
           },
         ],
         temperature: 0,
-        max_tokens: 4096,
-      }),
-    },
-  );
+      });
 
-  if (!response.ok) {
-    const errorText = await response.text();
-    console.error(`Vision API error (${response.status}):`, errorText);
-    throw new Error("Failed to extract text from image. Please try again.");
+      return (text || "").trim();
+    } catch (backupErr) {
+      console.error(
+        `Cloudflare Vision OCR (${backupModel}) error:`,
+        backupErr,
+      );
+      throw new Error("Failed to extract text from image. Please try again.");
+    }
   }
 
-  const result = await response.json();
-  const text = result.choices?.[0]?.message?.content || "";
-
-  return text.trim();
+  throw new Error(
+    "Vision service is not configured (missing Gemini or Cloudflare credentials)",
+  );
 }

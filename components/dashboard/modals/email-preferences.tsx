@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { X, Mail, Loader2, Settings } from "lucide-react";
 import { useToast } from "@/components/ui/toast";
 
@@ -126,7 +126,7 @@ export default function EmailPreferencesModal({
                 <span className="block text-xs font-bold text-zinc-900 leading-tight">
                   Weekly Stats Digest
                 </span>
-                <span className="block text-[11px] text-zinc-400 leading-normal max-w-[240px]">
+                <span className="block text-[11px] text-zinc-400 leading-normal max-w-60">
                   Recap your transformations count, favorite tones, templates,
                   and streak freeze protections.
                 </span>
@@ -152,7 +152,7 @@ export default function EmailPreferencesModal({
                 <span className="block text-xs font-bold text-zinc-900 leading-tight">
                   Product Updates & Marketing
                 </span>
-                <span className="block text-[11px] text-zinc-400 leading-normal max-w-[240px]">
+                <span className="block text-[11px] text-zinc-400 leading-normal max-w-60">
                   Receive updates about new tone settings, product features, and
                   promotional discounts.
                 </span>

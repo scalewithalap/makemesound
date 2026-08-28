@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Download, Search, Info, Calendar, User, Eye } from "lucide-react";
 
 export interface LoggedEvent {
@@ -187,7 +187,7 @@ export default function AnalyticsClient({
                     </td>
 
                     {/* User Profile Info */}
-                    <td className="p-4 sm:p-5 max-w-[200px] truncate">
+                    <td className="p-4 sm:p-5 max-w-50 truncate">
                       {e.userId ? (
                         <div className="flex items-center gap-1.5">
                           <User className="w-3.5 h-3.5 text-zinc-600" />
@@ -204,7 +204,7 @@ export default function AnalyticsClient({
                     </td>
 
                     {/* Session ID */}
-                    <td className="p-4 sm:p-5 text-zinc-500 font-sans text-[10px] truncate max-w-[120px]">
+                    <td className="p-4 sm:p-5 text-zinc-500 font-sans text-[10px] truncate max-w-30">
                       {e.sessionId || "none"}
                     </td>
 
@@ -266,7 +266,7 @@ export default function AnalyticsClient({
             </div>
 
             {/* JSON Viewer */}
-            <div className="flex-1 overflow-y-auto bg-black/60 border border-zinc-900 rounded-2xl p-4 font-sans text-[11px] text-violet-300 leading-relaxed max-h-[400px]">
+            <div className="flex-1 overflow-y-auto bg-black/60 border border-zinc-900 rounded-2xl p-4 font-sans text-[11px] text-violet-300 leading-relaxed max-h-100">
               <pre className="whitespace-pre-wrap">
                 {JSON.stringify(viewingData.eventData, null, 2)}
               </pre>

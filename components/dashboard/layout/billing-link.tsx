@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import CancelFlow from "../modals/cancellation";
 
 interface BillingLinkProps {

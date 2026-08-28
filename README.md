@@ -1,10 +1,19 @@
-# Make Me Sound — Stop Overthinking. Just Send. (makemesound.xyz)
+# Make Me Sound — Send Messages Without Overthinking. (makemesound.xyz)
 
-**Make Me Sound** is an AI-powered communication copilot built to help you stop overthinking and just send. Powered by cutting-edge streaming language models via OpenRouter, it instantly translates your raw drafts into 105 sophisticated tone variations. With a striking Neo-Brutalist design, lightning-fast multi-stream interactions, and robust privacy, Make Me Sound gives you absolute control over your voice.
+**Make Me Sound** is an AI-powered communication copilot built to help you stop overthinking and just send. Powered by cutting-edge streaming language models via Google AI Studio with Cloudflare AI Gateway fallback resilience and Deepgram voice transcription, it instantly translates your raw drafts into 105 sophisticated tone variations. With a striking Neo-Brutalist design, lightning-fast multi-stream interactions, and robust privacy, Make Me Sound gives you absolute control over your voice.
 
 ---
 
 ## ✨ Core Features & Architecture
+
+### 🚫 100% Humanized Writing (We Hate AI Slop)
+
+Generic AI tools sound like robotic corporate brochures filled with bloated buzzwords and empty puffery. Make Me Sound is built from the ground up to produce **authentic human writing**:
+- **Banned AI Tell-Words:** Strictly prohibits over 28 hallmark AI cliché terms (`delve`, `tapestry`, `testament`, `underscore`, `vibrant`, `pivotal`, `crucial`, `robust`, `landscape`, `interplay`, `foster`, `showcase`, `nestled`, `boasts`, etc.).
+- **No Promotional Puffery:** Strips hollow modifiers (`revolutionary`, `paramount`, `dynamic`) and replaces them with concrete, direct verbs.
+- **Natural Human Punctuation:** Bans unnatural em dashes (`—`) and en dashes (`–`) in transformed output.
+- **Zero Trailing Participle Fluff:** Eliminates robotic trailing `-ing` clauses (`...ensuring alignment across all stakeholders`).
+- **Google Implicit Prefix Caching:** Uses a static invariant prefix (>4,100 tokens) with 15 rich domain examples, unlocking Google Gemini's 75% prompt cache discount.
 
 ### 🧠 The Tone Matrix (105 Nuanced Styles)
 
@@ -39,7 +48,7 @@ To power these nuanced tones securely, the translation pipeline employs a multi-
 
 - **Parallel Generation:** Depending on your subscription tier (Free, Silver, Gold), the engine streams 2 to 3 distinct variations of your text simultaneously using sequential stream merging.
 - **Sub-400ms Response:** Direct streaming APIs ensure your transformations appear in real-time, instantly ready to copy.
-- **Model Fallbacks:** Robust fallback architecture ensures high availability through OpenRouter.
+- **Model Fallbacks:** Robust fallback architecture ensures high availability through Cloudflare AI Gateway.
 
 ### 🎨 Elegant Workspace & Dashboard
 
@@ -87,7 +96,7 @@ Make Me Sound is expanding beyond the web dashboard to become an omnipresent com
 
 - **Framework:** Next.js 16 (App Router) / React 19
 - **Styling:** Tailwind CSS v4 & custom Neo-Brutalist themes
-- **AI Integration:** Vercel AI SDK & OpenRouter (OpenAI-compatible)
+- **AI Integration:** Google GenAI SDK (@google/genai), Vercel AI SDK (@ai-sdk/openai), Cloudflare AI Gateway, Deepgram
 - **Database & Auth:** Supabase (SSR Auth, Postgres, Storage, RLS)
 - **Rate Limiting:** Upstash Redis
 - **Payments:** Lemonsqueezy

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { createBrowserClient } from "@supabase/ssr";
 import { Link2, Unlink, Loader2, AlertTriangle } from "lucide-react";
 import { useToast } from "@/components/ui/toast";

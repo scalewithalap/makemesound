@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Search, History, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -58,7 +58,7 @@ export default function SearchModal({
           </div>
         </div>
 
-        <div className="max-h-[350px] overflow-y-auto p-2 bg-background">
+        <div className="max-h-87.5 overflow-y-auto p-2 bg-background">
           {filteredConversations.length > 0 ? (
             <div className="space-y-1">
               {filteredConversations.map((conv) => (

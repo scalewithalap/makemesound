@@ -28,44 +28,49 @@ export default function FeaturesBento() {
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Card 1: 6 Diverse Tones (Large - span 2 cols on md) */}
-          <Card className="md:col-span-2 p-8 glass-card flex flex-col justify-between overflow-hidden relative group hover:scale-[1.005] hover:shadow-lg transition-all duration-300">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-[80px] pointer-events-none group-hover:bg-primary/8 transition-colors" />
+          {/* Card 1: 100% Humanized Anti-AI Slop (Large - span 2 cols on md) */}
+          <Card className="md:col-span-2 p-8 glass-card flex flex-col justify-between overflow-hidden relative group hover:scale-[1.005] hover:shadow-lg transition-all duration-300 border-primary/20 bg-primary/2">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-primary/10 rounded-full blur-[80px] pointer-events-none group-hover:bg-primary/15 transition-colors" />
             <div>
-              <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-6">
-                <Sparkles className="w-6 h-6" />
+              <div className="flex items-center justify-between gap-4 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <span className="px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-black uppercase tracking-wider">
+                  We Hate AI Slop
+                </span>
               </div>
-              <h3 className="font-extrabold text-2xl text-foreground mb-3">
-                Six voices at your fingertips
+              <h3 className="font-extrabold text-2xl sm:text-3xl text-foreground mb-3">
+                100% Humanized. Zero AI Slop.
               </h3>
-              <p className="text-muted-foreground font-medium leading-relaxed max-w-lg mb-6 text-sm">
-                Pivot your writing from angry to polite, romantic to flirty, or
-                casual to professional instantly. Hand-crafted presets deliver
-                precise linguistic nuances matching your target style.
+              <p className="text-muted-foreground font-medium leading-relaxed max-w-xl mb-6 text-sm sm:text-base">
+                Ever notice how generic AI sounds like a robot trying to write a corporate brochure? We built MakeMeSound to kill AI clichés. Our engine bans over 28 robotic tell-words, eliminates fake puffery, strips unnatural em dashes, and writes with natural human cadence.
               </p>
             </div>
 
-            {/* Interactive tone tags preview */}
-            <div className="flex flex-wrap gap-2.5 pt-4">
-              {[
-                { name: "Polite", icon: Smile },
-                { name: "Flirty", icon: Heart },
-                { name: "Casual Cool", icon: Sparkles },
-                { name: "Romantic", icon: Heart },
-                { name: "Angry", icon: Flame },
-                { name: "Professional", icon: Briefcase },
-              ].map((tone, idx) => {
-                const Icon = tone.icon;
-                return (
+            {/* Banned Slop Words Pill Display */}
+            <div className="space-y-2 pt-2">
+              <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                Banned Robotic Tells We Refuse to Generate:
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  "delve into",
+                  "rich tapestry",
+                  "stands as a testament",
+                  "crucial role",
+                  "robust landscape",
+                  "fostering synergy",
+                  "em dashes (—)",
+                ].map((word, idx) => (
                   <span
                     key={idx}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-card/65 border border-border/40 text-foreground/80 hover:bg-primary/10 hover:border-primary/20 hover:text-primary transition-all cursor-default"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-rose-500/5 dark:bg-rose-950/30 border border-rose-500/20 text-rose-600 dark:text-rose-300 line-through decoration-rose-500/70 cursor-default"
                   >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{tone.name}</span>
+                    <span>{word}</span>
                   </span>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </Card>
 
@@ -113,30 +118,42 @@ export default function FeaturesBento() {
             </div>
           </Card>
 
-          {/* Card 4: Secure Database Sync (Large - span 2 cols on md) */}
+          {/* Card 4: 105 Nuanced Tone Styles (Large - span 2 cols on md) */}
           <Card className="md:col-span-2 p-8 glass-card flex flex-col justify-between overflow-hidden relative group hover:scale-[1.005] hover:shadow-lg transition-all duration-300">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-[80px] pointer-events-none group-hover:bg-emerald-500/8 transition-colors" />
+            <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-[80px] pointer-events-none group-hover:bg-primary/8 transition-colors" />
             <div>
-              <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200/50 dark:border-emerald-900/40 flex items-center justify-center text-emerald-700 dark:text-emerald-300 mb-6">
-                <ShieldCheck className="w-6 h-6" />
+              <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-6">
+                <Sparkles className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-2xl text-foreground mb-3">
-                Your words stay yours. Period.
+                105 Nuanced Voices at Your Fingertips
               </h3>
-              <p className="text-muted-foreground font-medium leading-relaxed max-w-lg text-sm">
-                Your data is fully secure. We leverage advanced Row Level
-                Security (RLS) policies with Supabase DB. This guarantees your
-                private drafts and transformations remain exclusively yours and
-                are never shared or sold.
+              <p className="text-muted-foreground font-medium leading-relaxed max-w-lg mb-6 text-sm">
+                Pivot your writing across 15 core categories and 105 distinct sub-variants. From firm boundaries and executive briefs to playful banter and heartfelt apologies, strike the exact emotional chord you need.
               </p>
             </div>
-            <div className="pt-6 flex items-center gap-4 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200/30 dark:border-emerald-900/20">
-                Supabase Secured
-              </span>
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200/30 dark:border-emerald-900/20">
-                Row Level Security
-              </span>
+
+            {/* Interactive tone tags preview */}
+            <div className="flex flex-wrap gap-2.5 pt-2">
+              {[
+                { name: "Executive Brief", icon: Briefcase },
+                { name: "Playful Banter", icon: Heart },
+                { name: "Firm Boundary", icon: Flame },
+                { name: "Heartfelt Apology", icon: Smile },
+                { name: "Cool Understated", icon: Sparkles },
+                { name: "Contractual Precision", icon: ShieldCheck },
+              ].map((tone, idx) => {
+                const Icon = tone.icon;
+                return (
+                  <span
+                    key={idx}
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-card/65 border border-border/40 text-foreground/80 hover:bg-primary/10 hover:border-primary/20 hover:text-primary transition-all cursor-default"
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{tone.name}</span>
+                  </span>
+                );
+              })}
             </div>
           </Card>
         </div>

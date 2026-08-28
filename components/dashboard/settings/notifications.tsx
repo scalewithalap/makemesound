@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Mail, Loader2 } from "lucide-react";
 import { useToast } from "@/components/ui/toast";
 
@@ -88,7 +88,7 @@ export default function NotificationsSection({
             <span className="block text-xs font-black text-foreground uppercase tracking-wider">
               Weekly Stats Digest
             </span>
-            <span className="block text-[11px] text-muted-foreground font-bold leading-normal max-w-[340px]">
+            <span className="block text-[11px] text-muted-foreground font-bold leading-normal max-w-85">
               Recap your transformations count, favorite tones, templates, and
               streak freeze protections. Sent every Monday.
             </span>
@@ -114,7 +114,7 @@ export default function NotificationsSection({
             <span className="block text-xs font-black text-foreground uppercase tracking-wider">
               Product Updates & Marketing
             </span>
-            <span className="block text-[11px] text-muted-foreground font-bold leading-normal max-w-[340px]">
+            <span className="block text-[11px] text-muted-foreground font-bold leading-normal max-w-85">
               Receive updates about new tone settings, product features, and
               promotional discounts.
             </span>

@@ -100,6 +100,7 @@ export function WorkspaceInputForm({
     isTranscribing,
     elapsedSeconds,
     error: speechError,
+    notice: speechNotice,
     startRecording,
     stopRecording,
   } = useSpeechToText({
@@ -114,6 +115,13 @@ export function WorkspaceInputForm({
       setMode(null);
     }
   }, [speechError, showToast]);
+
+  // Watch for speech notices (e.g. 30s silence auto-stop or max limit)
+  useEffect(() => {
+    if (speechNotice) {
+      showToast(speechNotice, "info");
+    }
+  }, [speechNotice, showToast]);
 
   // Handle click outside Tone dropdown
   useEffect(() => {

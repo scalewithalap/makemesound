@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import { Home, ArrowRight } from "lucide-react";
 import Logo from "@/components/ui/logo";

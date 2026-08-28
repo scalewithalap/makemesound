@@ -2,20 +2,12 @@
 
 import { createServer } from "@/lib/db/supabase";
 import { generateText } from "ai";
-import { createOpenAI } from "@ai-sdk/openai";
 import { revalidatePath } from "next/cache";
-
-// Initialize OpenRouter OpenAI-compatible client
-function getOpenRouterClient() {
-  return createOpenAI({
-    baseURL: "https://openrouter.ai/api/v1",
-    apiKey: process.env.OPENROUTER_API_KEY || "",
-    headers: {
-      "HTTP-Referer": process.env.NEXT_PUBLIC_SITE_URL || "",
-      "X-Title": process.env.NEXT_PUBLIC_APP_NAME || "",
-    },
-  });
-}
+import {
+  getGoogleGenAIClient,
+  getCloudflareAIClient,
+  getTitleModelConfig,
+} from "@/lib/ai/providers";
 
 export async function initiateConversation(rawText: string) {
   const supabase = await createServer();
@@ -30,29 +22,63 @@ export async function initiateConversation(rawText: string) {
   // Fallback title
   let title = "New Transformation";
 
-  // Generate a short 2-4 word title using OpenRouter
+  // Generate a short 2-4 word title using Google AI Studio (with Cloudflare fallback)
   try {
-    const client = getOpenRouterClient();
-    const modelName =
-      process.env.OPENROUTER_FREE_MODEL ||
-      process.env.OPENROUTER_FREE_BACKUP_MODEL;
+    const { primaryModel, backupModel } = getTitleModelConfig();
+    const googleApiKey = process.env.GEMINI_API_KEY;
+    const hasGoogle = !!googleApiKey;
+    const hasCloudflare =
+      !!process.env.CLOUDFLARE_API_TOKEN && !!process.env.CLOUDFLARE_ACCOUNT_ID;
 
-    if (!modelName) {
-      throw new Error("Free model configuration is missing");
+    const systemPrompt =
+      "You are a helpful assistant. Your task is to generate a very short summary title (2 to 4 words max) for the provided email/message draft. Do NOT use quotes, markdown, or end punctuation. Output ONLY the raw title text.";
+
+    let generatedText = "";
+
+    // 1. Attempt Primary: Google AI Studio via official @google/genai SDK
+    if (hasGoogle) {
+      try {
+        const ai = getGoogleGenAIClient();
+        const response = await ai.models.generateContent({
+          model: primaryModel,
+          contents: rawText,
+          config: {
+            systemInstruction: systemPrompt,
+            temperature: 0.2,
+          },
+        });
+        generatedText = (response.text || "").trim();
+      } catch (primaryErr) {
+        console.warn(
+          `Title generation with primary model (${primaryModel}) failed. Falling back to Cloudflare...`,
+          primaryErr,
+        );
+      }
     }
 
-    const { text } = await generateText({
-      model: client(modelName),
-      system:
-        "You are a helpful assistant. Your task is to generate a very short summary title (2 to 4 words max) for the provided email/message draft. Do NOT use quotes, markdown, or end punctuation. Output ONLY the raw title text.",
-      prompt: rawText,
-    });
+    // 2. Attempt Backup: Cloudflare AI Gateway
+    if (!generatedText && hasCloudflare) {
+      try {
+        const cfClient = getCloudflareAIClient();
+        const { text } = await generateText({
+          model: cfClient(backupModel),
+          system: systemPrompt,
+          prompt: rawText,
+        });
+        generatedText = text;
+      } catch (backupErr) {
+        console.error(
+          `Title generation with backup model (${backupModel}) also failed:`,
+          backupErr,
+        );
+      }
+    }
 
-    if (text && text.trim().length > 0) {
-      title = text.trim();
+    if (generatedText && generatedText.trim().length > 0) {
+      title = generatedText.trim();
     }
   } catch (err) {
-    console.error("Error generating title via OpenRouter:", err);
+    console.error("Error generating title:", err);
   }
 
   // Insert conversation

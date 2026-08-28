@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createServer, createAdmin } from "@/lib/db/supabase";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import ImportButton from "@/components/share/import-button";
 import { trackEvent } from "@/lib/analytics";
 import { TONE_PRESETS } from "@/lib/config/tones";

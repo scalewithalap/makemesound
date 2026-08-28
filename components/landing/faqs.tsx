@@ -16,32 +16,37 @@ export default function FAQSection() {
 
   const faqs: FAQItem[] = [
     {
+      question: "What makes MakeMeSound different from standard ChatGPT or AI tools?",
+      answer:
+        "We hate generic AI slop. Standard AI chatbots default to robotic buzzwords ('delve', 'tapestry', 'testament', 'crucial landscape'), hollow puffery, and unnatural grammar. MakeMeSound runs on a specialized human writing engine with 28+ banned machine tells, zero cheesy fillers, and natural human rhythms that sound authentically like you.",
+    },
+    {
       question: "What is MakeMeSound?",
       answer:
-        "MakeMeSound is an AI-powered text transformation copilot. It allows you to paste any message, script, or email draft and instantly rewrite it using 6 distinct tones (like Polite, Flirty, Casual Cool, Romantic, Angry, or Professional) to perfectly match your communication context.",
+        "MakeMeSound is an AI-powered communication copilot. Paste any raw message, email draft, or slack thread and instantly rewrite it across 105 distinct tone variations (from Polite and Flirty to Executive Brief and Firm Boundary) to match your exact context.",
     },
     {
       question: "How does the tone transformation work?",
       answer:
-        "We use state-of-the-art Large Language Models (LLMs) tuned specifically for behavioral and stylistic adjustments. When you select a tone, our engine restructures the wording, politeness levels, and delivery style while preserving your core message.",
+        "We use advanced streaming language models tuned specifically for behavioral and stylistic adjustments. When you pick a tone, our engine restructures phrasing, emotional nuance, and delivery while locking down all factual details, names, numbers, and custom dictionary rules.",
     },
     {
       question: "Is my data and message history secure?",
       answer:
-        "Yes, security is a core priority. We use Supabase Database with strict Row Level Security (RLS) policies. This means only you can view or access your transformation history, and your drafts are never shared or used for unauthorized purposes.",
+        "Yes, security is a core priority. We use Supabase Database with strict Row Level Security (RLS) policies. Only you can view or access your transformation history, and your drafts are never sold or used for public model training.",
     },
     {
-      question: "What AI models are used?",
-      answer: `${TIER_LIMITS.free.name} plan transformations use standard language models. The ${TIER_LIMITS.silver.name} plan upgrades you to premium models like DeepSeek, and the ${TIER_LIMITS.gold.name} plan grants access to our state-of-the-art Ultra models, delivering superior nuance and intelligence.`,
+      question: "What AI models power MakeMeSound?",
+      answer: `${TIER_LIMITS.free.name} transformations run on blazing-fast Google Gemini 3.1 Flash-Lite. ${TIER_LIMITS.silver.name} upgrades you to Gemini 3.5 Flash-Lite with expanded character limits, and ${TIER_LIMITS.gold.name} unlocks Gemini 3.7 Flash for state-of-the-art stylistic nuance with Cloudflare AI Gateway backup failover.`,
     },
     {
       question: "Can I use MakeMeSound for free?",
-      answer: `Yes! Our ${TIER_LIMITS.free.name} plan provides ${TIER_LIMITS.free.dailyTransformations} transformations per day, ${TIER_LIMITS.free.maxCharsPerMessage.toLocaleString()} characters per message, and access to all 6 core tones. You can use it forever without a credit card.`,
+      answer: `Yes! Our ${TIER_LIMITS.free.name} plan provides ${TIER_LIMITS.free.dailyTransformations} transformations per day, ${TIER_LIMITS.free.maxCharsPerMessage.toLocaleString()} characters per message, and access to all core tones forever with no credit card required.`,
     },
     {
       question: "Can I cancel my paid subscription?",
       answer:
-        "Absolutely. You can manage, upgrade, or cancel your subscription at any time via the secure Lemon Squeezy customer portal linked directly from your account settings.",
+        "Absolutely. You can manage, upgrade, or cancel your subscription at any time with a single click via the Lemon Squeezy customer portal in your account settings.",
     },
   ];
 

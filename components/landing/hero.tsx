@@ -20,9 +20,9 @@ export default function HeroSection({ ctaRoute, ctaLabel }: HeroSectionProps) {
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/15 text-xs font-bold text-primary mb-8 animate-fade-in shadow-sm animate-pulse">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/5 border border-primary/15 text-xs font-bold text-primary mb-8 animate-fade-in shadow-sm">
           <Sparkles className="w-3.5 h-3.5 text-primary" />
-          <span>AI-powered tone transformation — loved by 12,000+ users</span>
+          <span>100% Humanized Tone Transformations. Zero AI Slop.</span>
         </div>
 
         {/* Headline */}
@@ -33,7 +33,7 @@ export default function HeroSection({ ctaRoute, ctaLabel }: HeroSectionProps) {
 
         {/* Subtitle */}
         <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mb-10 leading-relaxed font-medium">
-          Paste your rough draft, pick your tone, and get the perfect version in seconds — polite, flirty, professional, or anything in between.
+          Paste your raw draft and pick your vibe. Get natural, human-grade messages in seconds. No robotic buzzwords, no cheesy AI fluff, and zero awkwardness.
         </p>
 
         {/* Actions */}

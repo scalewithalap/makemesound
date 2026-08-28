@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 
-export async function loginWithEmail(prevState: unknown, formData: FormData) {
+export async function loginWithEmail(formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
@@ -27,7 +27,7 @@ export async function loginWithEmail(prevState: unknown, formData: FormData) {
   redirect("/dashboard");
 }
 
-export async function signupWithEmail(prevState: unknown, formData: FormData) {
+export async function signupWithEmail(formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
@@ -86,7 +86,7 @@ export async function signOut() {
   redirect("/login");
 }
 
-export async function resetPassword(prevState: unknown, formData: FormData) {
+export async function resetPassword(_prevState: unknown, formData: FormData) {
   const email = formData.get("email") as string;
 
   if (!email) {
@@ -106,7 +106,7 @@ export async function resetPassword(prevState: unknown, formData: FormData) {
   }
 
   return {
-    success: "If an account exists with that email, you'll receive a password reset link.",
+    success:
+      "If an account exists with that email, you'll receive a password reset link.",
   };
 }
-

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Sparkles, Heart, Shield, Zap, Target } from "lucide-react";
+import { Sparkles, Heart, Shield, Zap, Target, Flame } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,14 @@ export const metadata = {
 
 export default function AboutPage() {
   const values = [
+    {
+      icon: Flame,
+      title: "Zero AI Slop",
+      description:
+        "We hate robotic buzzwords, hollow puffery, and unnatural AI phrasing. Every transformation is engineered to sound authentically human.",
+      colorClass:
+        "bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-900/50",
+    },
     {
       icon: Target,
       title: "Contextual Clarity",
@@ -41,9 +49,9 @@ export default function AboutPage() {
   return (
     <div className="relative min-h-screen bg-background text-foreground font-sans overflow-hidden transition-colors duration-200 py-16 md:py-24">
       {/* Background glow details */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[400px] bg-linear-to-b from-primary/5 via-primary/0 to-transparent blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-100 bg-linear-to-b from-primary/5 via-primary/0 to-transparent blur-[120px] pointer-events-none" />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Intro */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/20 text-xs font-bold text-primary mb-6">
@@ -69,12 +77,12 @@ export default function AboutPage() {
             to draft a professional update to an executive, joke with a
             coworker, write a warm, romantic letter, or state a firm boundary to
             a client all in the same hour. Standard AI assistants require
-            lengthy prompts and yield inconsistent styles.
+            lengthy prompts and produce robotic, generic AI slop.
           </p>
           <p className="text-base sm:text-lg leading-relaxed">
-            By engineering specialized presets and streaming pipelines,
+            By engineering specialized presets, strict human writing guardrails, and streaming pipelines,
             MakeMeSound acts as an instant contextual overlay. It is a tool
-            built for professionals who want clean writing without having to
+            built for people who want authentic, natural writing without having to
             spend minutes editing and polishing every draft.
           </p>
         </div>
@@ -84,7 +92,7 @@ export default function AboutPage() {
           <h2 className="text-2xl font-black text-foreground mb-8 text-center">
             Our Core Principles
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((v, i) => {
               const Icon = v.icon;
               return (

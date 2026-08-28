@@ -78,12 +78,12 @@ export default function LoginPage() {
       formData.append("password", password);
 
       if (activeTab === "login") {
-        const result = await loginWithEmail(null, formData);
+        const result = await loginWithEmail(formData);
         if (result?.error) {
           setError(result.error);
         }
       } else {
-        const result = await signupWithEmail(null, formData);
+        const result = await signupWithEmail(formData);
         if (result?.error) {
           setError(result.error);
         } else if (result?.success) {

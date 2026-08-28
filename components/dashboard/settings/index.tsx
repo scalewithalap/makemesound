@@ -1,7 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
-import { User, Shield, Link2, Bell, Zap, Database, ArrowLeft } from "lucide-react";
+import { useState } from "react";
+import {
+  User,
+  Shield,
+  Link2,
+  Bell,
+  Zap,
+  Database,
+  ArrowLeft,
+} from "lucide-react";
 import Link from "next/link";
 import { type StreakData } from "../shared/streak-badge";
 
@@ -66,7 +74,12 @@ export default function SettingsClient({
       case "security":
         return <SecuritySection hasPassword={hasPassword} />;
       case "accounts":
-        return <ConnectedAccountsSection identities={identities} hasPassword={hasPassword} />;
+        return (
+          <ConnectedAccountsSection
+            identities={identities}
+            hasPassword={hasPassword}
+          />
+        );
       case "notifications":
         return (
           <NotificationsSection
@@ -100,7 +113,8 @@ export default function SettingsClient({
             Account Settings
           </h2>
           <p className="text-xs text-muted-foreground font-semibold">
-            Customize your preferences, manage credentials, security, and subscription.
+            Customize your preferences, manage credentials, security, and
+            subscription.
           </p>
         </div>
         <Link
@@ -137,7 +151,7 @@ export default function SettingsClient({
         </div>
 
         {/* Dynamic Section Viewer */}
-        <div className="flex-1 w-full bg-white border-2 border-border rounded-xl shadow-neo p-5 sm:p-7 min-h-[500px]">
+        <div className="flex-1 w-full bg-white border-2 border-border rounded-xl shadow-neo p-5 sm:p-7 min-h-125">
           {renderActiveTab()}
         </div>
       </div>
