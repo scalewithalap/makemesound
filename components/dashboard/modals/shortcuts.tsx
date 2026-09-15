@@ -20,12 +20,17 @@ const SHORTCUT_LIST: ShortcutItem[] = [
   {
     keys: ["Ctrl", "N"],
     macKeys: ["⌘", "N"],
-    desc: "Start a new conversation with Sammie.",
+    desc: "Start a new conversation with Sammie AI.",
+  },
+  {
+    keys: ["Alt", "or", "Fn"],
+    macKeys: ["fn", "or", "⌥"],
+    desc: "Hold to dictate voice message.",
   },
   {
     keys: ["Ctrl", "Enter"],
     macKeys: ["⌘", "Enter"],
-    desc: "Send a message to Sammie.",
+    desc: "Send a message to Sammie AI.",
   },
   {
     keys: ["Ctrl", "K"],
@@ -48,7 +53,10 @@ export default function ShortcutsModal() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      setIsMac(/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform || ""));
+      const ua = navigator.userAgent || "";
+      const platform =
+        (navigator as { userAgentData?: { platform?: string } }).userAgentData?.platform || "";
+      setIsMac(/Macintosh|Mac OS X|iPhone|iPad|iPod/i.test(ua) || /mac/i.test(platform));
     }
 
     const handleToggle = () => {
@@ -118,14 +126,22 @@ export default function ShortcutsModal() {
                   <div className="flex items-center gap-1.5 shrink-0">
                     {displayKeys.map((key, keyIdx) => (
                       <React.Fragment key={keyIdx}>
-                        {keyIdx > 0 && (
-                          <span className="text-muted-foreground/80 text-sm font-bold">
-                            +
+                        {keyIdx > 0 &&
+                          key !== "or" &&
+                          displayKeys[keyIdx - 1] !== "or" && (
+                            <span className="text-muted-foreground/80 text-sm font-bold">
+                              +
+                            </span>
+                          )}
+                        {key === "or" ? (
+                          <span className="text-muted-foreground/75 text-xs font-medium px-0.5">
+                            or
                           </span>
+                        ) : (
+                          <kbd className="px-2.5 py-1 bg-muted/80 dark:bg-muted/40 border border-border text-foreground font-sans font-bold text-xs rounded-lg shadow-xs min-w-7 text-center inline-block">
+                            {key}
+                          </kbd>
                         )}
-                        <kbd className="px-2.5 py-1 bg-muted/80 dark:bg-muted/40 border border-border text-foreground font-sans font-bold text-xs rounded-lg shadow-xs min-w-7 text-center inline-block">
-                          {key}
-                        </kbd>
                       </React.Fragment>
                     ))}
                   </div>

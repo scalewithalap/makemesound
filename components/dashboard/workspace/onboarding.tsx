@@ -355,10 +355,10 @@ export default function OnboardingWelcome({
             <BookA className="w-6 h-6 text-violet-500" />
           </div>
           <div className="space-y-1 text-center sm:text-left">
-            <h3 className="text-sm font-black text-slate-800 dark:text-white uppercase tracking-wider flex items-center justify-center sm:justify-start gap-1.5">
+            <h3 className="text-sm font-black text-slate-800 dark:text-white tracking-wider flex items-center justify-center sm:justify-start gap-1.5">
               Introducing AI Dictionary 📖
             </h3>
-            <p className="text-xs text-slate-500 dark:text-white/55 leading-relaxed font-semibold">
+            <p className="text-xs text-slate-500 dark:text-white/55 font-semibold">
               Teach the AI your custom words (names, brands, slang, technical
               jargon). MakeMeSound will automatically preserve them intact
               during tone transformations!

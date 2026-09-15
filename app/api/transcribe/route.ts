@@ -18,83 +18,89 @@ import { trackEvent } from "@/lib/analytics";
  */
 export async function POST(request: Request) {
   try {
-    // 1. Authenticate user
+    // 1. Authenticate user (optional - fall back to free tier for guest/demo sessions)
     const supabase = await createServer();
     const {
       data: { user },
     } = await supabase.auth.getUser();
 
-    if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    // 2. Get user tier for rate limiting
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("subscription_tier")
-      .eq("id", user.id)
-      .single();
-
-    let tier = (profile?.subscription_tier?.toLowerCase() ||
-      "free") as TierName;
-    if (tier !== "free" && tier !== "silver" && tier !== "gold") {
-      tier = "free";
-    }
-
-    // 3. General burst rate limit check (requests per minute)
-    const rateLimitResult = await checkRateLimit(user.id, tier);
-    if (!rateLimitResult.allowed) {
-      return NextResponse.json(
-        {
-          error: "rate_limit",
-          message: "Too many requests. Please slow down.",
-          retryAfterMs: rateLimitResult.resetMs - Date.now(),
-        },
-        { status: 429 },
-      );
-    }
-
-    // 4. Daily dictation limit check (Supabase analytics_events)
+    let tier: TierName = "free";
+    let todayDictationCount = 0;
     const dailyLimit = TIER_LIMITS[tier].dailyTransformations;
 
-    // Count successful dictations today for this user (UTC)
-    const { count: todayDictationCount, error: countError } = await supabase
-      .from("analytics_events")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id)
-      .eq("event_type", "dictation.completed")
-      .gte(
-        "created_at",
-        new Date(new Date().setUTCHours(0, 0, 0, 0)).toISOString(),
-      );
+    if (user) {
+      // 2. Get user tier for rate limiting
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("subscription_tier")
+        .eq("id", user.id)
+        .single();
 
-    if (countError) {
-      console.error("Error checking daily dictation limit:", countError);
-    }
+      if (profile?.subscription_tier) {
+        const normalized = profile.subscription_tier.toLowerCase() as TierName;
+        if (
+          normalized === "free" ||
+          normalized === "silver" ||
+          normalized === "gold"
+        ) {
+          tier = normalized;
+        }
+      }
 
-    if (dailyLimit !== Infinity && (todayDictationCount || 0) >= dailyLimit) {
-      await trackEvent(
-        "dictation.limit_hit",
-        {
-          limitType: "daily_limit",
-          tier,
-          used: todayDictationCount || 0,
-          limit: dailyLimit,
-        },
-        user.id,
-      );
+      // 3. General burst rate limit check (requests per minute)
+      const rateLimitResult = await checkRateLimit(user.id, tier);
+      if (!rateLimitResult.allowed) {
+        return NextResponse.json(
+          {
+            error: "rate_limit",
+            message: "Too many requests. Please slow down.",
+            retryAfterMs: rateLimitResult.resetMs - Date.now(),
+          },
+          { status: 429 },
+        );
+      }
 
-      return NextResponse.json(
-        {
-          error: "daily_limit",
-          limit: dailyLimit,
-          used: todayDictationCount || 0,
-          tier,
-          message: `Daily dictation limit reached (${dailyLimit} recordings) for the ${TIER_LIMITS[tier].label} tier. Upgrade for more voice time.`,
-          upgradeUrl: "/pricing",
-        },
-        { status: 429 },
-      );
+      // 4. Daily dictation limit check (Supabase analytics_events)
+      const { count: userDictationCount, error: countError } = await supabase
+        .from("analytics_events")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .eq("event_type", "dictation.completed")
+        .gte(
+          "created_at",
+          new Date(new Date().setUTCHours(0, 0, 0, 0)).toISOString(),
+        );
+
+      if (countError) {
+        console.error("Error checking daily dictation limit:", countError);
+      }
+
+      todayDictationCount = userDictationCount || 0;
+
+      if (dailyLimit !== Infinity && todayDictationCount >= dailyLimit) {
+        await trackEvent(
+          "dictation.limit_hit",
+          {
+            limitType: "daily_limit",
+            tier,
+            used: todayDictationCount,
+            limit: dailyLimit,
+          },
+          user.id,
+        );
+
+        return NextResponse.json(
+          {
+            error: "daily_limit",
+            limit: dailyLimit,
+            used: todayDictationCount,
+            tier,
+            message: `Daily dictation limit reached (${dailyLimit} recordings) for the ${TIER_LIMITS[tier].label} tier. Upgrade for more voice time.`,
+            upgradeUrl: "/pricing",
+          },
+          { status: 429 },
+        );
+      }
     }
 
     // 5. Parse request body
@@ -171,7 +177,7 @@ export async function POST(request: Request) {
     ).trim();
 
     // 7. Track successful dictation event if text was transcribed
-    if (transcribedText) {
+    if (transcribedText && user) {
       await trackEvent(
         "dictation.completed",
         {

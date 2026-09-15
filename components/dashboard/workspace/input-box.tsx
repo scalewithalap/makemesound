@@ -54,6 +54,21 @@ export function WorkspaceInputForm({
   const [pendingText, setPendingText] = useState<string | null>(null);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
+  const [isMac, setIsMac] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const ua = navigator.userAgent || "";
+      const platform =
+        (navigator as { userAgentData?: { platform?: string } }).userAgentData
+          ?.platform || "";
+      setIsMac(
+        /Macintosh|Mac OS X|iPhone|iPad|iPod/i.test(ua) ||
+          /mac/i.test(platform),
+      );
+    }
+  }, []);
+
   // Speech to Text state
   const [recordingMode, setRecordingMode] = useState<
     "dictate" | "append" | null
@@ -61,20 +76,29 @@ export function WorkspaceInputForm({
   const recordingModeRef = useRef<"dictate" | "append" | null>(null);
   const initialTextRef = useRef<string>("");
 
+  // Fn key hold-to-dictate state
+  const [isHoldingFn, setIsHoldingFn] = useState(false);
+  const isHoldingFnRef = useRef(false);
+  const isRecordingRef = useRef(false);
+  const rawTextRef = useRef(rawText);
+  rawTextRef.current = rawText;
+
   const setMode = (mode: "dictate" | "append" | null) => {
     setRecordingMode(mode);
     recordingModeRef.current = mode;
   };
 
-  // Callback when transcript changes (real-time for Web Speech API)
+  // Callback when transcript changes (real-time streaming)
   const handleTranscriptChange = useCallback(
     (text: string) => {
+      if (!text) return;
       const mode = recordingModeRef.current;
-      if (mode === "dictate") {
+      if (mode === "append" && initialTextRef.current.trim().length > 0) {
+        const prefix = initialTextRef.current.trim();
+        const space = prefix.endsWith(" ") ? "" : " ";
+        setRawText(prefix + space + text);
+      } else {
         setRawText(text);
-      } else if (mode === "append") {
-        const space = initialTextRef.current ? " " : "";
-        setRawText(initialTextRef.current + space + text);
       }
     },
     [setRawText],
@@ -83,14 +107,24 @@ export function WorkspaceInputForm({
   // Callback when recording ends and final transcript is ready
   const handleFinalTranscript = useCallback(
     (text: string) => {
+      const trimmed = (text || "").trim();
+      if (!trimmed) {
+        setMode(null);
+        isHoldingFnRef.current = false;
+        setIsHoldingFn(false);
+        return;
+      }
       const mode = recordingModeRef.current;
-      if (mode === "dictate") {
-        setRawText(text);
-      } else if (mode === "append") {
-        const space = initialTextRef.current ? " " : "";
-        setRawText(initialTextRef.current + space + text);
+      if (mode === "append" && initialTextRef.current.trim().length > 0) {
+        const prefix = initialTextRef.current.trim();
+        const space = prefix.endsWith(" ") ? "" : " ";
+        setRawText(prefix + space + trimmed);
+      } else {
+        setRawText(trimmed);
       }
       setMode(null);
+      isHoldingFnRef.current = false;
+      setIsHoldingFn(false);
     },
     [setRawText],
   );
@@ -103,16 +137,73 @@ export function WorkspaceInputForm({
     notice: speechNotice,
     startRecording,
     stopRecording,
+    cancelRecording,
   } = useSpeechToText({
     onTranscriptChange: handleTranscriptChange,
     onFinalTranscript: handleFinalTranscript,
   });
+
+  // Keep isRecordingRef in sync
+  useEffect(() => {
+    isRecordingRef.current = isRecording;
+  }, [isRecording]);
+
+  const startFnDictation = useCallback(() => {
+    if (isStreaming || isPending || isTranscribing) return;
+    if (isRecordingRef.current) return;
+
+    isHoldingFnRef.current = true;
+    setIsHoldingFn(true);
+
+    const mode: "dictate" | "append" =
+      rawTextRef.current.trim().length > 0 ? "append" : "dictate";
+    setMode(mode);
+    initialTextRef.current = rawTextRef.current;
+    startRecording();
+  }, [isStreaming, isPending, isTranscribing, startRecording]);
+
+  const stopFnDictation = useCallback(() => {
+    isHoldingFnRef.current = false;
+    setIsHoldingFn(false);
+    stopRecording();
+  }, [stopRecording]);
+
+  const cancelFnDictation = useCallback(() => {
+    isHoldingFnRef.current = false;
+    setIsHoldingFn(false);
+    cancelRecording();
+  }, [cancelRecording]);
+
+  // Listen for global custom events from KeyboardShortcuts
+  useEffect(() => {
+    const handleStart = () => {
+      startFnDictation();
+    };
+    const handleStop = () => {
+      stopFnDictation();
+    };
+    const handleCancel = () => {
+      cancelFnDictation();
+    };
+
+    window.addEventListener("start-dictation", handleStart);
+    window.addEventListener("stop-dictation", handleStop);
+    window.addEventListener("cancel-dictation", handleCancel);
+
+    return () => {
+      window.removeEventListener("start-dictation", handleStart);
+      window.removeEventListener("stop-dictation", handleStop);
+      window.removeEventListener("cancel-dictation", handleCancel);
+    };
+  }, [startFnDictation, stopFnDictation, cancelFnDictation]);
 
   // Watch for speech errors
   useEffect(() => {
     if (speechError) {
       showToast(speechError, "error");
       setMode(null);
+      isHoldingFnRef.current = false;
+      setIsHoldingFn(false);
     }
   }, [speechError, showToast]);
 
@@ -503,9 +594,99 @@ export function WorkspaceInputForm({
             </div>
           )}
 
-          {/* Primary submit / voice mode button */}
+          {/* Primary submit / voice mode button & Fn dictation pill */}
           <div className="flex items-center gap-1.5">
-            {isRecording && recordingMode === "dictate" && (
+            {/* Fn Hold-to-Dictate Option Button */}
+            <div className="relative group/tooltip">
+              <button
+                type="button"
+                disabled={isStreaming || isPending}
+                onPointerDown={(e) => {
+                  if (e.button === 0 && !isRecording && !isTranscribing) {
+                    startFnDictation();
+                  }
+                }}
+                onPointerUp={() => {
+                  if (isHoldingFnRef.current || isRecording) {
+                    stopFnDictation();
+                  }
+                }}
+                onPointerLeave={() => {
+                  if (isHoldingFnRef.current) {
+                    stopFnDictation();
+                  }
+                }}
+                className={cn(
+                  "h-8 px-2.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all duration-200 select-none cursor-pointer border",
+                  isRecording && isHoldingFn
+                    ? "bg-rose-500/15 border-rose-500/40 text-rose-600 dark:text-rose-400 animate-pulse shadow-xs shadow-rose-500/20"
+                    : isTranscribing
+                      ? "bg-primary/10 border-primary/30 text-primary animate-pulse shadow-xs shadow-primary/20"
+                      : "bg-muted/40 hover:bg-muted/80 border-border/70 text-muted-foreground hover:text-foreground shadow-2xs",
+                )}
+              >
+                {isRecording && isHoldingFn ? (
+                  <>
+                    <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                    <span className="font-semibold text-[11px] text-rose-600 dark:text-rose-400">
+                      Dictating...
+                    </span>
+                    <span className="font-mono text-[10.5px] opacity-85">
+                      {formatTime(elapsedSeconds)}
+                    </span>
+                  </>
+                ) : isTranscribing ? (
+                  <>
+                    <Loader2 className="w-3 h-3 animate-spin text-primary" />
+                    <span className="font-semibold text-[11px] text-primary">
+                      Transcribing...
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    {isMac ? (
+                      <>
+                        <kbd className="px-1.5 py-0.5 font-mono text-[10.5px] font-bold bg-background border border-border/80 rounded text-foreground shadow-2xs">
+                          fn
+                        </kbd>
+                        <span className="text-[10px] text-muted-foreground/60 font-semibold">
+                          or
+                        </span>
+                        <kbd className="px-1.5 py-0.5 font-mono text-[10.5px] font-bold bg-background border border-border/80 rounded text-foreground shadow-2xs">
+                          ⌥
+                        </kbd>
+                      </>
+                    ) : (
+                      <>
+                        <kbd className="px-1.5 py-0.5 font-mono text-[10.5px] font-bold bg-background border border-border/80 rounded text-foreground shadow-2xs">
+                          Alt
+                        </kbd>
+                        <span className="text-[10px] text-muted-foreground/60 font-semibold">
+                          or
+                        </span>
+                        <kbd className="px-1.5 py-0.5 font-mono text-[10.5px] font-bold bg-background border border-border/80 rounded text-foreground shadow-2xs">
+                          Fn
+                        </kbd>
+                      </>
+                    )}
+                    <span className="hidden sm:inline text-[11.5px] font-medium">
+                      Hold to dictate
+                    </span>
+                  </>
+                )}
+              </button>
+              <div className="absolute bottom-full right-0 mb-2 px-2.5 py-1 bg-surface-3 text-foreground text-xs font-medium rounded-md shadow-md opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none">
+                {isRecording && isHoldingFn
+                  ? "Release key or button to stop & transcribe"
+                  : isTranscribing
+                    ? "Transcribing audio..."
+                    : isMac
+                      ? "Hold fn or ⌥ Option on keyboard (or this button) to dictate"
+                      : "Hold Alt or Fn on keyboard (or this button) to dictate"}
+              </div>
+            </div>
+
+            {isRecording && recordingMode === "dictate" && !isHoldingFn && (
               <span className="text-xs font-sans font-bold text-rose-500 animate-pulse shrink-0 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
                 {formatTime(elapsedSeconds)}
               </span>
@@ -535,7 +716,9 @@ export function WorkspaceInputForm({
                     ? "Stop Recording"
                     : rawText.trim()
                       ? "Send"
-                      : "Use Voice Mode"
+                      : isMac
+                        ? "Use Voice Mode (or hold fn / ⌥)"
+                        : "Use Voice Mode (or hold Alt / Fn)"
                 }
                 onPointerDown={(e) => {
                   if (
@@ -587,7 +770,7 @@ export function WorkspaceInputForm({
                   ? "Stop Recording"
                   : rawText.trim()
                     ? "Send (Ctrl + Enter)"
-                    : "Use Voice Mode"}
+                    : "Click to use Voice Mode"}
               </div>
             </div>
           </div>

@@ -7,15 +7,27 @@ interface UseSpeechToTextProps {
   onFinalTranscript?: (text: string) => void;
 }
 
+interface IWindowSpeechRecognition {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+  onresult: (event: any) => void;
+  onerror: (event: any) => void;
+  onend: () => void;
+}
+
 const MAX_RECORDING_SECONDS = 300; // 5 minutes hard cap
 const SILENCE_TIMEOUT_SECONDS = 30; // 30 seconds continuous silence auto-stop
 const SPEECH_RMS_THRESHOLD = 0.015; // Minimum RMS amplitude for human speech
 
 /**
- * Speech-to-text hook using MediaRecorder + Web Audio silence detection + server-side Deepgram Nova-3 API.
+ * Speech-to-text hook using MediaRecorder + Web Audio silence detection + server-side Deepgram Nova-3 API,
+ * with concurrent Web Speech API streaming and zero-latency local fallback.
  *
- * Automatically stops and transcribes if 30 seconds of continuous silence is detected (or cancels if no speech ever occurred).
- * Enforces a 300-second hard cap on total recording duration.
+ * Enforces async start/stop race-condition safety, buffers flushed on stop, and seamless fallback.
  */
 export function useSpeechToText({
   onTranscriptChange,
@@ -38,7 +50,12 @@ export function useSpeechToText({
   const streamRef = useRef<MediaStream | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const latestTranscriptRef = useRef("");
+  const webSpeechTranscriptRef = useRef("");
   const isRecordingRef = useRef(false);
+  const isStartingRef = useRef(false);
+  const stopRequestedRef = useRef(false);
+  const cancelRequestedRef = useRef(false);
+  const recognitionRef = useRef<IWindowSpeechRecognition | null>(null);
 
   // VAD tracking refs
   const hasSpokenRef = useRef(false);
@@ -52,6 +69,11 @@ export function useSpeechToText({
   // Stop recording internal helper
   const stopRecordingInternal = useCallback(
     (reason?: "silence_timeout" | "max_duration" | "manual") => {
+      if (isStartingRef.current) {
+        stopRequestedRef.current = true;
+        return;
+      }
+
       if (!isRecordingRef.current) return;
 
       if (reason === "silence_timeout") {
@@ -63,13 +85,24 @@ export function useSpeechToText({
           setNotice("Dictation stopped after 30s of silence.");
         }
       } else if (reason === "max_duration") {
-        setNotice("Maximum 2-minute recording limit reached.");
+        setNotice("Maximum recording limit reached.");
       }
 
+      // Stop Web Speech Recognition if active
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.stop();
+        } catch {}
+      }
+
+      // Flush and stop MediaRecorder
       if (
         mediaRecorderRef.current &&
         mediaRecorderRef.current.state !== "inactive"
       ) {
+        try {
+          mediaRecorderRef.current.requestData();
+        } catch {}
         mediaRecorderRef.current.stop();
       }
 
@@ -115,6 +148,11 @@ export function useSpeechToText({
       if (audioContextRef.current) {
         audioContextRef.current.close().catch(() => {});
       }
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.abort();
+        } catch {}
+      }
       if (
         mediaRecorderRef.current &&
         mediaRecorderRef.current.state !== "inactive"
@@ -128,6 +166,13 @@ export function useSpeechToText({
   }, []);
 
   const startRecording = useCallback(async () => {
+    if (isRecordingRef.current || isStartingRef.current) return;
+
+    isStartingRef.current = true;
+    stopRequestedRef.current = false;
+    cancelRequestedRef.current = false;
+    webSpeechTranscriptRef.current = "";
+
     setError(null);
     setNotice(null);
     setTranscript("");
@@ -137,6 +182,59 @@ export function useSpeechToText({
     hasSpokenRef.current = false;
     continuousSilenceMsRef.current = 0;
     shouldDiscardRef.current = false;
+
+    // Start Web Speech API in parallel for instant streaming + zero-latency fallback
+    const SpeechRecognitionConstructor =
+      typeof window !== "undefined"
+        ? (window as any).SpeechRecognition ||
+          (window as any).webkitSpeechRecognition
+        : null;
+
+    if (SpeechRecognitionConstructor) {
+      try {
+        const recognition: IWindowSpeechRecognition =
+          new SpeechRecognitionConstructor();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = "en-US";
+
+        recognition.onresult = (event: any) => {
+          let interim = "";
+          let final = "";
+          for (let i = 0; i < event.results.length; ++i) {
+            const res = event.results[i];
+            if (res[0]?.transcript) {
+              if (res.isFinal) {
+                final += res[0].transcript + " ";
+              } else {
+                interim += res[0].transcript;
+              }
+            }
+          }
+          const full = (final + interim).trim();
+          if (full) {
+            hasSpokenRef.current = true;
+            webSpeechTranscriptRef.current = full;
+            setTranscript(full);
+            latestTranscriptRef.current = full;
+            onTranscriptChange?.(full);
+          }
+        };
+
+        recognition.onerror = (e: any) => {
+          console.debug("WebSpeech non-fatal error:", e?.error);
+        };
+
+        recognition.onend = () => {
+          recognitionRef.current = null;
+        };
+
+        recognition.start();
+        recognitionRef.current = recognition;
+      } catch (wsErr) {
+        console.debug("WebSpeech recognition unavailable:", wsErr);
+      }
+    }
 
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -150,6 +248,20 @@ export function useSpeechToText({
           sampleRate: 16000,
         },
       });
+
+      if (cancelRequestedRef.current) {
+        isStartingRef.current = false;
+        cancelRequestedRef.current = false;
+        stream.getTracks().forEach((track) => track.stop());
+        if (recognitionRef.current) {
+          try {
+            recognitionRef.current.abort();
+          } catch {}
+          recognitionRef.current = null;
+        }
+        return;
+      }
+
       streamRef.current = stream;
       audioChunksRef.current = [];
 
@@ -203,13 +315,15 @@ export function useSpeechToText({
 
       // Find supported mimetype
       const types = [
+        { mime: "audio/webm;codecs=opus", ext: "webm" },
         { mime: "audio/webm", ext: "webm" },
+        { mime: "audio/ogg;codecs=opus", ext: "ogg" },
         { mime: "audio/ogg", ext: "ogg" },
         { mime: "audio/wav", ext: "wav" },
         { mime: "audio/mp4", ext: "m4a" },
       ];
 
-      let selectedType = types[0];
+      let selectedType = types[1];
       if (typeof MediaRecorder !== "undefined") {
         for (const type of types) {
           if (MediaRecorder.isTypeSupported(type.mime)) {
@@ -253,8 +367,19 @@ export function useSpeechToText({
         }
 
         const chunks = audioChunksRef.current;
+        const fallbackText = (
+          webSpeechTranscriptRef.current ||
+          latestTranscriptRef.current ||
+          ""
+        ).trim();
+
         if (chunks.length === 0) {
           setIsTranscribing(false);
+          if (fallbackText) {
+            setTranscript(fallbackText);
+            latestTranscriptRef.current = fallbackText;
+            onFinalTranscript?.(fallbackText);
+          }
           return;
         }
 
@@ -295,51 +420,120 @@ export function useSpeechToText({
           }
 
           const result = await response.json();
-          const text = (result.text || "").trim();
-          setTranscript(text);
-          latestTranscriptRef.current = text;
+          let text = (result.text || "").trim();
 
-          if (onTranscriptChange) {
-            onTranscriptChange(text);
+          // If Deepgram returned empty but Web Speech had results, use fallback
+          if (!text && fallbackText) {
+            text = fallbackText;
           }
-          if (onFinalTranscript) {
-            onFinalTranscript(text);
+
+          if (text) {
+            setTranscript(text);
+            latestTranscriptRef.current = text;
+            onTranscriptChange?.(text);
+            onFinalTranscript?.(text);
           }
         } catch (err) {
-          const errorMessage =
-            err instanceof Error ? err.message : "Failed to transcribe audio.";
-          console.error("Deepgram API transcription error:", err);
-          setError(errorMessage);
+          console.error("Transcription error:", err);
+          if (fallbackText) {
+            setTranscript(fallbackText);
+            latestTranscriptRef.current = fallbackText;
+            onTranscriptChange?.(fallbackText);
+            onFinalTranscript?.(fallbackText);
+          } else {
+            const errorMessage =
+              err instanceof Error ? err.message : "Failed to transcribe audio.";
+            setError(errorMessage);
+          }
         } finally {
           setIsTranscribing(false);
         }
       };
 
-      recorder.start(250); // Slice every 250ms for reliable chunk capture
+      // Start recorder with 250ms timeslice to stream audio chunks continuously
+      recorder.start(250);
       setIsRecording(true);
       isRecordingRef.current = true;
+      isStartingRef.current = false;
+
+      // Handle race condition: user released key/button while getting stream
+      if (stopRequestedRef.current) {
+        stopRequestedRef.current = false;
+        setTimeout(() => {
+          stopRecordingInternal("manual");
+        }, 350);
+      }
     } catch (err) {
-      const errorMessage =
-        err instanceof Error
-          ? err.message
-          : "Failed to start microphone recording.";
-      console.error("Failed to start MediaRecorder:", err);
-      if (
+      isStartingRef.current = false;
+      stopRequestedRef.current = false;
+      cancelRequestedRef.current = false;
+
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.abort();
+        } catch {}
+        recognitionRef.current = null;
+      }
+
+      const isPermissionError =
         err instanceof Error &&
-        (err.name === "NotAllowedError" || err.name === "PermissionDeniedError")
-      ) {
-        setError("Microphone permission denied.");
+        (err.name === "NotAllowedError" ||
+          err.name === "PermissionDeniedError" ||
+          err.message?.toLowerCase().includes("permission") ||
+          err.message?.toLowerCase().includes("dismissed"));
+
+      if (isPermissionError) {
+        console.warn("Microphone access was dismissed or denied by the user.");
+        setError(
+          "Microphone permission was dismissed or blocked. Please allow microphone access in your browser to dictate.",
+        );
       } else {
+        const errorMessage =
+          err instanceof Error
+            ? err.message
+            : "Failed to start microphone recording.";
+        console.error("Failed to start MediaRecorder:", err);
         setError(errorMessage);
       }
       setIsRecording(false);
       isRecordingRef.current = false;
+      setIsTranscribing(false);
     }
   }, [onTranscriptChange, onFinalTranscript, stopRecordingInternal]);
 
   const stopRecording = useCallback(() => {
     stopRecordingInternal("manual");
   }, [stopRecordingInternal]);
+
+  const cancelRecording = useCallback(() => {
+    if (isStartingRef.current) {
+      cancelRequestedRef.current = true;
+      return;
+    }
+
+    shouldDiscardRef.current = true;
+
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.abort();
+      } catch {}
+      recognitionRef.current = null;
+    }
+
+    if (
+      mediaRecorderRef.current &&
+      mediaRecorderRef.current.state !== "inactive"
+    ) {
+      mediaRecorderRef.current.stop();
+    }
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+    setIsRecording(false);
+    isRecordingRef.current = false;
+    setIsTranscribing(false);
+  }, []);
 
   return {
     isRecording,
@@ -352,5 +546,6 @@ export function useSpeechToText({
     notice,
     startRecording,
     stopRecording,
+    cancelRecording,
   };
 }

@@ -1,0 +1,914 @@
+{
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\(marketing)\\about\\page.tsx": {
+    "mtime": 1787881394.768342,
+    "seen": 1789497813.015341,
+    "ast_hash": "a903e467d0701e3192bef5295400c1b3",
+    "semantic_hash": "a903e467d0701e3192bef5295400c1b3"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\(marketing)\\contact\\page.tsx": {
+    "mtime": 1781819639.6010985,
+    "seen": 1789497813.0153482,
+    "ast_hash": "8c83f422a78f8a09b43f26afb662bf92",
+    "semantic_hash": "8c83f422a78f8a09b43f26afb662bf92"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\(marketing)\\layout.tsx": {
+    "mtime": 1781817342.6057103,
+    "seen": 1789497813.0153513,
+    "ast_hash": "7f2cd8297507090ae0ff1d72cdd00f69",
+    "semantic_hash": "7f2cd8297507090ae0ff1d72cdd00f69"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\(marketing)\\page.tsx": {
+    "mtime": 1782074675.452588,
+    "seen": 1789497813.0153527,
+    "ast_hash": "f0478f72ad130c653e442db9bc3d17f4",
+    "semantic_hash": "f0478f72ad130c653e442db9bc3d17f4"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\(marketing)\\pricing\\page.tsx": {
+    "mtime": 1781817303.7466927,
+    "seen": 1789497813.0153542,
+    "ast_hash": "a17e280dcb79d39976eb6f9f3028ae21",
+    "semantic_hash": "a17e280dcb79d39976eb6f9f3028ae21"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\admin\\analytics\\page.tsx": {
+    "mtime": 1786965746.0386782,
+    "seen": 1789497813.0153553,
+    "ast_hash": "5276706260bd3830b0523bd4c660a8f0",
+    "semantic_hash": "5276706260bd3830b0523bd4c660a8f0"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\admin\\layout.tsx": {
+    "mtime": 1786965943.309808,
+    "seen": 1789497813.015357,
+    "ast_hash": "ddaf76a79d1367f25039bb4c3e38b991",
+    "semantic_hash": "ddaf76a79d1367f25039bb4c3e38b991"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\admin\\page.tsx": {
+    "mtime": 1786965745.997101,
+    "seen": 1789497813.0153582,
+    "ast_hash": "a2be6a9388d205b67063d3f0f9c92ae2",
+    "semantic_hash": "a2be6a9388d205b67063d3f0f9c92ae2"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\admin\\users\\actions.ts": {
+    "mtime": 1781458553.7999794,
+    "seen": 1789497813.0153594,
+    "ast_hash": "340e326750c43e55742486597b81a97e",
+    "semantic_hash": "340e326750c43e55742486597b81a97e"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\admin\\users\\page.tsx": {
+    "mtime": 1786965746.0061007,
+    "seen": 1789497813.0153606,
+    "ast_hash": "4213c096c635e5dd2ca0b1c6e7949958",
+    "semantic_hash": "4213c096c635e5dd2ca0b1c6e7949958"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\auth\\callback\\route.ts": {
+    "mtime": 1781458548.5990937,
+    "seen": 1789497813.0153618,
+    "ast_hash": "2af9f832145d8f7315517d807a06aee4",
+    "semantic_hash": "2af9f832145d8f7315517d807a06aee4"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\cancel-subscription\\route.ts": {
+    "mtime": 1781458546.5858798,
+    "seen": 1789497813.0153632,
+    "ast_hash": "630fe6fb82cf4c73372d43c8e4f913bb",
+    "semantic_hash": "630fe6fb82cf4c73372d43c8e4f913bb"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\checkout\\route.ts": {
+    "mtime": 1787786736.5062318,
+    "seen": 1789497813.0153646,
+    "ast_hash": "caa00b42109f119c29058d4e269af457",
+    "semantic_hash": "caa00b42109f119c29058d4e269af457"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\conversations\\[id]\\route.ts": {
+    "mtime": 1781467917.8375854,
+    "seen": 1789497813.0153656,
+    "ast_hash": "2f13b28f458fc3cb8758636fdd4489c3",
+    "semantic_hash": "2f13b28f458fc3cb8758636fdd4489c3"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\cron\\weekly-digest\\route.ts": {
+    "mtime": 1781914091.0028112,
+    "seen": 1789497813.015367,
+    "ast_hash": "cb94b609e65c90d5b6dd9a6e2546d670",
+    "semantic_hash": "cb94b609e65c90d5b6dd9a6e2546d670"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\customer-portal\\route.ts": {
+    "mtime": 1781458539.2499104,
+    "seen": 1789497813.0153682,
+    "ast_hash": "a8db4f488038ef0b1dfd1565e109d4b7",
+    "semantic_hash": "a8db4f488038ef0b1dfd1565e109d4b7"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\dictionary\\route.ts": {
+    "mtime": 1781697557.759582,
+    "seen": 1789497813.0153694,
+    "ast_hash": "a0b943e61156a5f650907daffe17e15e",
+    "semantic_hash": "a0b943e61156a5f650907daffe17e15e"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\extract-text\\route.ts": {
+    "mtime": 1787880361.1337688,
+    "seen": 1789497813.0153706,
+    "ast_hash": "7b02c4203a68d7797846d218af8f6d74",
+    "semantic_hash": "7b02c4203a68d7797846d218af8f6d74"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\favorites\\route.ts": {
+    "mtime": 1786995614.4875574,
+    "seen": 1789497813.0153718,
+    "ast_hash": "6c831df8a9bda0a91339f65a7e1b6661",
+    "semantic_hash": "6c831df8a9bda0a91339f65a7e1b6661"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\library\\route.ts": {
+    "mtime": 1781913779.6068437,
+    "seen": 1789497813.015373,
+    "ast_hash": "cbd6d0a782bc8b08ffae712a3d66ca15",
+    "semantic_hash": "cbd6d0a782bc8b08ffae712a3d66ca15"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\share\\route.ts": {
+    "mtime": 1781819446.4778512,
+    "seen": 1789497813.0153744,
+    "ast_hash": "ba87c85f879abafca206b78510b2f583",
+    "semantic_hash": "ba87c85f879abafca206b78510b2f583"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\streaks\\freeze\\route.ts": {
+    "mtime": 1781458525.1184788,
+    "seen": 1789497813.0153756,
+    "ast_hash": "d01847698544028c4574035f43ee3d6a",
+    "semantic_hash": "d01847698544028c4574035f43ee3d6a"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\track\\route.ts": {
+    "mtime": 1781458520.6303942,
+    "seen": 1789497813.015377,
+    "ast_hash": "84b13a3dafe7e4c2f36a4feaa9052b5e",
+    "semantic_hash": "84b13a3dafe7e4c2f36a4feaa9052b5e"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\transcribe\\route.ts": {
+    "mtime": 1789480608.2249596,
+    "seen": 1789497813.0153785,
+    "ast_hash": "e919f1cfbdc9dd64cc7cc04a7d139876",
+    "semantic_hash": "e919f1cfbdc9dd64cc7cc04a7d139876"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\translate\\route.ts": {
+    "mtime": 1787880538.995646,
+    "seen": 1789497813.0153797,
+    "ast_hash": "4ac7f834bca54dfd5bbb59377f29b5b3",
+    "semantic_hash": "4ac7f834bca54dfd5bbb59377f29b5b3"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\user\\delete\\route.ts": {
+    "mtime": 1781468009.9390883,
+    "seen": 1789497813.015381,
+    "ast_hash": "ba3969ae365f7bf6278137c8ce6cb592",
+    "semantic_hash": "ba3969ae365f7bf6278137c8ce6cb592"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\user\\email-preferences\\route.ts": {
+    "mtime": 1781458516.5794227,
+    "seen": 1789497813.0153823,
+    "ast_hash": "8bd1bd6517c99a360c1d1156b5df2394",
+    "semantic_hash": "8bd1bd6517c99a360c1d1156b5df2394"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\user\\export\\route.ts": {
+    "mtime": 1781467511.4310389,
+    "seen": 1789497813.0153837,
+    "ast_hash": "911dfd31529ec4938d25a4f788aef5d2",
+    "semantic_hash": "911dfd31529ec4938d25a4f788aef5d2"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\api\\webhook\\lemon-squeezy\\route.ts": {
+    "mtime": 1781458514.5550525,
+    "seen": 1789497813.0153852,
+    "ast_hash": "766692add490112e648b19e4746237bb",
+    "semantic_hash": "766692add490112e648b19e4746237bb"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\checkout\\success\\page.tsx": {
+    "mtime": 1787878093.630886,
+    "seen": 1789497813.0153863,
+    "ast_hash": "b65a5b86c7d78bd6f3debb6637f5bb4d",
+    "semantic_hash": "b65a5b86c7d78bd6f3debb6637f5bb4d"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\actions.ts": {
+    "mtime": 1787880341.0205588,
+    "seen": 1789497813.0153875,
+    "ast_hash": "e149b0206eb147a607e18ccd07ef6ab3",
+    "semantic_hash": "e149b0206eb147a607e18ccd07ef6ab3"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\error.tsx": {
+    "mtime": 1786963614.130834,
+    "seen": 1789497813.015389,
+    "ast_hash": "f40f6e52dfe3478e24c0f70d3423d5a0",
+    "semantic_hash": "f40f6e52dfe3478e24c0f70d3423d5a0"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\layout.tsx": {
+    "mtime": 1787000709.4468846,
+    "seen": 1789497813.0153902,
+    "ast_hash": "dc8e91fe31bdb69dfd018167341133a6",
+    "semantic_hash": "dc8e91fe31bdb69dfd018167341133a6"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\loading.tsx": {
+    "mtime": 1781465438.5908217,
+    "seen": 1789497813.0153916,
+    "ast_hash": "69d2582345c9b533b500aafb20d310f1",
+    "semantic_hash": "69d2582345c9b533b500aafb20d310f1"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\page.tsx": {
+    "mtime": 1782074732.1014864,
+    "seen": 1789497813.0153928,
+    "ast_hash": "d578a053f995a05c2d1c20a6a1cb8a09",
+    "semantic_hash": "d578a053f995a05c2d1c20a6a1cb8a09"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\settings\\actions.ts": {
+    "mtime": 1781468058.5861318,
+    "seen": 1789497813.015394,
+    "ast_hash": "2294ab00f00e825f7e02a3ef359d059a",
+    "semantic_hash": "2294ab00f00e825f7e02a3ef359d059a"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\settings\\error.tsx": {
+    "mtime": 1786963614.678922,
+    "seen": 1789497813.0153954,
+    "ast_hash": "4e2273de6a94ea29b34577daa8a97c9e",
+    "semantic_hash": "4e2273de6a94ea29b34577daa8a97c9e"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\settings\\loading.tsx": {
+    "mtime": 1781467488.1123083,
+    "seen": 1789497813.0153966,
+    "ast_hash": "8a36386f15c12142577c79a8e80b25d1",
+    "semantic_hash": "8a36386f15c12142577c79a8e80b25d1"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\settings\\page.tsx": {
+    "mtime": 1781819813.0025535,
+    "seen": 1789497813.0153978,
+    "ast_hash": "4684760d815247150efab0e675beaa33",
+    "semantic_hash": "4684760d815247150efab0e675beaa33"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\thread\\[id]\\error.tsx": {
+    "mtime": 1786963614.7789507,
+    "seen": 1789497813.0153992,
+    "ast_hash": "d8c4b79fd4b4ef10eaae63e15bfd1bdd",
+    "semantic_hash": "d8c4b79fd4b4ef10eaae63e15bfd1bdd"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\thread\\[id]\\loading.tsx": {
+    "mtime": 1781465468.974202,
+    "seen": 1789497813.0154004,
+    "ast_hash": "639da0492ef2b84a00281ae63b132416",
+    "semantic_hash": "639da0492ef2b84a00281ae63b132416"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\dashboard\\thread\\[id]\\page.tsx": {
+    "mtime": 1781924020.6535668,
+    "seen": 1789497813.0154018,
+    "ast_hash": "d707b36a27295eb18abd3157a4d62909",
+    "semantic_hash": "d707b36a27295eb18abd3157a4d62909"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\layout.tsx": {
+    "mtime": 1787353625.8398402,
+    "seen": 1789497813.015403,
+    "ast_hash": "99d66345145554fbbfc6c0f05ed171a0",
+    "semantic_hash": "99d66345145554fbbfc6c0f05ed171a0"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\login\\actions.ts": {
+    "mtime": 1787878466.0917933,
+    "seen": 1789497813.0154047,
+    "ast_hash": "08d579cc0c640a86adc880af7580957c",
+    "semantic_hash": "08d579cc0c640a86adc880af7580957c"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\login\\page.tsx": {
+    "mtime": 1789475882.5851321,
+    "seen": 1789497813.0154061,
+    "ast_hash": "a3b7110dc390a01507a8d1739313a3e4",
+    "semantic_hash": "a3b7110dc390a01507a8d1739313a3e4"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\not-found.tsx": {
+    "mtime": 1787878129.0984917,
+    "seen": 1789497813.0154073,
+    "ast_hash": "b7a7b370bef8fb5dfc13b5485dc62afc",
+    "semantic_hash": "b7a7b370bef8fb5dfc13b5485dc62afc"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\reset-password\\page.tsx": {
+    "mtime": 1787878133.6173477,
+    "seen": 1789497813.0154088,
+    "ast_hash": "c7aff8e72281b880296c711dca0e92d1",
+    "semantic_hash": "c7aff8e72281b880296c711dca0e92d1"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\shared\\[slug]\\opengraph-image.tsx": {
+    "mtime": 1787353660.4833195,
+    "seen": 1789497813.01541,
+    "ast_hash": "98efa1d8d1cd39bc7dde539551f3d39c",
+    "semantic_hash": "98efa1d8d1cd39bc7dde539551f3d39c"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\shared\\[slug]\\page.tsx": {
+    "mtime": 1787878142.5404885,
+    "seen": 1789497813.015411,
+    "ast_hash": "02029ed91c3e0fac5f7e5eb407393bba",
+    "semantic_hash": "02029ed91c3e0fac5f7e5eb407393bba"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\app\\unsubscribe\\page.tsx": {
+    "mtime": 1786965998.643504,
+    "seen": 1789497813.0154123,
+    "ast_hash": "9d68865396356f0951d828df33ec2bce",
+    "semantic_hash": "9d68865396356f0951d828df33ec2bce"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components.json": {
+    "mtime": 1781305840.2912104,
+    "seen": 1789497813.0154135,
+    "ast_hash": "63b2c4fcf776fec9dbc76e94ea0d70c6",
+    "semantic_hash": "63b2c4fcf776fec9dbc76e94ea0d70c6"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\admin\\analytics\\index.tsx": {
+    "mtime": 1787878169.1975458,
+    "seen": 1789497813.0154147,
+    "ast_hash": "f70a66f8068fcc58dfa55f068a0b035b",
+    "semantic_hash": "f70a66f8068fcc58dfa55f068a0b035b"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\admin\\users\\index.tsx": {
+    "mtime": 1787878179.474414,
+    "seen": 1789497813.0154161,
+    "ast_hash": "919417b898c94ce9de2f057f3432fcb7",
+    "semantic_hash": "919417b898c94ce9de2f057f3432fcb7"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\layout\\billing-link.tsx": {
+    "mtime": 1787878190.5562873,
+    "seen": 1789497813.0154173,
+    "ast_hash": "7ef7b1c620afd9edd307f47e7a12774d",
+    "semantic_hash": "7ef7b1c620afd9edd307f47e7a12774d"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\layout\\layout-client.tsx": {
+    "mtime": 1787780714.90592,
+    "seen": 1789497813.0154185,
+    "ast_hash": "36d96ebe89ed05212f3d8e551d383780",
+    "semantic_hash": "36d96ebe89ed05212f3d8e551d383780"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\layout\\notification-bell.tsx": {
+    "mtime": 1787000268.3820434,
+    "seen": 1789497813.01542,
+    "ast_hash": "e713128e4b853d1d85fb5c1df9464d35",
+    "semantic_hash": "e713128e4b853d1d85fb5c1df9464d35"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\layout\\sidebar-panel.tsx": {
+    "mtime": 1787878485.6340976,
+    "seen": 1789497813.0154212,
+    "ast_hash": "acdff2b8ea6bd047b9e37829f563dafe",
+    "semantic_hash": "acdff2b8ea6bd047b9e37829f563dafe"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\layout\\sidebar-settings.tsx": {
+    "mtime": 1786999763.2938507,
+    "seen": 1789497813.0154226,
+    "ast_hash": "1071e48dcb2b47a34352776d5a85203b",
+    "semantic_hash": "1071e48dcb2b47a34352776d5a85203b"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\layout\\usage-bar.tsx": {
+    "mtime": 1787780188.4844632,
+    "seen": 1789497813.0154238,
+    "ast_hash": "9455ca95121c6be4f902127d0fef66ba",
+    "semantic_hash": "9455ca95121c6be4f902127d0fef66ba"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\modals\\cancellation.tsx": {
+    "mtime": 1787780212.7846463,
+    "seen": 1789497813.015425,
+    "ast_hash": "d93ad699e230d6c4f883e0554655d9eb",
+    "semantic_hash": "d93ad699e230d6c4f883e0554655d9eb"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\modals\\email-preferences.tsx": {
+    "mtime": 1787878234.839692,
+    "seen": 1789497813.0154264,
+    "ast_hash": "8b853d7e19af98967c896f561030ab2f",
+    "semantic_hash": "8b853d7e19af98967c896f561030ab2f"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\modals\\search.tsx": {
+    "mtime": 1787878263.8299072,
+    "seen": 1789497813.0154276,
+    "ast_hash": "a3a08ac0fdd108602ad44fd78f12ca3c",
+    "semantic_hash": "a3a08ac0fdd108602ad44fd78f12ca3c"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\modals\\shortcuts.tsx": {
+    "mtime": 1789479514.5798337,
+    "seen": 1789497813.0154288,
+    "ast_hash": "75d7f66c8b92116b5d71c7381a1bdb52",
+    "semantic_hash": "75d7f66c8b92116b5d71c7381a1bdb52"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\modals\\upgrade.tsx": {
+    "mtime": 1787796875.4076083,
+    "seen": 1789497813.0154302,
+    "ast_hash": "bff166e58b25d4ddf86e7a3d955fbd2b",
+    "semantic_hash": "bff166e58b25d4ddf86e7a3d955fbd2b"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\modals\\workspace-modals.tsx": {
+    "mtime": 1787801088.0492294,
+    "seen": 1789497813.0154314,
+    "ast_hash": "c436e164ce94c94b616c73a421fe486f",
+    "semantic_hash": "c436e164ce94c94b616c73a421fe486f"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\settings\\connected-accounts.tsx": {
+    "mtime": 1787878341.17681,
+    "seen": 1789497813.0154326,
+    "ast_hash": "1fdfc2459d801ffe5e55775583ceba53",
+    "semantic_hash": "1fdfc2459d801ffe5e55775583ceba53"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\settings\\data-privacy.tsx": {
+    "mtime": 1786963614.6673732,
+    "seen": 1789497813.015434,
+    "ast_hash": "1aca1c63e9d3c692fca17533798fe139",
+    "semantic_hash": "1aca1c63e9d3c692fca17533798fe139"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\settings\\index.tsx": {
+    "mtime": 1787878354.673787,
+    "seen": 1789497813.0154352,
+    "ast_hash": "a1ec528600b7c48b7da6bd4ce97ab788",
+    "semantic_hash": "a1ec528600b7c48b7da6bd4ce97ab788"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\settings\\notifications.tsx": {
+    "mtime": 1787878319.5054312,
+    "seen": 1789497813.0154366,
+    "ast_hash": "bd6074243739abf90a7aa6a58bbeab81",
+    "semantic_hash": "bd6074243739abf90a7aa6a58bbeab81"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\settings\\profile.tsx": {
+    "mtime": 1786963614.6553762,
+    "seen": 1789497813.0154378,
+    "ast_hash": "1c7576e694bbccd6d68ca66c329de31f",
+    "semantic_hash": "1c7576e694bbccd6d68ca66c329de31f"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\settings\\security.tsx": {
+    "mtime": 1781817735.0936415,
+    "seen": 1789497813.015439,
+    "ast_hash": "4edee4311776ebff834b19fa6af64205",
+    "semantic_hash": "4edee4311776ebff834b19fa6af64205"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\settings\\usage.tsx": {
+    "mtime": 1787780226.1243858,
+    "seen": 1789497813.0154405,
+    "ast_hash": "2651a3037cb47ad7bc660a9b4e4bf7e1",
+    "semantic_hash": "2651a3037cb47ad7bc660a9b4e4bf7e1"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\shared\\keyboard-shortcuts.tsx": {
+    "mtime": 1789479240.049016,
+    "seen": 1789497813.0154417,
+    "ast_hash": "df7d8b3b8051f0174e02b657e64f69e0",
+    "semantic_hash": "df7d8b3b8051f0174e02b657e64f69e0"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\shared\\streak-badge.tsx": {
+    "mtime": 1787878327.618702,
+    "seen": 1789497813.0154428,
+    "ast_hash": "337408954e552f7ba388661026f0d4a2",
+    "semantic_hash": "337408954e552f7ba388661026f0d4a2"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\shared\\tone-styles.tsx": {
+    "mtime": 1781898773.4262257,
+    "seen": 1789497813.0154445,
+    "ast_hash": "a1ebbfface009583abde88065e2ee578",
+    "semantic_hash": "a1ebbfface009583abde88065e2ee578"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\tabs\\dictionary.tsx": {
+    "mtime": 1787801077.2892356,
+    "seen": 1789497813.0154457,
+    "ast_hash": "e39230db3c257fa0b8a1c7f97729c35e",
+    "semantic_hash": "e39230db3c257fa0b8a1c7f97729c35e"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\tabs\\favorites.tsx": {
+    "mtime": 1787878420.576172,
+    "seen": 1789497813.0154471,
+    "ast_hash": "8c6ee3326a718a4d883c70a45348a173",
+    "semantic_hash": "8c6ee3326a718a4d883c70a45348a173"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\tabs\\library.tsx": {
+    "mtime": 1786996774.5395231,
+    "seen": 1789497813.0154483,
+    "ast_hash": "65e5c7f1288eb88e1279795002425615",
+    "semantic_hash": "65e5c7f1288eb88e1279795002425615"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\workspace\\index.tsx": {
+    "mtime": 1787865519.9955573,
+    "seen": 1789497813.0154495,
+    "ast_hash": "99e477e8eca35265ef4084ad7f7b2f38",
+    "semantic_hash": "99e477e8eca35265ef4084ad7f7b2f38"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\workspace\\input-box.tsx": {
+    "mtime": 1789481239.627376,
+    "seen": 1789497813.015451,
+    "ast_hash": "d6c2a63fe0b48f0f2ab62fd183ad2309",
+    "semantic_hash": "d6c2a63fe0b48f0f2ab62fd183ad2309"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\workspace\\messages.tsx": {
+    "mtime": 1781924020.6535668,
+    "seen": 1789497813.0154521,
+    "ast_hash": "0e77f4d5274cd93d45d84dd9f8625a0c",
+    "semantic_hash": "0e77f4d5274cd93d45d84dd9f8625a0c"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\workspace\\onboarding.tsx": {
+    "mtime": 1789475989.7432632,
+    "seen": 1789497813.0154533,
+    "ast_hash": "d18b4ff1fe20a7a5cec864693404d69c",
+    "semantic_hash": "d18b4ff1fe20a7a5cec864693404d69c"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\dashboard\\workspace\\welcome.tsx": {
+    "mtime": 1787865803.758551,
+    "seen": 1789497813.0154548,
+    "ast_hash": "5301bb564d296f4255079d775c54e284",
+    "semantic_hash": "5301bb564d296f4255079d775c54e284"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\landing\\faqs.tsx": {
+    "mtime": 1787881267.0482314,
+    "seen": 1789497813.015456,
+    "ast_hash": "ba10fdb5330220d0c2551fda1e3a13f5",
+    "semantic_hash": "ba10fdb5330220d0c2551fda1e3a13f5"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\landing\\features.tsx": {
+    "mtime": 1787881411.536296,
+    "seen": 1789497813.0154574,
+    "ast_hash": "9b0edfc7d106fa2a4cd1a0ef99dfc20a",
+    "semantic_hash": "9b0edfc7d106fa2a4cd1a0ef99dfc20a"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\landing\\final-cta.tsx": {
+    "mtime": 1787353790.784204,
+    "seen": 1789497813.0154586,
+    "ast_hash": "0cc5160b9d3c88832631c6d277db212f",
+    "semantic_hash": "0cc5160b9d3c88832631c6d277db212f"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\landing\\hero.tsx": {
+    "mtime": 1787881245.4001791,
+    "seen": 1789497813.0154605,
+    "ast_hash": "43263319cc578a282a0a8acd658ec951",
+    "semantic_hash": "43263319cc578a282a0a8acd658ec951"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\landing\\how-it-works.tsx": {
+    "mtime": 1782074641.347605,
+    "seen": 1789497813.015462,
+    "ast_hash": "563c57e2685baa084926e98580387df4",
+    "semantic_hash": "563c57e2685baa084926e98580387df4"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\landing\\interactive-preview.tsx": {
+    "mtime": 1787878384.1820374,
+    "seen": 1789497813.015463,
+    "ast_hash": "e62abafd8dd9091852493837a2e54409",
+    "semantic_hash": "e62abafd8dd9091852493837a2e54409"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\landing\\pricing.tsx": {
+    "mtime": 1787779930.609799,
+    "seen": 1789497813.0154645,
+    "ast_hash": "b1e687f08ceb1ceb876645e11e10d2c4",
+    "semantic_hash": "b1e687f08ceb1ceb876645e11e10d2c4"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\landing\\social-proof-bar.tsx": {
+    "mtime": 1782075236.787487,
+    "seen": 1789497813.0154655,
+    "ast_hash": "fdf50e2f159549004b4265e2b63ad697",
+    "semantic_hash": "fdf50e2f159549004b4265e2b63ad697"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\landing\\social-proof.tsx": {
+    "mtime": 1782075349.2772088,
+    "seen": 1789497813.015467,
+    "ast_hash": "2e4780f288bae3c52671b14b34f778e5",
+    "semantic_hash": "2e4780f288bae3c52671b14b34f778e5"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\landing\\sticky-mobile-cta.tsx": {
+    "mtime": 1782074611.230963,
+    "seen": 1789497813.0154684,
+    "ast_hash": "e0fca287466c84fdb58eae13ea0bef10",
+    "semantic_hash": "e0fca287466c84fdb58eae13ea0bef10"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\landing\\use-cases.tsx": {
+    "mtime": 1782075307.6457937,
+    "seen": 1789497813.0154696,
+    "ast_hash": "66e2401a4364c0a340b02f1e1f62feca",
+    "semantic_hash": "66e2401a4364c0a340b02f1e1f62feca"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\marketing\\footer.tsx": {
+    "mtime": 1787353645.4569485,
+    "seen": 1789497813.0154705,
+    "ast_hash": "3bca0f13dd2248e55d23fb24c5c7f18d",
+    "semantic_hash": "3bca0f13dd2248e55d23fb24c5c7f18d"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\marketing\\header.tsx": {
+    "mtime": 1786965787.3063183,
+    "seen": 1789497813.015472,
+    "ast_hash": "4d87c9af55e74cc7828949bd72f0d802",
+    "semantic_hash": "4d87c9af55e74cc7828949bd72f0d802"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\pricing\\checkout-button.tsx": {
+    "mtime": 1781305968.4046426,
+    "seen": 1789497813.0154731,
+    "ast_hash": "7c5a155e9cf85724d0c9f03d33a97ed3",
+    "semantic_hash": "7c5a155e9cf85724d0c9f03d33a97ed3"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\pricing\\index.tsx": {
+    "mtime": 1787780185.310703,
+    "seen": 1789497813.0154743,
+    "ast_hash": "f369a7db84527d509fab78c7d544cb29",
+    "semantic_hash": "f369a7db84527d509fab78c7d544cb29"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\share\\import-button.tsx": {
+    "mtime": 1787878268.224252,
+    "seen": 1789497813.0154757,
+    "ast_hash": "816847e0952ac4ae6148b62b79f3ef43",
+    "semantic_hash": "816847e0952ac4ae6148b62b79f3ef43"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\theme-provider.tsx": {
+    "mtime": 1781692858.5093894,
+    "seen": 1789497813.015477,
+    "ast_hash": "c00fa9d4a460ac4f9c808ad29d573581",
+    "semantic_hash": "c00fa9d4a460ac4f9c808ad29d573581"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\ui\\accordion.tsx": {
+    "mtime": 1781461861.3632653,
+    "seen": 1789497813.0154784,
+    "ast_hash": "cd1954596b64b550e0c58f9e7ddec200",
+    "semantic_hash": "cd1954596b64b550e0c58f9e7ddec200"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\ui\\button.tsx": {
+    "mtime": 1786974935.218393,
+    "seen": 1789497813.0154798,
+    "ast_hash": "f04b19d80423ce0657dc648b5ef94ef5",
+    "semantic_hash": "f04b19d80423ce0657dc648b5ef94ef5"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\ui\\card.tsx": {
+    "mtime": 1781461002.5249028,
+    "seen": 1789497813.0154808,
+    "ast_hash": "38ea05a6fcadf1ad11e36981f80bbf29",
+    "semantic_hash": "38ea05a6fcadf1ad11e36981f80bbf29"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\ui\\dialog.tsx": {
+    "mtime": 1781763255.8261168,
+    "seen": 1789497813.0154822,
+    "ast_hash": "2d7d7ef25ada037103b829cff7d78d92",
+    "semantic_hash": "2d7d7ef25ada037103b829cff7d78d92"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\ui\\input.tsx": {
+    "mtime": 1781684907.6149333,
+    "seen": 1789497813.0154834,
+    "ast_hash": "9a9cfb1fdfd8aeff6789c63625df9230",
+    "semantic_hash": "9a9cfb1fdfd8aeff6789c63625df9230"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\ui\\logo.tsx": {
+    "mtime": 1786965746.6541843,
+    "seen": 1789497813.0154846,
+    "ast_hash": "5a65fe5545a760b702da597bf73d6de2",
+    "semantic_hash": "5a65fe5545a760b702da597bf73d6de2"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\ui\\password-strength.tsx": {
+    "mtime": 1787878253.5919292,
+    "seen": 1789497813.015486,
+    "ast_hash": "6837674cb6af1d1d4d9c6bea975da5d4",
+    "semantic_hash": "6837674cb6af1d1d4d9c6bea975da5d4"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\ui\\tabs.tsx": {
+    "mtime": 1787878249.4964538,
+    "seen": 1789497813.015487,
+    "ast_hash": "8b9b9967bd5346fc0a2d6604b65e64c4",
+    "semantic_hash": "8b9b9967bd5346fc0a2d6604b65e64c4"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\ui\\textarea.tsx": {
+    "mtime": 1781777821.8749344,
+    "seen": 1789497813.0154886,
+    "ast_hash": "f7828f7b8564a1de0da687ac9b172cce",
+    "semantic_hash": "f7828f7b8564a1de0da687ac9b172cce"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\ui\\theme-toggle.tsx": {
+    "mtime": 1787003955.1564243,
+    "seen": 1789497813.0154898,
+    "ast_hash": "f5b0180b1e6dd0b2d0a1ff7cb2dae81a",
+    "semantic_hash": "f5b0180b1e6dd0b2d0a1ff7cb2dae81a"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\components\\ui\\toast.tsx": {
+    "mtime": 1786967995.7399151,
+    "seen": 1789497813.015491,
+    "ast_hash": "a0e9fa5479e77044a898133a8d719a0e",
+    "semantic_hash": "a0e9fa5479e77044a898133a8d719a0e"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\eslint.config.mjs": {
+    "mtime": 1781301250.8394563,
+    "seen": 1789497813.0154924,
+    "ast_hash": "17ba03ea9c4f946ec2ec34785584d321",
+    "semantic_hash": "17ba03ea9c4f946ec2ec34785584d321"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\hooks\\use-speech-to-text.ts": {
+    "mtime": 1789481175.2304466,
+    "seen": 1789497813.0154936,
+    "ast_hash": "b737b2d72d02b3406acb257a1a445b3f",
+    "semantic_hash": "b737b2d72d02b3406acb257a1a445b3f"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\ai\\providers.ts": {
+    "mtime": 1787880462.6053283,
+    "seen": 1789497813.0154948,
+    "ast_hash": "fb3d831144f411c5897001e3fee8ada0",
+    "semantic_hash": "fb3d831144f411c5897001e3fee8ada0"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\ai\\system-prompt.ts": {
+    "mtime": 1787884546.3713715,
+    "seen": 1789497813.0154963,
+    "ast_hash": "d4f260738700a79855ce119ab2c57ec9",
+    "semantic_hash": "d4f260738700a79855ce119ab2c57ec9"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\analytics\\client.ts": {
+    "mtime": 1781300093.8556485,
+    "seen": 1789497813.0154977,
+    "ast_hash": "770c421104a07e15822388fbe6bb444a",
+    "semantic_hash": "770c421104a07e15822388fbe6bb444a"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\analytics\\index.ts": {
+    "mtime": 1781458587.7149916,
+    "seen": 1789497813.0154986,
+    "ast_hash": "9da5eaebcfd7877ebec45b09e61d3865",
+    "semantic_hash": "9da5eaebcfd7877ebec45b09e61d3865"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\cache\\dictionary.ts": {
+    "mtime": 1786997429.6011689,
+    "seen": 1789497813.0155,
+    "ast_hash": "7520953f5a89387cb2d68f5a1b8edaee",
+    "semantic_hash": "7520953f5a89387cb2d68f5a1b8edaee"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\cache\\favorites.ts": {
+    "mtime": 1786997429.6011689,
+    "seen": 1789497813.0155013,
+    "ast_hash": "fc4bf4bfd331350754154cc085e34a3e",
+    "semantic_hash": "fc4bf4bfd331350754154cc085e34a3e"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\cache\\index.ts": {
+    "mtime": 1786997429.6011689,
+    "seen": 1789497813.0155027,
+    "ast_hash": "8df22dd0cc6aa4d659a0b92c3cf1bda9",
+    "semantic_hash": "8df22dd0cc6aa4d659a0b92c3cf1bda9"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\cache\\library.ts": {
+    "mtime": 1786997429.6011689,
+    "seen": 1789497813.015504,
+    "ast_hash": "ac15cf3d9c764333e0f20d6d58ffde31",
+    "semantic_hash": "ac15cf3d9c764333e0f20d6d58ffde31"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\cache\\shares.ts": {
+    "mtime": 1786997429.6011689,
+    "seen": 1789497813.015505,
+    "ast_hash": "713d90e2240b6bd1141a7e4472e9920c",
+    "semantic_hash": "713d90e2240b6bd1141a7e4472e9920c"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\config\\tier-limits.ts": {
+    "mtime": 1787884595.3600588,
+    "seen": 1789497813.0155065,
+    "ast_hash": "f5ab7359835d4f54ee62f3d44eef6859",
+    "semantic_hash": "f5ab7359835d4f54ee62f3d44eef6859"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\config\\tones.ts": {
+    "mtime": 1781891335.9196863,
+    "seen": 1789497813.0155077,
+    "ast_hash": "4ee90d33526f2c2eb3bec0a4c865bf23",
+    "semantic_hash": "4ee90d33526f2c2eb3bec0a4c865bf23"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\db\\supabase.ts": {
+    "mtime": 1781291110.4043465,
+    "seen": 1789497813.0155094,
+    "ast_hash": "c2c6d9a2625f4335b056ef40ce31aaf2",
+    "semantic_hash": "c2c6d9a2625f4335b056ef40ce31aaf2"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\security\\rate-limiter.ts": {
+    "mtime": 1781458585.6904874,
+    "seen": 1789497813.0155106,
+    "ast_hash": "2286091768df4064310c25b0766f3f59",
+    "semantic_hash": "2286091768df4064310c25b0766f3f59"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\services\\email.ts": {
+    "mtime": 1781914096.2458987,
+    "seen": 1789497813.0155118,
+    "ast_hash": "67d5cf9c4367ed082c0b3b6d12d1e12f",
+    "semantic_hash": "67d5cf9c4367ed082c0b3b6d12d1e12f"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\services\\streaks.ts": {
+    "mtime": 1781458583.6649547,
+    "seen": 1789497813.0155132,
+    "ast_hash": "25f6c125705ba0dc0cab838f67320f79",
+    "semantic_hash": "25f6c125705ba0dc0cab838f67320f79"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\lib\\utils\\index.ts": {
+    "mtime": 1781305865.307865,
+    "seen": 1789497813.0155144,
+    "ast_hash": "5a6fd53fdcf2be529e9cc0b718fde352",
+    "semantic_hash": "5a6fd53fdcf2be529e9cc0b718fde352"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\next.config.ts": {
+    "mtime": 1782075300.7886333,
+    "seen": 1789497813.0155156,
+    "ast_hash": "5af023d522784703b613221778ca26a5",
+    "semantic_hash": "5af023d522784703b613221778ca26a5"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\package.json": {
+    "mtime": 1789496602.7034366,
+    "seen": 1789497813.015517,
+    "ast_hash": "8467d5c6cde486158e7850ece26c35da",
+    "semantic_hash": "8467d5c6cde486158e7850ece26c35da"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\postcss.config.mjs": {
+    "mtime": 1781201693.2907958,
+    "seen": 1789497813.0155182,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": "239f3ebf717465dc636818a1a619398d"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\proxy.ts": {
+    "mtime": 1781458476.752869,
+    "seen": 1789497813.0155194,
+    "ast_hash": "34c636e933179de31b216a3f44ee22ee",
+    "semantic_hash": "34c636e933179de31b216a3f44ee22ee"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260613_phase2_favorites.sql": {
+    "mtime": 1781819793.0830507,
+    "seen": 1789497813.0155208,
+    "ast_hash": "3b6948c8f21c8af83137a7374d6119b1",
+    "semantic_hash": "3b6948c8f21c8af83137a7374d6119b1"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260613_phase2_streaks.sql": {
+    "mtime": 1781295863.701709,
+    "seen": 1789497813.015522,
+    "ast_hash": "583e4d1aaedbbcd511d3c817d20335fb",
+    "semantic_hash": "583e4d1aaedbbcd511d3c817d20335fb"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260613_phase2_templates.sql": {
+    "mtime": 1781295883.7242787,
+    "seen": 1789497813.0155234,
+    "ast_hash": "845ade7cdd122db1fb8b74365ae58132",
+    "semantic_hash": "845ade7cdd122db1fb8b74365ae58132"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260613_phase3_growth_fields.sql": {
+    "mtime": 1781299395.7385294,
+    "seen": 1789497813.0155246,
+    "ast_hash": "87d27fa219ba35c4b35b8b787d99a780",
+    "semantic_hash": "87d27fa219ba35c4b35b8b787d99a780"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260613_phase3_shared_outputs.sql": {
+    "mtime": 1781819793.0830507,
+    "seen": 1789497813.0155258,
+    "ast_hash": "3ab1fa3f1a2331c808e1557d953cba76",
+    "semantic_hash": "3ab1fa3f1a2331c808e1557d953cba76"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260613_phase4_analytics_events.sql": {
+    "mtime": 1781295909.0177512,
+    "seen": 1789497813.0155272,
+    "ast_hash": "94f0e0091439d340753177f3b4c18d75",
+    "semantic_hash": "94f0e0091439d340753177f3b4c18d75"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260613_phase4_email_preferences.sql": {
+    "mtime": 1781295921.2814019,
+    "seen": 1789497813.0155287,
+    "ast_hash": "fdbf364321979d472df24b438a4d10bc",
+    "semantic_hash": "fdbf364321979d472df24b438a4d10bc"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260613_rename_dodo_customer_id.sql": {
+    "mtime": 1781303841.9879322,
+    "seen": 1789497813.0155296,
+    "ast_hash": "024b273853410887b82f965ed7aab6f4",
+    "semantic_hash": "024b273853410887b82f965ed7aab6f4"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260615_add_conversation_deleted_at.sql": {
+    "mtime": 1781467630.7306716,
+    "seen": 1789497813.015531,
+    "ast_hash": "d69e924263351ceccee27d41627f4b15",
+    "semantic_hash": "d69e924263351ceccee27d41627f4b15"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260615_add_profile_fields.sql": {
+    "mtime": 1781467457.2875142,
+    "seen": 1789497813.0155323,
+    "ast_hash": "4bafd30705b4175d80d61fb9a54f8a4b",
+    "semantic_hash": "4bafd30705b4175d80d61fb9a54f8a4b"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260617_dictionary_entries.sql": {
+    "mtime": 1781819793.0750537,
+    "seen": 1789497813.0155337,
+    "ast_hash": "7dca735521bc94e368289962709b9fbb",
+    "semantic_hash": "7dca735521bc94e368289962709b9fbb"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260618_add_profiles_updated_at.sql": {
+    "mtime": 1781758389.627364,
+    "seen": 1789497813.0155349,
+    "ast_hash": "8fb1f349e91af883fb28b3998652fa17",
+    "semantic_hash": "8fb1f349e91af883fb28b3998652fa17"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\supabase\\migrations\\20260620_library_table.sql": {
+    "mtime": 1781913777.5868556,
+    "seen": 1789497813.015536,
+    "ast_hash": "66cfc11ba03eb268baf243f451781815",
+    "semantic_hash": "66cfc11ba03eb268baf243f451781815"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\tsconfig.json": {
+    "mtime": 1787001313.0474205,
+    "seen": 1789497813.0155375,
+    "ast_hash": "b2fd643e26262d5183d7ed3b13a5ae0e",
+    "semantic_hash": "b2fd643e26262d5183d7ed3b13a5ae0e"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\AGENTS.md": {
+    "mtime": 1789496745.618987,
+    "seen": 1789497813.0155387,
+    "ast_hash": "7464f848f4e313e7d5813f9244e77d68",
+    "semantic_hash": "7464f848f4e313e7d5813f9244e77d68"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\CLAUDE.md": {
+    "mtime": 1781201948.0855205,
+    "seen": 1789497813.0155401,
+    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "semantic_hash": "5c27369b226fcf2be8a6cfe52224e767"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\README.md": {
+    "mtime": 1787881291.573924,
+    "seen": 1789497813.0155413,
+    "ast_hash": "dcaa62330ffe2a7e1d0a67755327e102",
+    "semantic_hash": "dcaa62330ffe2a7e1d0a67755327e102"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\public\\logo-dark.webp": {
+    "mtime": 1786966315.853519,
+    "seen": 1789497813.0155425,
+    "ast_hash": "c33c45b2aca46e0eeb4b8da2f660c6ed",
+    "semantic_hash": "c33c45b2aca46e0eeb4b8da2f660c6ed"
+  },
+  "C:\\Users\\alapp\\Desktop\\makemesound\\public\\logo-light.webp": {
+    "mtime": 1786966317.7066693,
+    "seen": 1789497813.0155437,
+    "ast_hash": "5edf6ca46029bb8278e428802f6eb471",
+    "semantic_hash": "5edf6ca46029bb8278e428802f6eb471"
+  }
+}

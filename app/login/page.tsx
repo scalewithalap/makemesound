@@ -226,9 +226,12 @@ export default function LoginPage() {
                 <Sparkles className="w-3.5 h-3.5 text-primary" />
               </div>
               <div>
-                <h4 className="font-extrabold text-sm text-white/95">6 tone presets</h4>
+                <h4 className="font-extrabold text-sm text-white/95">
+                  6 tone presets
+                </h4>
                 <p className="text-xs text-white/60 font-semibold leading-relaxed mt-0.5">
-                  Polite, flirty, casual, diplomatic, romantic, or direct — instantly.
+                  Polite, flirty, casual, diplomatic, romantic, or direct —
+                  instantly.
                 </p>
               </div>
             </div>
@@ -237,7 +240,9 @@ export default function LoginPage() {
                 <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
               </div>
               <div>
-                <h4 className="font-extrabold text-sm text-white/95">Instant transformation</h4>
+                <h4 className="font-extrabold text-sm text-white/95">
+                  Instant transformation
+                </h4>
                 <p className="text-xs text-white/60 font-semibold leading-relaxed mt-0.5">
                   Copy-paste draft transformation at speed under 400ms.
                 </p>
@@ -248,7 +253,9 @@ export default function LoginPage() {
                 <Sparkles className="w-3.5 h-3.5 text-primary" />
               </div>
               <div>
-                <h4 className="font-extrabold text-sm text-white/95">Free forever plan</h4>
+                <h4 className="font-extrabold text-sm text-white/95">
+                  Free forever plan
+                </h4>
                 <p className="text-xs text-white/60 font-semibold leading-relaxed mt-0.5">
                   Test and use standard filters with zero credit cards required.
                 </p>
@@ -260,7 +267,9 @@ export default function LoginPage() {
         {/* Mini Testimonial Quote */}
         <div className="relative z-20 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md max-w-md">
           <p className="text-xs font-semibold leading-relaxed italic text-white/80">
-            "I used to spend 15 minutes rewriting every client email to not sound too blunt. Now I paste, tap 'Polite,' and it's done in 3 seconds. My team literally asked what changed."
+            "I used to spend 15 minutes rewriting every client email to not
+            sound too blunt. Now I paste, tap 'Polite,' and it's done in 3
+            seconds. My team literally asked what changed."
           </p>
           <div className="flex items-center gap-2.5 mt-3">
             <span className="text-[10px] font-black text-white">Sarah J.</span>
@@ -274,7 +283,7 @@ export default function LoginPage() {
       <div className="flex-1 flex items-center justify-center p-6 md:p-12 relative overflow-hidden bg-background">
         {/* Background glows (Right side) */}
         <div className="absolute top-1/4 right-1/4 w-80 h-80 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
-        
+
         <div className="relative w-full max-w-md bg-card border border-border/40 rounded-2xl p-8 shadow-neo-lg transition-all duration-300">
           {/* Logo and Brand */}
           <div className="flex flex-col items-center mb-6 text-center">
@@ -301,15 +310,15 @@ export default function LoginPage() {
             >
               <TabsTrigger
                 value="login"
-                className="flex-1 font-bold text-xs uppercase tracking-wider py-2"
+                className="flex-1 font-bold text-xs tracking-wider py-2"
               >
-                Sign In
+                Sign in
               </TabsTrigger>
               <TabsTrigger
                 value="signup"
-                className="flex-1 font-bold text-xs uppercase tracking-wider py-2"
+                className="flex-1 font-bold text-xs tracking-wider py-2"
               >
-                Sign Up
+                Register
               </TabsTrigger>
             </TabsList>
           </Tabs>
@@ -380,7 +389,9 @@ export default function LoginPage() {
               </div>
 
               {/* Password Strength on Signup */}
-              {activeTab === "signup" && <PasswordStrength password={password} />}
+              {activeTab === "signup" && (
+                <PasswordStrength password={password} />
+              )}
             </div>
 
             <Button
